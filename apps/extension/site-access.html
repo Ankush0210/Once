@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Allow Once to read this page?</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #55555c; --line: #d0d0d6; --accent: #1f5fd6; --on-accent: #ffffff; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #18181b; --fg: #f2f2f4; --muted: #b4b4bc; --line: #3a3a40; --accent: #7aa7ff; --on-accent: #0b1020; } }
+      body { margin: 0; padding: 20px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 1.25rem; margin: 0 0 12px; }
+      ul { padding-left: 20px; color: var(--muted); }
+      .page code { display: block; overflow-wrap: anywhere; color: var(--muted); font-size: 0.875rem; }
+      .status:empty { display: none; }
+      .status { border-left: 3px solid var(--accent); padding-left: 10px; }
+      .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+      button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      button:disabled { opacity: 0.6; cursor: default; }
+      button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main id="root"></main>
+    <script type="module" src="/src/site-access/main.ts"></script>
+  </body>
+</html>

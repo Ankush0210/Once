@@ -1,0 +1,20 @@
+/* Eval page (dev builds). Only @once/ui tokens, so light and dark follow the kit. */
+.ev-page { display: grid; gap: var(--space-4); }
+.ev-page > * { margin-top: 0; margin-bottom: 0; }
+.ev-page h2 { margin: 0 0 var(--space-2); font-size: 16px; }
+.ev-muted { color: var(--fg-muted); font-size: 13px; }
+.ev-meta { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.ev-meta label, .ev-field { display: grid; gap: var(--space-1); font-size: 13px; }
+.ev-meta input, .ev-field input { min-width: 0; padding: var(--space-1) var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--fg); font: inherit; }
+.ev-recipes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.ev-recipes label { display: flex; gap: var(--space-2); align-items: baseline; }
+.ev-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.ev-consent { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.ev-progress { width: 100%; }
+.ev-scroll { overflow-x: auto; }
+.ev-table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.ev-table th, .ev-table td { text-align: left; padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ev-table th { color: var(--fg-muted); font-weight: 600; }
+.ev-issues { margin: 0; padding-left: var(--space-4); font-size: 13px; }
+.ev-log { max-height: 160px; overflow-y: auto; margin: 0; padding: var(--space-2); font: 12px var(--font-mono); background: var(--surface-2); border-radius: var(--radius-sm); }
+.ev-page input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

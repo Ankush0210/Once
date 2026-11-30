@@ -1,0 +1,45 @@
+/* Store, profile, settings and admin pages. Only @once/ui tokens, so light and dark follow the kit. */
+.st-page { display: grid; gap: var(--space-4); }
+.st-page > * { margin-top: 0; margin-bottom: 0; }
+.st-page h2 { margin: 0 0 var(--space-2); font-size: 16px; }
+.st-page a:not(.once-btn) { color: var(--primary); }
+.st-page a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Link-styled buttons keep the button colors. */
+.st-page a.once-btn { text-decoration: none; color: var(--fg); }
+.st-page a.once-btn--primary { color: var(--primary-fg); }
+
+.st-search { display: flex; gap: var(--space-2); }
+.st-search input { flex: 1; min-width: 0; }
+
+.st-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.st-shelf { display: grid; gap: var(--space-2); }
+
+.st-kinds, .st-chips, .st-reviews, .st-reports { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.st-kinds a { display: block; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); text-decoration: none; }
+.st-kinds span { color: var(--fg-muted); }
+.st-chips { display: flex; flex-wrap: wrap; }
+.st-chips a { display: inline-block; padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: 999px; text-decoration: none; }
+
+.st-filters { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); margin: 0; }
+.st-filters .once-field { margin: 0; }
+
+.st-listing { display: grid; gap: var(--space-4); }
+.st-listing section { display: grid; gap: var(--space-2); }
+.st-listing__head { display: flex; gap: var(--space-3); align-items: flex-start; }
+.st-listing__head h1 { margin: 0; }
+.st-listing__head p { margin: var(--space-1) 0; }
+.st-icon { border-radius: var(--radius-sm); flex: none; }
+.st-actions { flex-wrap: wrap; }
+
+.st-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; }
+.st-facts dt { color: var(--fg-muted); }
+.st-facts dd { margin: 0; }
+
+.st-reviews li, .st-reports li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.st-reviews p, .st-reports p { margin: 0 0 var(--space-1); }
+.st-reply { padding-left: var(--space-3); border-left: 2px solid var(--border); }
+.st-review-form, .st-reply-form, .st-signin { display: grid; gap: var(--space-2); justify-items: start; }
+.st-review-form h3 { margin: 0; font-size: 15px; }
+.st-review-form .once-field, .st-reply-form .once-field, .st-signin .once-field { width: 100%; }
+
+.st-notice { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); }

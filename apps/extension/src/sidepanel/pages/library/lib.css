@@ -1,0 +1,30 @@
+/* Install, Library, Activity and Inbox pages. Only @once/ui tokens. */
+.lib-page { display: grid; gap: var(--space-4); }
+.lib-page h2 { margin: 0 0 var(--space-2); font-size: 16px; }
+.lib-page h2:focus { outline: none; }
+.lib-page h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.lib-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); font-size: 12px; color: var(--fg-muted); }
+.lib-steps li { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); }
+.lib-steps li[aria-current='step'] { color: var(--fg); background: var(--surface); box-shadow: inset 0 -2px 0 var(--primary); font-weight: 600; }
+
+.lib-form { display: grid; gap: var(--space-3); }
+.lib-form input, .lib-form textarea, .lib-form select {
+  font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); width: 100%; box-sizing: border-box;
+}
+.lib-form input:focus-visible, .lib-form textarea:focus-visible, .lib-form select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.lib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.lib-item { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.lib-item h2, .lib-item h3 { margin: 0; font-size: 15px; }
+.lib-meta { margin: 0; font-size: 13px; color: var(--fg-muted); }
+.lib-warn { margin: 0; padding: var(--space-2); border-radius: var(--radius-sm); background: var(--tone-warn-bg); color: var(--tone-warn-fg); font-size: 13px; }
+.lib-error { margin: 0; padding: var(--space-2); border-radius: var(--radius-sm); background: var(--tone-danger-bg); color: var(--tone-danger-fg); font-size: 13px; }
+
+.lib-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.lib-entry { border-top: 1px solid var(--border); padding-top: var(--space-2); display: grid; gap: var(--space-1); font-size: 13px; }
+.lib-entry code { font-family: var(--font-mono); }
+
+.lib-check { display: flex; gap: var(--space-2); align-items: center; }
+.lib-sections { display: grid; gap: var(--space-3); }

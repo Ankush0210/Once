@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once — set up once, runs on your device</title>
+<meta name="description" content="Once is a store of browser automations. Cloud AI sets each one up once. It runs on your device after that, and most runs need no model at all.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="./terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" role="banner">
+  <a class="mark" href="#top" aria-label="Once, top of page"><span class="mark-box" aria-hidden="true"></span>ONCE</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#idea">01 Idea</a>
+    <a href="#store">02 Store</a>
+    <a href="#heal">03 Heal</a>
+    <a href="#ledger">04 Ledger</a>
+    <a href="#create">05 Create</a>
+  </nav>
+  <a class="btn btn-acid btn-sm" href="/hybrid.html#/app">Launch the app <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="main">
+
+<!-- HERO: the run log is the picture -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Browser automations · Firebase AI Logic · Gemini Nano in Chrome</p>
+      <h1 id="hero-h" class="display">
+        <span class="l">The cloud</span>
+        <span class="l">sets it up</span>
+        <span class="l acid">once.</span>
+      </h1>
+      <p class="hero-sub">Then it runs on <em>your</em> device. Most runs use <strong>no model at all</strong>: plain code checks a rule the cloud wrote. When a page changes, Gemini Nano fixes it on the device.</p>
+      <div class="cta-row">
+        <a class="btn btn-acid" href="/hybrid.html#/app">Launch the app <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#ledger">See what left the device</a>
+      </div>
+    </div>
+
+    <div class="console" role="region" aria-label="Run log replay">
+      <div class="log-head">
+        <span class="rec" aria-hidden="true"></span>
+        <strong>Run log</strong>
+        <span class="log-src" id="log-src">Sample replay · demo fixture runs, not real ones</span>
+        <button class="log-pause" id="log-pause" type="button" aria-pressed="false">Pause</button>
+      </div>
+      <div class="counter">
+        <p class="counter-num" id="ctr-num" data-level="L0">0</p>
+        <div class="counter-side">
+          <p class="counter-label">Model calls<br>this run</p>
+          <p class="counter-level" id="ctr-level"><span class="tag tag-L0">No model</span><span>plain code checked the rule</span></p>
+          <p class="counter-tally" id="ctr-tally">&nbsp;</p>
+        </div>
+      </div>
+      <ol class="log-lines" id="log-lines" aria-live="off"></ol>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>Setup: cloud, once.</span><i>/</i><span>Runs: on your device.</span><i>/</i><span class="acid">Most checks: no model at all.</span><i>/</i><span>A price check costs $0 in model fees.</span><i>/</i><span>Page changed? Nano fixes the rule.</span><i>/</i><span>Every cloud request: logged word for word.</span><i>/</i>
+  </div>
+</div>
+
+<!-- 01 IDEA -->
+<section class="sec" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no">01 / The idea</p>
+      <h2 id="idea-h" class="display h2">Think once.<br><span class="acid">Then just check.</span></h2>
+      <p class="sec-lede">The usual way asks a model the same question on every run. Once asks the big model one time, turns the answer into a rule, and lets plain code test that rule from then on.</p>
+    </header>
+
+    <figure class="strip" id="strip">
+      <div class="strip-notes" aria-hidden="true">
+        <span class="n n-cloud">Setup<br><b>Cloud · once</b></span>
+        <span class="n n-nano">Page changed<br><b>Nano · on device</b></span>
+        <span class="n n-code">Every other check<br><b class="acid">No model · code</b></span>
+      </div>
+      <div class="bars" id="bars" role="img" aria-label="Schematic of one price alert: one cloud setup bar, a long run of tiny no-model checks, and two medium Nano bars where the page changed."></div>
+      <figcaption>Schematic, not measured: one price alert checking every 2 minutes. Bar height is how much model each run needed.</figcaption>
+    </figure>
+
+    <div class="levels" role="table" aria-label="The three run levels">
+      <div class="lv-row lv-head" role="row">
+        <span role="columnheader">Level</span><span role="columnheader">What runs</span><span role="columnheader">When</span><span role="columnheader" class="r">Model fees</span>
+      </div>
+      <div class="lv-row" role="row">
+        <span role="cell" class="lv-name"><span class="tag tag-L0">L0</span><b>No model</b></span>
+        <span role="cell">Plain code in your browser tests the rule the cloud wrote.</span>
+        <span role="cell">Every check while the page holds still.</span>
+        <span role="cell" class="lv-cost acid">$0</span>
+      </div>
+      <div class="lv-row" role="row">
+        <span role="cell" class="lv-name"><span class="tag tag-L1">L1</span><b>On device</b></span>
+        <span role="cell">Gemini Nano, built into Chrome. The page never leaves the machine.</span>
+        <span role="cell">A page changed, or there is text to read.</span>
+        <span role="cell" class="lv-cost">$0</span>
+      </div>
+      <div class="lv-row" role="row">
+        <span role="cell" class="lv-name"><span class="tag tag-L2">L2</span><b>Cloud</b></span>
+        <span role="cell">Gemini through Firebase AI Logic. Every request is logged word for word.</span>
+        <span role="cell">Setting an automation up. Building a new one.</span>
+        <span role="cell" class="lv-cost">Once</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 STORE -->
+<section class="sec" id="store" aria-labelledby="store-h">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="sec-no">02 / The store</p>
+        <h2 id="store-h" class="display h2">Four automations.<br>Ready now.</h2>
+      </div>
+      <p class="sec-lede">Each one is a real recipe in the app. The meter shows where it thinks: cloud for setup, Nano when it has to read, code for everything else.</p>
+    </header>
+
+    <ol class="store">
+      <li class="item">
+        <span class="item-no">A/01</span>
+        <div class="item-main">
+          <h3 class="item-t">Price drop alert</h3>
+          <p class="item-d">Tells you once when a product gets cheaper than your number.</p>
+        </div>
+        <dl class="item-spec">
+          <div><dt>Checks</dt><dd>every 2 min</dd></div>
+          <div><dt>Alerts</dt><dd>once per drop</dd></div>
+          <div><dt>Setup</dt><dd>cloud, once</dd></div>
+          <div><dt>Runs</dt><dd>no model; Nano if the page changes</dd></div>
+        </dl>
+        <div class="meter" aria-label="Uses: cloud for setup, Nano sometimes, code on most runs"><span class="m m-L2 on">Cloud</span><span class="m m-L1 some">Nano</span><span class="m m-L0 on">Code</span></div>
+      </li>
+      <li class="item">
+        <span class="item-no">A/02</span>
+        <div class="item-main">
+          <h3 class="item-t">Results posted watcher</h3>
+          <p class="item-d">Watches a results page and tells you when results are posted.</p>
+        </div>
+        <dl class="item-spec">
+          <div><dt>Setup</dt><dd>none</dd></div>
+          <div><dt>Unchanged</dt><dd>no model</dd></div>
+          <div><dt>Changed</dt><dd>Nano decides if it matters</dd></div>
+        </dl>
+        <div class="meter" aria-label="Uses: no cloud, Nano when the page changes, code on most runs"><span class="m m-L2">Cloud</span><span class="m m-L1 some">Nano</span><span class="m m-L0 on">Code</span></div>
+      </li>
+      <li class="item">
+        <span class="item-no">A/03</span>
+        <div class="item-main">
+          <h3 class="item-t">Bill <span class="arrow" aria-label="to">→</span> calendar reminder</h3>
+          <p class="item-d">Paste a bill. Get the biller, amount and due date, and save a calendar file.</p>
+        </div>
+        <dl class="item-spec">
+          <div><dt>Setup</dt><dd>none</dd></div>
+          <div><dt>Runs</dt><dd>Gemini Nano on your device</dd></div>
+          <div><dt>Checked by</dt><dd>code: every value must be in the bill</dd></div>
+        </dl>
+        <div class="meter" aria-label="Uses: no cloud, Nano on every run, checked by code"><span class="m m-L2">Cloud</span><span class="m m-L1 on">Nano</span><span class="m m-L0 on">Code</span></div>
+      </li>
+      <li class="item">
+        <span class="item-no">A/04</span>
+        <div class="item-main">
+          <h3 class="item-t">Polite reply</h3>
+          <p class="item-d">Turns a blunt message into a polite one, with the facts kept.</p>
+        </div>
+        <dl class="item-spec">
+          <div><dt>Setup</dt><dd>pick a tone</dd></div>
+          <div><dt>Runs</dt><dd>Gemini Nano on your device</dd></div>
+          <div><dt>Checked by</dt><dd>code</dd></div>
+        </dl>
+        <div class="meter" aria-label="Uses: no cloud, Nano on every run, checked by code"><span class="m m-L2">Cloud</span><span class="m m-L1 on">Nano</span><span class="m m-L0 on">Code</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 03 HEAL -->
+<section class="sec sec-heal" id="heal" aria-labelledby="heal-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no">03 / Self-healing</p>
+      <h2 id="heal-h" class="display h2">The site changed.<br><span class="acid">The rule fixed itself.</span></h2>
+    </header>
+
+    <div class="heal-grid">
+      <div class="dom">
+        <div class="dom-pane">
+          <p class="pane-h"><span>Product page</span><span class="pane-tag">Before</span></p>
+<pre><code>&lt;main&gt;
+  &lt;h1&gt;Blue enamel kettle&lt;/h1&gt;
+  <mark class="hit">&lt;span&gt;$24.99&lt;/span&gt;</mark>  <span class="note">← saved rule</span>
+  &lt;p&gt;In stock&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+        <div class="dom-pane">
+          <p class="pane-h"><span>Product page</span><span class="pane-tag pane-tag-bad">After a redesign</span></p>
+<pre><code>&lt;main&gt;
+  &lt;section class="offer"&gt;
+    &lt;h1&gt;Blue enamel kettle&lt;/h1&gt;
+    <mark class="hit hit-new">&lt;p&gt;$24.99&lt;/p&gt;</mark>  <span class="note acid">← new rule</span>
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="heal-side">
+        <ol class="seq" id="seq">
+          <li class="seq-bad"><span class="tag tag-L0">L0</span><span><b>Rule failed.</b> The saved price line moved.</span></li>
+          <li><span class="tag tag-L1">L1</span><span><b>Nano re-found the price</b> by reading the page on this device.</span></li>
+          <li><span class="tag tag-L0">L0</span><span><b>Code tested the new line</b> against the live page. Passed.</span></li>
+          <li class="seq-ok"><span class="tag tag-L0">L0</span><span><b>Rule rewritten.</b> The next check needs no model again.</span></li>
+        </ol>
+        <div class="heal-count">
+          <p class="counter-label">Cloud calls to heal it</p>
+          <p class="heal-num">0</p>
+          <p class="fine">The cloud is a last resort, used only if Nano cannot find it and you turned cloud help on.</p>
+        </div>
+      </div>
+    </div>
+    <p class="quote"><span class="quote-k">Ledger line, sample run</span><code>price rule failed (the saved line moved) → Nano re-located the price → healed → already alerted for this drop</code></p>
+  </div>
+</section>
+
+<!-- 04 LEDGER -->
+<section class="sec" id="ledger" aria-labelledby="ledger-h">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="sec-no">04 / What left your device</p>
+        <h2 id="ledger-h" class="display h2">Every run logged.<br><span class="acid">Every word sent, shown.</span></h2>
+      </div>
+      <p class="sec-lede">The Activity ledger records the level of every run and why. Cloud rows carry the exact text that was sent. Before setup sends anything, you see the list and press Allow. Say no, and Gemini Nano sets it up on the device instead.</p>
+    </header>
+
+    <div class="tally" id="tally" aria-live="polite"></div>
+    <p class="tally-src" id="tally-src"></p>
+
+    <div class="ledger" role="table" aria-label="Activity ledger" id="ledger-table">
+      <div class="lg-row lg-head" role="row">
+        <span role="columnheader">Time</span><span role="columnheader">Automation</span><span role="columnheader">Level</span><span role="columnheader" class="r">ms</span><span role="columnheader">Why</span><span role="columnheader">Sent to cloud AI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CREATE -->
+<section class="sec" id="create" aria-labelledby="create-h">
+  <div class="wrap create-grid">
+    <header class="sec-head">
+      <p class="sec-no">05 / Create with cloud</p>
+      <h2 id="create-h" class="display h2">Describe it.<br>Cloud builds it.<br><span class="acid">Device runs it.</span></h2>
+      <p class="sec-lede">Write what you want in plain words. Gemini in the cloud plans and drafts a recipe, a validator checks every step, and Gemini Nano tries it on your device before you keep it. Then share it so others skip the cloud step.</p>
+      <a class="btn btn-line" href="/hybrid.html#/app">Open Create in the app <span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="term" id="term" aria-label="Example of creating an automation">
+      <p class="term-h"><span>create</span><span class="term-src">Sample run</span></p>
+      <div class="term-body">
+        <p class="t-prompt"><span class="ps">&gt;</span> <span id="type-target" data-text="When I paste the text of a bill, pull out who it is from, the amount due as a number, the currency code and the due date as YYYY-MM-DD, so I can add a reminder to my calendar. Only use values that appear in the bill."></span><span class="caret" aria-hidden="true"></span></p>
+        <ol class="t-out" id="t-out">
+          <li><span class="tag tag-L2">L2</span>gemini-3.5-flash planned the steps</li>
+          <li><span class="tag tag-L2">L2</span>gemini-3.5-flash drafted the recipe</li>
+          <li><span class="tag tag-L0">L0</span>validator checked steps, permissions, schema: ok</li>
+          <li><span class="tag tag-L1">L1</span>Gemini Nano tried a sample bill: passed the checks</li>
+          <li class="t-done">Ready: <b>Bill to reminder</b> · 2 cloud calls to build · 0 to run</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech" aria-labelledby="tech-h">
+  <div class="wrap">
+    <h2 id="tech-h" class="sec-no">Built on</h2>
+    <ul class="tech-list">
+      <li><b>Firebase AI Logic</b><span>hybrid inference: on device first, cloud when it is needed</span></li>
+      <li><b>Gemini Nano in Chrome</b><span>reads pages and text on your machine</span></li>
+      <li><b>Gemini, cloud</b><span>sets automations up and builds new ones</span></li>
+      <li><b>App Check · Remote Config</b><span>guards cloud calls; models and limits set remotely</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="final-h">
+  <a class="final-link" href="/hybrid.html#/app">
+    <span class="final-k">Set it up once</span>
+    <span id="final-h" class="display final-t">Launch the app <span class="final-arrow" aria-hidden="true">→</span></span>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span class="mark mark-sm"><span class="mark-box" aria-hidden="true"></span>ONCE</span>
+    <span>Built for #BuildHybridAI.</span>
+    <span>Sample runs on this page are labeled. Your own runs live in the app, in this browser.</span>
+  </div>
+</footer>
+
+<script src="./terminal.js"></script>
+</body>
+</html>

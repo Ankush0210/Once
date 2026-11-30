@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once Run Printer</title>
+<meta name="description" content="Once prototype: every automation run prints a receipt. Sample data only.">
+<style>
+:root {
+  --ink: #0c0f14;
+  --ink-2: #141922;
+  --ink-3: #1d2430;
+  --ink-line: #333c4c;
+  --on-ink: #ecebe4;
+  --on-ink-dim: #a9adb6;
+  --paper: #f4f0e5;
+  --paper-2: #e9e3d3;
+  --print: #1c1b18;
+  --print-dim: #57534a;
+  --stamp: #b8301d;      /* stamp ink on paper: 5.3:1 */
+  --stamp-hi: #f2603f;   /* same ink, lit, on deep ink: 5.6:1 */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+  --board: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --s-0: 12px; --s-1: 14px; --s-2: 16px; --s-3: 20px; --s-4: 28px; --s-5: 44px;
+  --gut: clamp(16px, 4vw, 56px);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html.still { scroll-behavior: auto; }
+body {
+  margin: 0; background: var(--ink); color: var(--on-ink);
+  font: 400 var(--s-2)/1.5 var(--mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--stamp-hi); outline-offset: 3px; }
+.paper :focus-visible, .slip :focus-visible { outline-color: var(--stamp); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gut); }
+
+/* ---------- top bar: the printer's control strip ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ink) 92%, transparent); border-bottom: 1px solid var(--ink-line); backdrop-filter: none; }
+.bar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.plate { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.plate b { font-size: 22px; font-weight: 800; letter-spacing: .32em; }
+.plate span { font-size: var(--s-0); color: var(--on-ink-dim); letter-spacing: .12em; }
+.bar nav { display: flex; gap: 4px; margin-left: auto; }
+.bar nav a { font-size: var(--s-1); text-decoration: none; padding: 8px 12px; letter-spacing: .08em; color: var(--on-ink-dim); }
+.bar nav a:hover { color: var(--on-ink); text-decoration: underline; text-underline-offset: 4px; }
+.btn-ink { font: 700 var(--s-1)/1 var(--mono); letter-spacing: .08em; color: var(--on-ink); background: transparent; border: 1px solid var(--on-ink-dim); padding: 10px 14px; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+.btn-ink:hover { border-color: var(--on-ink); }
+.btn-ink .glyph { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.btn-ink[aria-pressed="true"] .glyph { border: 0; width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: var(--stamp-hi); box-shadow: 0 0 10px var(--stamp-hi); flex: none; }
+.ledline { display: flex; gap: 10px; align-items: center; font-size: var(--s-0); color: var(--on-ink-dim); letter-spacing: .1em; white-space: nowrap; }
+.ledline .led { animation: blink 2s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .25; box-shadow: none; } }
+
+/* ---------- shared ---------- */
+.label { font-size: var(--s-0); letter-spacing: .18em; text-transform: uppercase; color: var(--on-ink-dim); margin: 0 0 14px; display: flex; gap: 14px; align-items: center; }
+.label i { font-style: normal; color: var(--stamp-hi); }
+.label::after { content: ""; flex: 1; border-top: 1px dashed var(--ink-line); }
+h1, h2, h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.04em; line-height: .92; }
+h2 { font-size: clamp(34px, 5vw, 64px); }
+section { padding: clamp(56px, 8vw, 112px) 0 0; }
+.lede { font-size: clamp(16px, 1.4vw, 19px); color: var(--on-ink-dim); max-width: 58ch; }
+.lede b { color: var(--on-ink); font-weight: 700; }
+
+/* ---------- paper ---------- */
+.paper {
+  --edge: 9px;
+  position: relative; color: var(--print); background: var(--paper) var(--paper-grain);
+  font-size: var(--s-1); line-height: 1.55; padding: 22px 22px 26px;
+  text-shadow: 0 0 .6px rgba(28,27,24,.55); /* thermal bleed */
+}
+.zig-b { -webkit-mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--edge) * 2) var(--edge) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge)) no-repeat; mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--edge) * 2) var(--edge) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge)) no-repeat; padding-bottom: calc(26px + var(--edge)); }
+.rule { border: 0; border-top: 1.5px dashed var(--print-dim); margin: 10px 0; opacity: .8; }
+.rule.double { border-top: 4px double var(--print); opacity: 1; }
+.ln { display: flex; gap: 8px; align-items: baseline; }
+.ln > :first-child { flex: none; }
+/* leader dots are absolutely placed so their long string never widens a grid column */
+.ln .dots { flex: 1; position: relative; overflow: hidden; align-self: stretch; color: var(--print-dim); min-width: 12px; }
+.ln .dots::before { position: absolute; left: 0; bottom: .25em; white-space: nowrap; line-height: 1; content: "................................................................................................................................"; letter-spacing: .1em; }
+.ln > :last-child { flex: none; text-align: right; font-weight: 700; }
+.ln.wrapv { flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+.ln.wrapv .dots { min-width: 24px; }
+.ln.wrapv > :last-child { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; margin-left: auto; }
+.center { text-align: center; }
+.tiny { font-size: var(--s-0); color: var(--print-dim); letter-spacing: .06em; }
+.inv { background: var(--print); color: var(--paper); padding: 1px 6px; text-shadow: none; font-weight: 700; }
+.barcode { height: 38px; margin: 12px 0 4px; background: repeating-linear-gradient(90deg, var(--print) 0 2px, transparent 2px 4px, var(--print) 4px 5px, transparent 5px 8px, var(--print) 8px 11px, transparent 11px 12px, var(--print) 12px 13px, transparent 13px 17px); }
+
+/* rubber stamp: decorative; the same facts are printed as text */
+.stamp {
+  position: absolute; pointer-events: none; color: var(--stamp); border: 4px solid currentColor; outline: 2px solid currentColor; outline-offset: 3px;
+  padding: 6px 12px 4px; font: 900 22px/1 var(--board); letter-spacing: .04em; text-transform: uppercase; text-align: center;
+  transform: rotate(-11deg); filter: url(#rough); mix-blend-mode: multiply; opacity: .9; text-shadow: none; white-space: nowrap;
+}
+.stamp small { display: block; font: 700 11px/1.3 var(--mono); letter-spacing: .14em; margin-top: 3px; }
+.thunk { animation: thunk .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes thunk { 0% { transform: rotate(-4deg) scale(2.2); opacity: 0; } 60% { opacity: .95; } 100% { transform: rotate(-11deg) scale(1); opacity: .9; } }
+
+/* ---------- hero ---------- */
+.hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; padding-top: clamp(40px, 6vw, 80px); }
+.hero-copy { grid-column: 1 / span 7; padding-top: 24px; }
+.hero h1 { font-size: clamp(40px, 5.8vw, 84px); letter-spacing: -.055em; }
+.hero h1 .stampword { color: var(--stamp-hi); display: inline-block; }
+.typing .stampword { animation: type 2.6s steps(16, end) both; }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.hero .lede { margin: 28px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn-stamp { font: 800 var(--s-2)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--stamp-hi); border: 0; padding: 16px 20px; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; box-shadow: 4px 4px 0 var(--on-ink); }
+.btn-stamp:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--on-ink); }
+.btn-stamp:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--on-ink); }
+.btn-line { background: transparent; cursor: pointer; font: 700 var(--s-2)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink); border: 1px solid var(--on-ink); padding: 15px 20px; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
+.facts { grid-column: 1 / span 7; grid-row: 2; margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink-line); }
+.facts li { padding: 16px 16px 0 0; font-size: var(--s-1); color: var(--on-ink-dim); }
+.facts li + li { padding-left: 16px; border-left: 1px solid var(--ink-line); }
+.facts b { display: block; color: var(--on-ink); font-size: var(--s-1); letter-spacing: .1em; margin-bottom: 4px; }
+.facts b i { font-style: normal; color: var(--stamp-hi); }
+
+.printer-col { grid-column: 8 / span 5; grid-row: 1 / span 2; position: relative; display: flex; flex-direction: column; align-items: center; }
+.printer { position: relative; z-index: 2; width: min(100%, 470px); height: 118px; background: linear-gradient(#2a3240, #161b24 70%); border: 1px solid #424c5e; border-radius: 6px 6px 3px 3px; box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+.printer .name { position: absolute; left: 18px; top: 16px; font-size: var(--s-0); letter-spacing: .28em; color: var(--on-ink-dim); }
+.printer .name b { color: var(--on-ink); }
+.printer .status { position: absolute; right: 18px; top: 14px; }
+.printer .grille { position: absolute; left: 18px; right: 18px; top: 44px; height: 18px; background: repeating-linear-gradient(90deg, #0b0e13 0 3px, transparent 3px 7px); opacity: .7; }
+.slot { position: absolute; left: 50%; bottom: 14px; width: 86%; transform: translateX(-50%); height: 10px; background: #000; border-radius: 3px; box-shadow: inset 0 3px 4px #000, 0 1px 0 rgba(255,255,255,.1); }
+.feedwin { position: relative; z-index: 1; width: min(100% - 24px, 400px); margin-top: -18px; overflow: hidden; padding: 0 0 44px; }
+.hero-receipt { transform-origin: top; }
+.feeding .hero-receipt { animation: feedout 2.6s steps(36, end) both; }
+@keyframes feedout { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.hero-receipt .total { font-size: clamp(44px, 5vw, 64px); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: 4px 0 2px; }
+.totrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.hero-receipt .stamp { position: relative; flex: none; font-size: 24px; margin-right: 6px; transform: rotate(-7deg); }
+.curl { position: relative; height: 46px; margin: 8px -22px -26px; background: linear-gradient(var(--paper) 0%, #d9d3c3 30%, #fffdf6 52%, #b9b2a1 78%, #8d8778 100%); clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%); border-radius: 0 0 50% 50% / 0 0 30% 30%; }
+.curl-shadow { width: 70%; height: 30px; margin: -46px auto 0; background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); position: relative; z-index: 0; }
+.sample-tag { display: inline-block; border: 1.5px solid var(--print); padding: 0 6px; font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+
+/* ---------- rate card ---------- */
+.rate { margin-top: clamp(48px, 7vw, 96px); }
+.rate .paper { padding: 28px clamp(18px, 3vw, 40px) 32px; }
+.rate-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; }
+.rate-head h2 { font-size: clamp(26px, 3.2vw, 40px); color: var(--print); }
+.rate table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.rate th { text-align: left; font-size: var(--s-0); letter-spacing: .16em; color: var(--print-dim); font-weight: 700; padding: 0 16px 10px 0; border-bottom: 4px double var(--print); }
+.rate td { vertical-align: top; padding: 16px 16px 16px 0; border-bottom: 1.5px dashed var(--print-dim); font-size: var(--s-2); }
+.rate td:first-child { white-space: nowrap; }
+.lvl { display: inline-block; font-weight: 800; letter-spacing: .06em; }
+.lvl small { display: block; font-size: var(--s-0); font-weight: 400; color: var(--print-dim); letter-spacing: .12em; }
+.rate .when { color: var(--print); max-width: 52ch; }
+.rate .fee { font-weight: 800; white-space: nowrap; }
+.rate .out { font-size: var(--s-1); }
+.rate tr:last-child td { border-bottom: 0; }
+
+/* ---------- menu board ---------- */
+.board {
+  position: relative; margin-top: 28px; padding: clamp(20px, 3vw, 44px);
+  background: #07090c repeating-linear-gradient(#07090c 0 31px, #000 31px 32px, #12161d 32px 33px);
+  border: 14px solid #2b313b; border-image: linear-gradient(135deg, #59606c, #23282f 40%, #4b525d 60%, #1c2027) 1;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.9);
+  font-family: var(--board);
+}
+.board-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; padding-bottom: 18px; border-bottom: 2px solid #3a414d; }
+.board-title h2 { font-family: var(--board); font-weight: 800; letter-spacing: .02em; font-stretch: condensed; font-size: clamp(32px, 4.6vw, 64px); color: #f3f1ea; line-height: 1; }
+.board-title p { margin: 0; font: 400 var(--s-1)/1.5 var(--mono); color: var(--on-ink-dim); max-width: 44ch; }
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu > li { border-bottom: 2px solid #1c222b; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3ch 1fr auto 28px; gap: 4px 20px; align-items: baseline; padding: 20px 4px; color: #f3f1ea; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.item .no { font: 700 var(--s-1) var(--mono); color: var(--on-ink-dim); }
+.item .nm { font-weight: 800; font-stretch: condensed; font-size: clamp(24px, 3.1vw, 42px); letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; display: flex; gap: 14px; align-items: baseline; }
+.item .nm::after { content: ""; flex: 1; border-bottom: 3px dotted #59606c; transform: translateY(-6px); min-width: 20px; }
+.item .what { grid-column: 2; font: 400 var(--s-1)/1.5 var(--mono); color: var(--on-ink-dim); }
+.item .tags { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.tag { font: 800 var(--s-1)/1 var(--mono); letter-spacing: .08em; padding: 7px 9px 6px; border: 2px solid #f3f1ea; color: #f3f1ea; white-space: nowrap; }
+.tag.alt { border-style: dashed; border-color: var(--on-ink-dim); color: var(--on-ink-dim); font-weight: 700; }
+.tag.hot { background: var(--stamp-hi); border-color: var(--stamp-hi); color: var(--ink); }
+.item .chev { grid-column: 4; grid-row: 1; font: 800 22px/1 var(--mono); color: var(--on-ink-dim); transition: transform .2s; }
+.item[open] .chev { transform: rotate(45deg); color: var(--stamp-hi); }
+.ticket { margin: 0 0 22px calc(3ch + 24px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font: 400 var(--s-1)/1.5 var(--mono); border: 1px solid #3a414d; }
+.ticket div { padding: 14px 16px; }
+.ticket div + div { border-left: 1px solid #3a414d; }
+.ticket b { display: block; font-size: var(--s-0); letter-spacing: .16em; color: var(--on-ink-dim); margin-bottom: 4px; font-weight: 700; }
+.ticket a { color: var(--stamp-hi); font-weight: 700; }
+.special { margin-top: 30px; display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
+.special h3 { font-family: var(--board); font-stretch: condensed; font-size: clamp(28px, 3.4vw, 46px); color: var(--stamp-hi); letter-spacing: .02em; line-height: 1; }
+.special > div > p { font: 400 var(--s-1)/1.6 var(--mono); color: var(--on-ink-dim); margin: 12px 0 0; }
+.special label { display: block; font: 700 var(--s-0)/1 var(--mono); letter-spacing: .16em; color: var(--on-ink); margin-bottom: 8px; }
+.special textarea { width: 100%; min-height: 96px; resize: vertical; font: 400 var(--s-2)/1.5 var(--mono); color: var(--on-ink); background: #0f1319; border: 1px solid #59606c; padding: 12px; }
+.special .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+.consent { margin-top: 16px; }
+.consent .paper { font-family: var(--mono); }
+.consent pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; font: 700 var(--s-1)/1.5 var(--mono); }
+.consent .row button[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* ---------- order + roll ---------- */
+.desk { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); margin-top: 28px; align-items: start; }
+.slip-col { position: sticky; top: 84px; }
+.slip { position: relative; background: var(--paper) var(--paper-grain); color: var(--print); padding: 0; transform: rotate(-.8deg); box-shadow: 10px 14px 0 rgba(0,0,0,.35); }
+.slip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; background: radial-gradient(circle at 10px 9px, var(--ink) 4px, transparent 4.5px) 0 0 / 20px 18px repeat-x; }
+.slip-in { padding: 36px clamp(18px, 2.4vw, 30px) 26px; }
+.slip-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 4px double var(--print); padding-bottom: 10px; }
+.slip-top h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.03em; }
+.slip-top .ord { font-size: var(--s-0); letter-spacing: .14em; color: var(--print-dim); white-space: nowrap; }
+.field { padding: 16px 0 14px; border-bottom: 1.5px dashed var(--print-dim); }
+.field label, .field .flabel { display: flex; gap: 10px; font-size: var(--s-0); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--print); }
+.field label i, .field .flabel i { font-style: normal; color: var(--stamp); }
+.field input { width: 100%; margin-top: 8px; font: 700 17px/1.3 var(--mono); color: var(--print); background: transparent; border: 0; border-bottom: 2px solid var(--print); padding: 6px 2px; border-radius: 0; }
+.field input:focus { outline: none; background: rgba(184,48,29,.08); border-bottom-color: var(--stamp); }
+.field input:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.field .help { font-size: var(--s-0); color: var(--print-dim); margin-top: 6px; }
+.field .err { font-size: var(--s-1); color: var(--stamp); font-weight: 700; margin-top: 6px; }
+.field .err:empty { display: none; }
+.money { display: flex; align-items: baseline; gap: 8px; }
+.fixed { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 10px; font-weight: 700; font-size: var(--s-2); }
+.box { display: inline-flex; align-items: center; gap: 10px; }
+.box::before { content: "X"; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--print); font-weight: 800; font-size: 14px; color: var(--stamp); }
+.sendbox { margin-top: 16px; border: 2px solid var(--print); padding: 12px 14px; font-size: var(--s-1); }
+.sendbox b.h { display: block; letter-spacing: .14em; font-size: var(--s-0); }
+.sendbox ol { margin: 6px 0 0; padding-left: 20px; }
+.sendbox code { font-family: var(--mono); overflow-wrap: anywhere; font-weight: 700; }
+.slip-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+.slip .btn-stamp { background: var(--stamp); color: var(--paper); box-shadow: 4px 4px 0 var(--print); }
+.slip .btn-stamp:hover { box-shadow: 5px 5px 0 var(--print); }
+.slip .note { font-size: var(--s-0); color: var(--print-dim); flex: 1; min-width: 180px; }
+.carbon { height: 14px; margin: 0 10px; background: var(--paper-2); transform: rotate(.6deg); box-shadow: 8px 10px 0 rgba(0,0,0,.3); }
+
+.roll-col { min-width: 0; }
+.rollhead { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { font: 700 var(--s-0)/1 var(--mono); letter-spacing: .1em; color: var(--on-ink-dim); background: transparent; border: 1px solid var(--ink-line); padding: 10px 10px; min-height: 40px; cursor: pointer; }
+.filters button[aria-pressed="true"] { color: var(--ink); background: var(--on-ink); border-color: var(--on-ink); }
+.clock { font-size: var(--s-1); color: var(--on-ink-dim); display: flex; align-items: center; gap: 10px; }
+.clock b { color: var(--on-ink); font-variant-numeric: tabular-nums; }
+.roll-printer { position: relative; z-index: 3; height: 74px; background: linear-gradient(#2a3240, #161b24 80%); border: 1px solid #424c5e; border-radius: 6px 6px 3px 3px; box-shadow: 0 18px 30px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: space-between; padding: 0 18px 18px; gap: 12px; }
+.roll-printer .name { font-size: var(--s-0); letter-spacing: .24em; color: var(--on-ink-dim); }
+.roll-printer .slot { bottom: 12px; width: 88%; }
+.roll-printer .btn-ink { min-height: 36px; padding: 8px 12px; font-size: var(--s-0); }
+.roll { position: relative; margin: -10px 22px 0; max-height: 1180px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #59606c transparent; padding-bottom: 60px; }
+.roll:focus-visible { outline-offset: -3px; }
+.roll ol { list-style: none; margin: 0; padding: 0; }
+.roll li { overflow: hidden; }
+.roll li.hidden { display: none; }
+.roll .paper { padding: 18px 20px 14px; }
+.roll li:first-child .paper { padding-top: 26px; }
+.tear { height: 18px; position: relative; background: var(--paper) var(--paper-grain); }
+.tear::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: 2px dotted var(--print-dim); }
+.tear span { position: absolute; right: 14px; top: 1px; background: var(--paper); color: var(--print-dim); font-size: 10px; letter-spacing: .2em; padding: 0 6px; }
+.rc-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 700; }
+.rc-level { margin: 8px 0 6px; font-size: var(--s-3); font-weight: 800; letter-spacing: .02em; }
+.rc-level span { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rc-level.l1 span, .rc-level.l2 span { background: var(--print); color: var(--paper); padding: 0 8px; text-shadow: none; }
+.rc-level.l2 span { background: transparent; color: var(--print); border: 2px solid var(--print); padding: 0 6px; }
+.rc .why { font-size: var(--s-1); margin: 6px 0 0; }
+.rc .stamp { right: 18px; top: 62px; font-size: 20px; } /* sits beside the LEVEL line, clear of the date */
+.roll li.new { animation: grow 1.5s steps(26, end) both; display: flex; flex-direction: column; justify-content: flex-end; }
+@keyframes grow { from { max-height: 0; } to { max-height: 720px; } }
+.roll-end { position: absolute; left: 22px; right: 22px; height: 0; }
+.rollcurl { pointer-events: none; position: sticky; bottom: -60px; margin: -40px 0 0; height: 100px; background: linear-gradient(rgba(12,15,20,0), var(--ink) 85%); }
+.totals { margin: 28px 0 0; }
+.totals .paper { padding: 18px 20px 22px; }
+.totals h3 { font-size: var(--s-3); letter-spacing: 0; }
+.totgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+
+footer { margin-top: clamp(64px, 9vw, 120px); border-top: 1px solid var(--ink-line); padding: 28px 0 48px; font-size: var(--s-1); color: var(--on-ink-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+/* ---------- motion off ---------- */
+html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .hero-copy { grid-column: 1 / -1; }
+  .printer-col { grid-column: 1 / -1; grid-row: auto; }
+  .facts { grid-column: 1 / -1; grid-row: auto; }
+  .desk { grid-template-columns: 1fr; }
+  .slip-col { position: static; }
+  .ticket { grid-template-columns: 1fr 1fr; }
+  .ticket div:nth-child(3) { border-left: 0; }
+  .ticket div:nth-child(n+3) { border-top: 1px solid #3a414d; }
+  .special { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .bar .wrap { gap: 12px; height: 56px; }
+  .bar nav { display: none; }
+  .plate span { display: none; }
+  .ledline { margin-left: auto; }
+  .btn-ink .txt-long { display: none; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li, .facts li + li { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--ink-line); }
+  .rate thead { display: none; }
+  .rate tr { display: block; border-bottom: 1.5px dashed var(--print-dim); padding: 14px 0; }
+  .rate tr:last-child { border-bottom: 0; }
+  .rate td { display: block; border: 0; padding: 4px 0; }
+  .rate td[data-k]::before { content: attr(data-k) " "; font-size: var(--s-0); letter-spacing: .14em; color: var(--print-dim); display: block; }
+  .board { border-width: 8px; padding: 16px 14px; }
+  .item summary { grid-template-columns: 1fr 24px; gap: 8px 10px; padding: 16px 0; }
+  .item .no { display: none; }
+  .item .nm { grid-column: 1; }
+  .item .nm::after { display: none; }
+  .item .what { grid-column: 1 / -1; }
+  .item .tags { grid-column: 1 / -1; grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .item .chev { grid-column: 2; }
+  .ticket { margin-left: 0; grid-template-columns: 1fr; }
+  .ticket div + div { border-left: 0; border-top: 1px solid #3a414d; }
+  .roll { margin: -10px 10px 0; max-height: 900px; }
+  .roll-printer { padding: 0 12px 18px; }
+  .roll-printer .name { letter-spacing: .14em; }
+  .totgrid { grid-template-columns: 1fr; }
+  .slip { transform: none; }
+  .hero-receipt .stamp { font-size: 17px; padding: 5px 8px 3px; }
+  .rc-level { font-size: var(--s-2); }
+  .roll-printer .btn-ink { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.5 0 0 0 1.45" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="plate" href="#top" aria-label="Once, home"><b>ONCE</b><span>RUN PRINTER · PROTOTYPE</span></a>
+    <nav aria-label="Sections">
+      <a href="#menu">MENU</a><a href="#order">ORDER SLIP</a><a href="#roll">THE ROLL</a>
+    </nav>
+    <span class="ledline" id="barStatus"><span class="led" aria-hidden="true"></span><span>PAPER OK</span></span>
+    <button class="btn-ink" id="motionBtn" type="button" aria-pressed="false"><span class="glyph" aria-hidden="true"></span><span><span class="txt-long">PAUSE </span>MOTION</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. hero -->
+  <section class="hero" aria-labelledby="h1" style="padding-top:0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label"><i>ONCE</i> A STORE OF BROWSER AUTOMATIONS YOU CAN ALSO BUILD</p>
+        <h1 id="h1">Set up once.<br>Run on device.<br><span class="stampword">Print a receipt.</span></h1>
+        <p class="lede">The big cloud model (Gemini, via Firebase AI Logic) sets an automation up <b>once</b> for you. After that every run happens on your device, usually with <b>no model at all</b>, and every run prints a receipt: what was read, which level did the work, how long it took, and what (if anything) left your device.</p>
+        <div class="cta">
+          <a class="btn-stamp" href="#order">Fill an order slip</a>
+          <a class="btn-line" href="#menu">Read the menu</a>
+        </div>
+      </div>
+      <ul class="facts" aria-label="The three levels">
+          <li><b><i>L0</i> NO MODEL</b>Plain code checks your rule. $0 in model fees.</li>
+          <li><b><i>L1</i> ON DEVICE (NANO)</b>The page changed? Nano re-finds the price on your device.</li>
+          <li><b><i>L2</i> CLOUD</b>Setup and building only. You see what is sent first.</li>
+      </ul>
+
+      <div class="printer-col" aria-label="Sample receipt from one price check">
+        <div class="printer" aria-hidden="true">
+          <span class="name"><b>ONCE</b> · RUN PRINTER</span>
+          <span class="status ledline"><span class="led"></span>CHECKING</span>
+          <span class="grille"></span>
+          <span class="slot"></span>
+        </div>
+        <div class="feedwin" id="heroFeed">
+          <div class="hero-receipt">
+            <div class="paper">
+              <div class="center"><b style="letter-spacing:.3em">ONCE</b><br><span class="tiny">RUN RECEIPT · <span class="sample-tag">SAMPLE</span></span></div>
+              <hr class="rule">
+              <div class="ln"><span>AUTOMATION</span><span class="dots"></span><span>PRICE DROP ALERT</span></div>
+              <div class="ln wrapv"><span>PAGE</span><span class="dots"></span><span>demo-shop.example/aurora-kettle</span></div>
+              <div class="ln"><span>RUN #0042</span><span class="dots"></span><span>29 NOV 2026 14:02</span></div>
+              <hr class="rule">
+              <div class="ln"><span>LEVEL</span><span class="dots"></span><span class="inv">NO MODEL</span></div>
+              <div class="ln"><span>PRICE READ</span><span class="dots"></span><span>2,499.00</span></div>
+              <div class="ln"><span>YOUR PRICE</span><span class="dots"></span><span>2,200.00</span></div>
+              <div class="ln"><span>RULE  READ &lt;= YOURS</span><span class="dots"></span><span>NO</span></div>
+              <div class="ln"><span>ALERT</span><span class="dots"></span><span>NONE</span></div>
+              <hr class="rule">
+              <div class="ln"><span>TIME</span><span class="dots"></span><span>38 MS</span></div>
+              <div class="ln"><span>SENT OFF DEVICE</span><span class="dots"></span><span>NOTHING</span></div>
+              <hr class="rule double">
+              <div class="tiny">MODEL FEES</div>
+              <div class="totrow"><div class="total">$0.00</div><div class="stamp" id="heroStamp" aria-hidden="true">NO MODEL<small>$0.00 FEES</small></div></div>
+              <div class="tiny">NEXT CHECK IN 2:00 · ALERTS ONCE PER DROP</div>
+              <div class="barcode" aria-hidden="true"></div>
+              <div class="curl" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="curl-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- rate card -->
+    <div class="wrap rate">
+      <div class="paper zig-b">
+        <div class="rate-head">
+          <h2>Rate card</h2>
+          <span class="tiny">WHO DOES THE WORK ON EACH RUN · LEVEL NAMES AS PRINTED ON EVERY RECEIPT</span>
+        </div>
+        <table>
+          <thead><tr><th scope="col">LEVEL</th><th scope="col">WHEN IT RUNS</th><th scope="col">MODEL FEES</th><th scope="col">LEAVES YOUR DEVICE</th></tr></thead>
+          <tbody>
+            <tr><td><span class="lvl">NO MODEL<small>L0 · PLAIN CODE</small></span></td><td class="when" data-k="WHEN">Most runs. Code reads the page and checks your rule, for example "price read &lt;= your price".</td><td class="fee" data-k="MODEL FEES">$0.00</td><td class="out" data-k="LEAVES DEVICE">Nothing</td></tr>
+            <tr><td><span class="lvl">ON DEVICE (NANO)<small>L1 · GEMINI NANO</small></span></td><td class="when" data-k="WHEN">When the page changed and code can't find the price, Nano re-finds it on your device and the rule is rebuilt. Also extracts bills and rewrites replies.</td><td class="fee" data-k="MODEL FEES">Runs on your device</td><td class="out" data-k="LEAVES DEVICE">Nothing</td></tr>
+            <tr><td><span class="lvl">CLOUD<small>L2 · GEMINI IN THE CLOUD</small></span></td><td class="when" data-k="WHEN">Only for setup, for building new automations, or for help you explicitly allow.</td><td class="fee" data-k="MODEL FEES">Cloud call</td><td class="out" data-k="LEAVES DEVICE">Only what you approved. You see exactly what is sent first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. store / menu board -->
+  <section id="menu" aria-labelledby="menuH">
+    <div class="wrap">
+      <p class="label"><i>02</i> THE STORE</p>
+      <div class="board">
+        <div class="board-title">
+          <h2 id="menuH">Today's automations</h2>
+          <p>The column on the right is who does the work on a normal run. Open a line to see what it reads and what leaves your device.</p>
+        </div>
+        <ol class="menu">
+          <li><details class="item" id="itemPrice">
+            <summary><span class="no">01</span><span class="nm">Price drop alert</span><span class="tags"><span class="tag">NO MODEL</span><span class="tag alt">ON DEVICE (NANO) IF PAGE CHANGES</span></span><span class="chev" aria-hidden="true">+</span><span class="what">You give a product page and your price. Checks every 2 min. Alerts once per drop.</span></summary>
+            <div class="ticket"><div><b>READS</b>The price on the product page you gave</div><div><b>NORMAL RUN</b>NO MODEL: code compares it to your price</div><div><b>SETUP</b>CLOUD, once, after you see what is sent</div><div><b>NEXT</b><a href="#order">Fill the order slip</a></div></div>
+          </details></li>
+          <li><details class="item">
+            <summary><span class="no">02</span><span class="nm">Results posted watcher</span><span class="tags"><span class="tag">NO MODEL</span></span><span class="chev" aria-hidden="true">+</span><span class="what">Checks a results page every 2 min. Alerts when results post.</span></summary>
+            <div class="ticket"><div><b>READS</b>The results page you gave</div><div><b>NORMAL RUN</b>NO MODEL: code checks whether results are up</div><div><b>SETUP</b>CLOUD, once, after you see what is sent</div><div><b>ALERT</b>Once, when results post</div></div>
+          </details></li>
+          <li><details class="item">
+            <summary><span class="no">03</span><span class="nm">Bill to calendar reminder</span><span class="tags"><span class="tag">ON DEVICE (NANO)</span></span><span class="chev" aria-hidden="true">+</span><span class="what">Paste a bill. You get the amount, the due date and a calendar file.</span></summary>
+            <div class="ticket"><div><b>READS</b>Only the bill text you paste</div><div><b>NORMAL RUN</b>ON DEVICE (NANO) extracts amount and due date</div><div><b>CHECK</b>Code confirms both values appear in the bill</div><div><b>OUTPUT</b>A calendar file</div></div>
+          </details></li>
+          <li><details class="item">
+            <summary><span class="no">04</span><span class="nm">Polite reply</span><span class="tags"><span class="tag">ON DEVICE (NANO)</span></span><span class="chev" aria-hidden="true">+</span><span class="what">Turns a blunt message into a polite one. The facts are kept.</span></summary>
+            <div class="ticket"><div><b>READS</b>Only the message you give it</div><div><b>NORMAL RUN</b>ON DEVICE (NANO) rewrites it</div><div><b>KEEPS</b>The facts in your message</div><div><b>LEAVES DEVICE</b>Nothing</div></div>
+          </details></li>
+        </ol>
+
+        <div class="special" aria-labelledby="specialH">
+          <div>
+            <h3 id="specialH">Not on the menu? Create with cloud.</h3>
+            <p>Describe an automation. The cloud builds it once. Before anything is sent you get a pre-print of the exact request, and nothing goes until you press send.</p>
+          </div>
+          <form id="createForm" novalidate>
+            <label for="idea">DESCRIBE YOUR AUTOMATION</label>
+            <textarea id="idea" maxlength="600" placeholder="e.g. Tell me when the Northfield Water bill page shows a new bill.">Tell me when the Northfield Water bill page shows a new bill.</textarea>
+            <div class="row">
+              <button class="btn-stamp" type="submit">Preview what will be sent</button>
+              <span class="tiny" style="color:var(--on-ink-dim)" id="ideaCount"></span>
+            </div>
+            <div class="consent" id="consent" hidden>
+              <div class="paper zig-b" role="region" aria-labelledby="consentH" tabindex="-1" id="consentPaper">
+                <div class="rc-head"><span id="consentH">CLOUD REQUEST · NOT SENT</span><span class="sample-tag">PROTOTYPE</span></div>
+                <hr class="rule">
+                <div class="ln"><span>LEVEL</span><span class="dots"></span><span>CLOUD</span></div>
+                <div class="ln"><span>WHY</span><span class="dots"></span><span>BUILD A NEW AUTOMATION</span></div>
+                <hr class="rule">
+                <div class="tiny">EXACT TEXT THAT WOULD BE SENT</div>
+                <pre id="consentText"></pre>
+                <div class="ln"><span>ANYTHING ELSE</span><span class="dots"></span><span>NOTHING</span></div>
+                <hr class="rule">
+                <div class="row">
+                  <button class="btn-stamp" type="button" disabled aria-describedby="protoNote" style="background:var(--stamp);color:var(--paper);box-shadow:4px 4px 0 var(--print)">Send to cloud</button>
+                  <button class="btn-line" type="button" id="consentCancel" style="color:var(--print);border-color:var(--print)">Cancel</button>
+                </div>
+                <p class="tiny" id="protoNote">Prototype page: the send button is off and nothing is sent.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 + 4. order slip and the roll -->
+  <section id="order" aria-labelledby="deskH">
+    <div class="wrap">
+      <p class="label"><i>03</i> ORDER SLIP <i>04</i> THE ROLL</p>
+      <h2 id="deskH">Fill the slip. Watch it print.</h2>
+      <p class="lede" style="margin-top:16px">The roll on the right is the Activity ledger. Every run is a receipt with its time, level, milliseconds, what was read, and what left your device. Nothing is summarised away.</p>
+
+      <div class="desk">
+        <div class="slip-col">
+          <form class="slip" id="slip" novalidate aria-labelledby="slipH">
+            <div class="slip-in">
+              <div class="slip-top"><h3 id="slipH">Price drop alert</h3><span class="ord">ORDER SLIP Nº <span id="ordNo">0001</span></span></div>
+              <div class="field">
+                <label for="url"><i>1</i> Product page URL</label>
+                <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://demo-shop.example/aurora-kettle-1-7l" aria-describedby="urlHelp urlErr" required>
+                <div class="help" id="urlHelp">A product page on a site you allow. Our demo shop is filled in.</div>
+                <div class="err" id="urlErr" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="price"><i>2</i> Your price</label>
+                <div class="money"><input id="price" name="price" inputmode="decimal" autocomplete="off" value="2,200.00" aria-describedby="priceHelp priceErr" required></div>
+                <div class="help" id="priceHelp">You get one alert when the price read is at or below this.</div>
+                <div class="err" id="priceErr" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <span class="flabel"><i>3</i> Schedule (fixed)</span>
+                <div class="fixed"><span class="box">CHECKS EVERY 2 MIN</span><span class="box">ALERTS ONCE PER DROP</span></div>
+              </div>
+              <div class="sendbox" aria-live="polite">
+                <b class="h">SETUP RUNS ONCE IN THE CLOUD. THIS IS WHAT WOULD BE SENT:</b>
+                <ol>
+                  <li>The page address <code id="sendUrl">https://demo-shop.example/aurora-kettle-1-7l</code></li>
+                  <li>A text outline of that page so the cloud can find the price. Password and card fields are never outlined.</li>
+                </ol>
+                <div style="margin-top:6px">You approve it on the next screen. After setup, checks run on your device.</div>
+              </div>
+              <div class="slip-actions">
+                <button class="btn-stamp" type="submit">Print order</button>
+                <span class="note">Prototype: printing adds a sample setup receipt to the roll. Nothing is sent.</span>
+              </div>
+            </div>
+          </form>
+          <div class="carbon" aria-hidden="true"></div>
+        </div>
+
+        <div class="roll-col" id="roll">
+          <div class="rollhead">
+            <div class="filters" role="group" aria-label="Show receipts by level">
+              <button type="button" data-f="all" aria-pressed="true">ALL</button>
+              <button type="button" data-f="l0" aria-pressed="false">NO MODEL</button>
+              <button type="button" data-f="l1" aria-pressed="false">ON DEVICE</button>
+              <button type="button" data-f="l2" aria-pressed="false">CLOUD</button>
+            </div>
+            <div class="clock"><span class="led" aria-hidden="true"></span>NEXT SAMPLE RUN <b id="countdown">0:08</b></div>
+          </div>
+          <div class="roll-printer">
+            <span class="name">ACTIVITY LEDGER · <span class="sample-tag" style="border-color:var(--on-ink-dim)">SAMPLE DATA</span></span>
+            <button class="btn-ink" type="button" id="printNow">PRINT NEXT RUN</button>
+            <span class="slot" aria-hidden="true"></span>
+          </div>
+          <div class="roll" id="rollScroll" tabindex="0" aria-label="Activity ledger, newest receipt first. Sample data.">
+            <ol id="rollList"></ol>
+            <div class="rollcurl" aria-hidden="true"></div>
+          </div>
+          <p class="sr" aria-live="polite" id="rollLive"></p>
+          <p class="tiny" style="color:var(--on-ink-dim);margin:10px 0 0">Sample clock: a new sample run prints every 8 seconds here so you can watch the roll grow. Printed times step by 2 minutes, the real schedule.</p>
+
+          <div class="totals">
+            <div class="paper zig-b">
+              <div class="rc-head"><h3>Subtotal of this roll</h3><span class="sample-tag">SAMPLE</span></div>
+              <hr class="rule double">
+              <div class="totgrid">
+                <div>
+                  <div class="ln"><span>RECEIPTS</span><span class="dots"></span><span id="tN">0</span></div>
+                  <div class="ln"><span>NO MODEL</span><span class="dots"></span><span id="t0">0</span></div>
+                  <div class="ln"><span>ON DEVICE (NANO)</span><span class="dots"></span><span id="t1">0</span></div>
+                  <div class="ln"><span>CLOUD</span><span class="dots"></span><span id="t2">0</span></div>
+                </div>
+                <div>
+                  <div class="ln"><span>MODEL FEES, NO MODEL RUNS</span><span class="dots"></span><span>$0.00</span></div>
+                  <div class="ln"><span>RUNS THAT SENT DATA</span><span class="dots"></span><span id="tSent">0</span></div>
+                  <div class="ln"><span>ALERTS</span><span class="dots"></span><span id="tAlert">0</span></div>
+                  <div class="ln"><span>CODE SIDE EFFECTS</span><span class="dots"></span><span>NONE</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ONCE · prototype page · all receipts, prices and timings on this page are sample data.</span>
+    <span>Hybrid inference through Firebase AI Logic · #BuildHybridAI 2026</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const params = new URLSearchParams(location.search);
+
+  /* motion control: honours the OS setting, and the button overrides it */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let still = reduce.matches || params.has('still');
+  const motionBtn = $('#motionBtn');
+  function setStill(v) {
+    still = v;
+    root.classList.toggle('still', v);
+    motionBtn.setAttribute('aria-pressed', String(v));
+    motionBtn.lastElementChild.innerHTML = v ? '<span class="txt-long">RESUME </span>MOTION' : '<span class="txt-long">PAUSE </span>MOTION';
+    restartTimer();
+  }
+  motionBtn.addEventListener('click', () => setStill(!still));
+
+  /* hero: paper feeds out of the slot, then the stamp lands */
+  const heroFeed = $('#heroFeed');
+  if (!still) {
+    heroFeed.classList.add('feeding');
+    $('.hero-copy').classList.add('typing');
+    $('#heroStamp').style.opacity = '0';
+    setTimeout(() => { const s = $('#heroStamp'); s.style.opacity = ''; s.classList.add('thunk'); }, 2700);
+  }
+
+  /* ---------- order slip ---------- */
+  const order = { url: 'https://demo-shop.example/aurora-kettle-1-7l', price: 2200, no: 1 };
+  const urlIn = $('#url'), priceIn = $('#price');
+  function readUrl() {
+    const v = urlIn.value.trim();
+    try { const u = new URL(v); if (u.protocol !== 'https:') return [null, 'Use an https:// page address.']; return [u.href, '']; }
+    catch { return [null, 'That is not a page address. Paste the full link, starting with https://']; }
+  }
+  function readPrice() {
+    const n = Number(priceIn.value.replace(/[,\s]/g, ''));
+    if (!priceIn.value.trim() || !Number.isFinite(n) || n <= 0) return [null, 'Enter a price above 0, for example 2,200.00'];
+    return [Math.round(n * 100) / 100, ''];
+  }
+  urlIn.addEventListener('input', () => { const [u] = readUrl(); $('#sendUrl').textContent = u || urlIn.value.trim() || '(no address yet)'; });
+  $('#slip').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const [u, ue] = readUrl(); const [p, pe] = readPrice();
+    $('#urlErr').textContent = ue; $('#priceErr').textContent = pe;
+    urlIn.setAttribute('aria-invalid', String(!!ue)); priceIn.setAttribute('aria-invalid', String(!!pe));
+    if (ue) return urlIn.focus();
+    if (pe) return priceIn.focus();
+    order.url = u; order.price = p; order.no += 1; alerted = false; step = 0;
+    priceIn.value = money(p);
+    print(setupReceipt(), true);
+    $('#ordNo').textContent = String(order.no).padStart(4, '0');
+    restartTimer();
+  });
+
+  /* ---------- create with cloud: pre-print of the exact request ---------- */
+  const idea = $('#idea');
+  const count = () => { $('#ideaCount').textContent = `${idea.value.length}/600 characters`; };
+  idea.addEventListener('input', count); count();
+  $('#createForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = idea.value.trim();
+    if (!t) { idea.focus(); $('#ideaCount').textContent = 'Write a sentence first.'; return; }
+    $('#consentText').textContent = t;
+    $('#consent').hidden = false; $('#consentPaper').focus();
+  });
+  $('#consentCancel').addEventListener('click', () => { $('#consent').hidden = true; idea.focus(); });
+
+  /* ---------- the roll ---------- */
+  const list = $('#rollList');
+  let runNo = 36, alerted = false, step = 0, clock = new Date(2026, 10, 29, 13, 50);
+  const tot = { n: 0, l0: 0, l1: 0, l2: 0, sent: 0, alert: 0 };
+  const LV = { l0: 'NO MODEL', l1: 'ON DEVICE (NANO)', l2: 'CLOUD' };
+  const host = () => { try { const u = new URL(order.url); return u.host + u.pathname.replace(/\/$/, ''); } catch { return order.url; } };
+  const ln = (k, v, wrap) => `<div class="ln${wrap ? ' wrapv' : ''}"><span>${esc(k)}</span><span class="dots"></span><span>${esc(v)}</span></div>`;
+  const fmtTime = (d) => `${String(d.getDate()).padStart(2, '0')} NOV ${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+  function setupReceipt() {
+    return { auto: 'PRICE DROP ALERT', level: 'l2', ms: 2140, sent: 'PAGE ADDRESS + TEXT OUTLINE (YOU APPROVED)',
+      lines: [['STEP', 'SETUP, ONCE'], ['READ', host(), 1], ['YOUR PRICE', money(order.price)], ['NOT SENT', 'PASSWORD + CARD FIELDS']],
+      why: 'Cloud picked where the price lives on this page. Code built the rule. Next runs: on your device.', stamp: ['SET UP', 'ONCE'] };
+  }
+  /* a scripted day for the price watcher; the rule itself is evaluated against your price */
+  const PRICES = [
+    { p: 2499, ms: 38 }, { p: 2499, ms: 41 },
+    { p: 2449, ms: 1240, nano: true }, { p: 2449, ms: 36 },
+    { p: 2149, ms: 39 }, { p: 2149, ms: 37 }, { p: 2349, ms: 40 }, { p: 1999, ms: 42 },
+  ];
+  const OTHERS = [
+    { auto: 'RESULTS POSTED WATCHER', level: 'l0', ms: 29, lines: [['READ', 'results.example/term-2', 1], ['RESULTS UP?', 'NO']], why: 'Code checked the results list. Still empty.' },
+    { auto: 'BILL TO CALENDAR', level: 'l1', ms: 1870, lines: [['READ', 'PASTED BILL · NORTHFIELD WATER', 1], ['AMOUNT', '1,840.00'], ['DUE', '12 DEC 2026'], ['CODE CHECK', 'BOTH FOUND IN BILL'], ['OUTPUT', 'CALENDAR FILE']], why: 'Nano extracted the values. Code confirmed each one appears in the bill text.' },
+    { auto: 'RESULTS POSTED WATCHER', level: 'l0', ms: 31, lines: [['READ', 'results.example/term-2', 1], ['RESULTS UP?', 'YES']], why: 'Code saw the results list fill in. One alert sent.', alert: true, stamp: ['RESULTS', 'POSTED'] },
+    { auto: 'POLITE REPLY', level: 'l1', ms: 960, lines: [['READ', 'YOUR MESSAGE, 14 WORDS'], ['FACTS KEPT', 'DATE, AMOUNT'], ['OUTPUT', 'POLITE VERSION, 31 WORDS']], why: 'Nano rewrote the tone on your device.' },
+  ];
+  let other = 0;
+
+  function nextRun() {
+    step += 1;
+    if (step % 3 === 0) { const o = OTHERS[other++ % OTHERS.length]; return { ...o, sent: 'NOTHING' }; }
+    const s = PRICES[(step - Math.floor(step / 3) - 1) % PRICES.length];
+    const hit = s.p <= order.price;
+    let alertNow = false, ruleTxt;
+    if (hit && !alerted) { alerted = true; alertNow = true; ruleTxt = 'YES · ALERT SENT'; }
+    else if (hit) ruleTxt = 'YES · ALREADY ALERTED';
+    else { alerted = false; ruleTxt = 'NO'; }
+    const lines = [['READ', host(), 1], ['PRICE READ', money(s.p)], ['YOUR PRICE', money(order.price)], ['READ <= YOURS', ruleTxt]];
+    let why = hit && !alertNow ? 'Same drop as before, so no second alert.' : (hit ? 'Price at or below yours. One alert for this drop.' : 'Rule checked by plain code.');
+    if (s.nano) { lines.splice(1, 0, ['SAVED SPOT', 'PRICE NOT FOUND']); why = 'The page layout changed. Nano re-found the price on your device and the rule was rebuilt. ' + (alertNow ? 'One alert for this drop.' : ''); }
+    return { auto: 'PRICE DROP ALERT', level: s.nano ? 'l1' : 'l0', ms: s.ms, lines, why, sent: 'NOTHING', alert: alertNow, stamp: alertNow ? ['PRICE', 'DROPPED'] : (s.nano ? ['PAGE', 'CHANGED'] : null) };
+  }
+
+  function render(r) {
+    runNo += 1; clock = new Date(clock.getTime() + 2 * 60000);
+    tot.n++; tot[r.level]++; if (r.sent !== 'NOTHING') tot.sent++; if (r.alert) tot.alert++;
+    const fee = r.level === 'l0' ? ln('MODEL FEES', '$0.00') : '';
+    return `<div class="paper rc">
+      <div class="rc-head"><span>RUN #${String(runNo).padStart(4, '0')}</span><span>${fmtTime(clock)}</span></div>
+      <div class="tiny">${esc(r.auto)} · <span class="sample-tag">SAMPLE</span></div>
+      <div class="rc-level ${r.level}">LEVEL: <span>${LV[r.level]}</span></div>
+      <hr class="rule">
+      ${r.lines.map(([k, v, w]) => ln(k, v, w)).join('')}
+      <hr class="rule">
+      ${ln('TIME', `${r.ms.toLocaleString('en-US')} MS`)}
+      ${fee}
+      ${ln('SENT OFF DEVICE', r.sent, 1)}
+      <p class="why">${esc(r.why)}</p>
+      ${r.stamp ? `<div class="stamp${still ? '' : ' thunk'}" aria-hidden="true">${esc(r.stamp[0])}<small>${esc(r.stamp[1])}</small></div>` : ''}
+    </div><div class="tear" aria-hidden="true"><span>TEAR</span></div>`;
+  }
+
+  function print(r, animate) {
+    const li = document.createElement('li');
+    li.dataset.level = r.level;
+    li.innerHTML = render(r);
+    if (animate && !still) { li.classList.add('new'); li.addEventListener('animationend', () => li.classList.remove('new'), { once: true }); }
+    applyFilter(li);
+    list.prepend(li);
+    while (list.children.length > 60) list.lastElementChild.remove();
+    $('#tN').textContent = tot.n; $('#t0').textContent = tot.l0; $('#t1').textContent = tot.l1; $('#t2').textContent = tot.l2;
+    $('#tSent').textContent = tot.sent; $('#tAlert').textContent = tot.alert;
+    if (animate) $('#rollLive').textContent = `Printed run ${runNo}, ${r.auto.toLowerCase()}, level ${LV[r.level]}${r.alert ? ', alert sent' : ''}.`;
+  }
+
+  /* filters */
+  let filter = 'all';
+  const applyFilter = (li) => li.classList.toggle('hidden', filter !== 'all' && li.dataset.level !== filter);
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    [...list.children].forEach(applyFilter);
+  }));
+
+  /* sample clock: sped up so the roll visibly grows; paused with motion */
+  const PERIOD = 8;
+  let left = PERIOD, timer = null;
+  function restartTimer() {
+    clearInterval(timer); left = PERIOD; paintClock();
+    if (still) { $('#countdown').textContent = 'PAUSED'; return; }
+    timer = setInterval(() => { left -= 1; if (left <= 0) { print(nextRun(), true); left = PERIOD; } paintClock(); }, 1000);
+  }
+  const paintClock = () => { if (!still) $('#countdown').textContent = `0:${String(left).padStart(2, '0')}`; };
+  $('#printNow').addEventListener('click', () => { print(nextRun(), true); if (!still) { left = PERIOD; paintClock(); } });
+
+  /* opening roll: setup, then a few runs (oldest printed first) */
+  print(setupReceipt(), false);
+  for (let i = 0; i < 6; i++) print(nextRun(), false);
+  setStill(still);
+  reduce.addEventListener?.('change', (e) => setStill(e.matches));
+})();
+</script>
+</body>
+</html>

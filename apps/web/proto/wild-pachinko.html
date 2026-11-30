@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once Run Machine</title>
+<meta name="description" content="Once: browser automations the cloud sets up once. Every run after that lands on your device, and most need no model at all.">
+<style>
+:root{
+  --cab:#0d0b09; --cab2:#17120e; --cab3:#241c14;
+  --ink:#f4ecd8; --ink-dim:#c9bea5;
+  --paper:#f2e8cf; --paper2:#e3d5b2; --pink:#17120d; --pdim:#4a4034;
+  --red:#d01d18; --red-deep:#5e0907; --red-ink:#a3110d;
+  --amber:#ffb21a;
+  --l0:#a8ff3e; --l1:#ffb21a; --l2:#ff6a5c;
+  --l0-ink:#1d5c10; --l1-ink:#6e4400; --l2-ink:#a3110d;
+  --focus:#ffb21a; --focus-paper:#0b3dd6;
+  --display:"Avenir Next Condensed","Helvetica Neue Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --score:"DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --chrome:linear-gradient(160deg,#fdfdfd 0%,#a3a3a3 16%,#f2f2f2 30%,#666 48%,#d6d6d6 62%,#7b7b7b 80%,#f7f7f7 100%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cab);color:var(--ink);font:16px/1.5 var(--text);
+  background-image:
+    radial-gradient(1200px 700px at 70% -10%,rgba(208,29,24,.18),transparent 60%),
+    repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,178,26,.035) 26px 28px);
+  overflow-x:hidden}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--amber);color:#000;padding:8px 12px;z-index:50;font-weight:700}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--focus-paper)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:condensed;text-transform:uppercase;margin:0;line-height:.92;letter-spacing:.005em}
+p{margin:0}
+.mono{font-family:var(--mono)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;height:56px;padding:0 24px;background:#060504;
+  border-bottom:3px solid transparent;border-image:var(--chrome) 1}
+.mark{font:800 26px/1 var(--display);letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--l0);box-shadow:0 0 8px var(--l0)}
+.bar nav{display:flex;gap:4px;margin-left:8px}
+.bar nav a{font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-dim);padding:10px 10px}
+.bar nav a:hover{color:var(--ink)}
+.bar nav b{color:var(--amber);font-weight:700;margin-right:4px}
+.bar .spacer{flex:1}
+.pause{font:800 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#000;background:var(--amber);border:2px solid #000;padding:10px 14px 9px;cursor:pointer;box-shadow:0 3px 0 #7a4f00;display:flex;gap:8px;align-items:center}
+.pause:active{transform:translateY(2px);box-shadow:0 1px 0 #7a4f00}
+.pause .ic{width:12px;height:12px;display:inline-block;border-left:4px solid #000;border-right:4px solid #000}
+.pause[aria-pressed="true"] .ic{border:0;border-left:11px solid #000;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0}
+
+/* ---------- layout ---------- */
+.stage{max-width:1400px;margin:0 auto;padding:28px 40px 80px;display:grid;
+  grid-template-columns:minmax(0,1fr) 470px;column-gap:48px;
+  grid-template-areas:"hero machine" "rest machine"}
+.hero{grid-area:hero;min-width:0}
+.rest{grid-area:rest;min-width:0}
+.machine-col{grid-area:machine;position:sticky;top:68px;align-self:start}
+
+/* ---------- hero ---------- */
+.ticker-wrap{background:#050403;border:2px solid #000;box-shadow:0 0 0 2px #2c2318;padding:5px 8px;margin-bottom:14px}
+#ticker{display:block;width:100%;height:28px}
+.backglass{padding:10px;background:var(--chrome);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.backglass-in{background:#120705;box-shadow:inset 0 0 0 2px #000,inset 0 0 40px rgba(0,0,0,.9)}
+#marquee{display:block;width:100%;aspect-ratio:31/11}
+.hero h1{font-size:clamp(40px,3.9vw,56px);margin:22px 0 14px;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero h1 .u{background:linear-gradient(transparent 78%,var(--red) 78% 94%,transparent 94%)}
+.lede{font-size:17.5px;line-height:1.55;color:var(--ink-dim);max-width:60ch}
+.lede b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;align-items:center}
+.hint{font:600 13px/1.4 var(--mono);color:var(--ink-dim);letter-spacing:.02em}
+.hint b{color:var(--amber)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 16px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  padding:14px 18px 12px;border:2px solid #000;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--red-deep),0 7px 14px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-deep)}
+.btn.dark{background:#17120d;color:var(--ink);box-shadow:0 4px 0 #000,0 7px 14px rgba(0,0,0,.25)}
+.btn.chrome{background:var(--chrome);color:#0b0b0b;box-shadow:0 4px 0 #333,0 7px 14px rgba(0,0,0,.35)}
+.btn.sm{font-size:14px;padding:10px 13px 9px}
+.btn[disabled]{background:#5b5146;color:#ece3cf;box-shadow:0 4px 0 #2b241c;cursor:not-allowed}
+
+/* ---------- level chips ---------- */
+.lv{display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--mono);letter-spacing:.06em;background:#0a0908;padding:6px 8px 5px;white-space:nowrap;border:1px solid #000}
+.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.lv0{color:var(--l0)} .lv1{color:var(--l1)} .lv2{color:var(--l2)}
+
+/* ---------- section heads ---------- */
+.sec{margin-top:88px}
+.sh{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:end;margin-bottom:26px}
+.sh .num{font:800 84px/.8 var(--display);color:transparent;-webkit-text-stroke:2px var(--amber);grid-row:span 2}
+.sh .k{font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.sh h2{font-size:clamp(34px,3.6vw,50px)}
+.sec-intro{color:var(--ink-dim);max-width:62ch;margin:-8px 0 26px}
+
+/* ---------- payout table ---------- */
+.payout{width:100%;border-collapse:collapse;background:#090807;border:3px solid #000;box-shadow:0 0 0 2px #3a2f22}
+.payout caption{text-align:left;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:0 0 12px;color:var(--ink)}
+.payout th,.payout td{text-align:left;vertical-align:top;padding:14px 14px;border-bottom:1px solid #2a221a;font-size:15px}
+.payout thead th{font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border-bottom:2px solid #3a2f22}
+.payout tbody th{width:1%}
+.payout td{color:var(--ink-dim)}
+.payout td b{color:var(--ink)}
+.payout .wide{font:800 13px/1 var(--mono);color:var(--ink-dim)}
+
+/* ---------- paper cards ---------- */
+.paper{background:var(--paper);color:var(--pink);border:2px solid #000;
+  box-shadow:0 0 0 5px var(--paper2),0 0 0 7px #000,0 18px 30px 7px rgba(0,0,0,.5);
+  background-image:
+    radial-gradient(circle at 14px 14px,#d9d4c8 0 3px,#6d6659 3.5px 5px,transparent 5.5px),
+    radial-gradient(circle at calc(100% - 14px) 14px,#d9d4c8 0 3px,#6d6659 3.5px 5px,transparent 5.5px),
+    radial-gradient(circle at 14px calc(100% - 14px),#d9d4c8 0 3px,#6d6659 3.5px 5px,transparent 5.5px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#d9d4c8 0 3px,#6d6659 3.5px 5px,transparent 5.5px)}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;padding:7px}
+.card{display:flex;flex-direction:column;padding:0 0 22px}
+.card-top{display:flex;justify-content:space-between;align-items:center;background:#17120d;color:var(--ink);padding:9px 34px 8px;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.card-top span:last-child{color:var(--amber)}
+.card h3{font-size:34px;padding:18px 26px 10px}
+.card p{padding:0 26px;font-size:15.5px;line-height:1.5;color:var(--pdim)}
+.card p b{color:var(--pink)}
+.slots{list-style:none;margin:16px 26px 0;padding:12px 0 0;border-top:2px dotted var(--pdim);display:grid;gap:8px}
+.slots li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--pdim);flex-wrap:wrap}
+.slots li span.w{min-width:9.5em;font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--pink)}
+.card .acts{margin-top:auto;padding:20px 26px 0;display:flex;gap:12px;flex-wrap:wrap}
+.card.create{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;column-gap:10px;padding-bottom:26px}
+.card.create .card-top{grid-column:1/-1}
+.card.create form{padding:20px 26px 0 0;display:flex;flex-direction:column;gap:10px}
+.card.create .slots{margin-right:0}
+
+/* ---------- setup ---------- */
+.setup{padding:7px}
+.setup-in{padding:30px 34px 32px}
+.setup-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;border-bottom:3px double var(--pink);padding-bottom:16px;margin-bottom:22px}
+.setup-head h3{font-size:40px}
+.setup-head p{color:var(--pdim);max-width:40ch;font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label,.lbl{font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.help{font-size:13.5px;color:var(--pdim)}
+input,textarea{font:16px/1.3 var(--mono);color:var(--pink);background:#fffaf0;border:2px solid var(--pink);padding:12px 12px;border-radius:0;width:100%}
+textarea{resize:vertical;min-height:92px;font-family:var(--text)}
+.money{display:flex;align-items:stretch}
+.money span{display:flex;align-items:center;padding:0 12px;background:var(--pink);color:var(--ink);font:700 18px/1 var(--mono)}
+.err{font:600 13.5px/1.3 var(--text);color:var(--red-ink);min-height:1.3em}
+[aria-invalid="true"]{border-color:var(--red-ink);box-shadow:0 0 0 2px var(--red-ink)}
+.cadence{background:#0a0908;border:2px solid #000;padding:10px 12px;display:flex;align-items:center;gap:14px}
+.cadence canvas{display:block}
+.cadence small{font:600 12.5px/1.35 var(--mono);color:var(--ink-dim)}
+.form-acts{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top:2px dotted var(--pdim);padding-top:20px}
+.form-acts .help{flex:1;min-width:220px}
+.armed{grid-column:1/-1;display:none;background:#0a0908;color:var(--ink);padding:14px 16px;font:600 14px/1.45 var(--mono);border-left:6px solid var(--l0)}
+.armed.on{display:block}
+.armed b{color:var(--l0)}
+
+/* ---------- ledger ---------- */
+.ledger{background:#080706;border:3px solid #000;box-shadow:0 0 0 2px #3a2f22,0 0 0 10px #000,0 0 0 12px #3a2f22}
+.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:2px solid #2a221a}
+.sample-tag{font:800 12px/1 var(--mono);letter-spacing:.12em;color:#000;background:var(--amber);padding:6px 8px}
+.ledger-head p{font:600 13px/1.4 var(--mono);color:var(--ink-dim)}
+.ltable{width:100%;border-collapse:collapse;font:13px/1.45 var(--mono)}
+.ltable th{text-align:left;font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);padding:10px 10px;border-bottom:2px solid #2a221a;white-space:nowrap}
+.ltable td{padding:10px 10px;border-bottom:1px solid #211b15;vertical-align:top;color:var(--ink-dim)}
+.ltable td.c-n{color:var(--amber);white-space:nowrap;width:1%}
+.ltable td.c-n .tm{display:block;color:var(--ink-dim)}
+.ltable td.c-auto{width:1%;white-space:nowrap}
+.ltable td.c-auto .lv{display:flex;width:max-content;margin-top:6px}
+.ltable td.c-ms{white-space:nowrap}
+.ltable td.c-sent{width:17%}
+.ltable td.c-ms{text-align:right}
+.ltable td.c-auto{color:var(--ink);font-weight:700}
+.ltable td.c-read b{color:var(--ink);font-weight:700}
+.ltable td.c-read .res{display:block}
+.ltable td.c-sent.none{color:#9fd77a}
+.ltable td.c-sent.out{color:var(--l2)}
+.ltable tr.alert{background:rgba(208,29,24,.14)}
+.ltable tr.alert td.c-read .res{color:#ffd0c9}
+.ltable tr.new{animation:rowin 1.4s ease-out}
+@keyframes rowin{0%{background-color:rgba(255,178,26,.32)}}
+.ledger-foot{padding:12px 16px;font:600 12.5px/1.4 var(--mono);color:var(--ink-dim)}
+
+/* ---------- machine ---------- */
+.cab{background:linear-gradient(180deg,#221a12,#0f0c09 40%,#140f0b);border:3px solid #000;box-shadow:inset 0 0 0 2px #3c3022,0 24px 60px rgba(0,0,0,.7);padding:12px 14px 14px}
+.cab-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.cab-title h2{font-size:20px;letter-spacing:.06em}
+.cab-title > span{font:700 11px/1 var(--mono);letter-spacing:.1em;color:#000;background:var(--amber);padding:4px 6px}
+.score{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-bottom:8px}
+.ledbox{background:#040303;border:2px solid #000;box-shadow:inset 0 0 14px #000,0 0 0 2px #2d251b;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ledbox .t{font:700 10.5px/1.15 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.ledbox canvas{display:block;max-width:100%}
+.bezel{position:relative;padding:11px;background:var(--chrome);border-radius:45% 45% 12px 12px/21% 21% 12px 12px;box-shadow:0 0 0 2px #000,0 10px 26px rgba(0,0,0,.6);
+  width:min(100%,calc((100vh - 456px) * .8148 + 22px));margin:0 auto}
+#field{display:block;width:100%;aspect-ratio:440/540;border-radius:45% 45% 6px 6px/21% 21% 6px 6px;background:#0a1124}
+.flash{position:absolute;left:11px;right:11px;top:38%;display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-align:center}
+.flash.on{display:flex}
+.flash b{font:800 44px/.9 var(--display);text-transform:uppercase;color:#fff;background:var(--red);padding:10px 16px 6px;border:3px solid #000;box-shadow:0 0 0 3px var(--amber),0 0 40px rgba(255,178,26,.6);animation:blink .32s steps(2) 6}
+.flash small{font:800 13px/1.2 var(--mono);letter-spacing:.08em;color:#000;background:var(--amber);padding:5px 8px}
+@keyframes blink{50%{background:#000;color:var(--amber)}}
+/* An alert is the one event worth a jolt: the cabinet rocks like a payout. */
+.cab.on{animation:rock .5s ease-in-out 2}
+@keyframes rock{25%{transform:rotate(-.6deg) translateX(-3px)}75%{transform:rotate(.6deg) translateX(3px)}}
+.counters{display:grid;grid-template-columns:1.6fr 1.1fr .9fr;gap:8px;margin-top:8px}
+.counters .ledbox .t{display:flex;align-items:center;gap:6px}
+.counters .ledbox .t::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;flex:none}
+.c0 .t{color:var(--l0)} .c1 .t{color:var(--l1)} .c2 .t{color:var(--l2)}
+.apron{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.apron .keystat{font:700 12px/1.2 var(--mono);color:var(--ink-dim);letter-spacing:.06em;margin-left:auto;display:flex;align-items:center;gap:8px}
+.apron .keystat i{width:10px;height:10px;border-radius:50%;background:#3b0f0c;box-shadow:inset 0 0 0 1px #000}
+.apron .keystat.on i{background:var(--l2);box-shadow:0 0 10px var(--l2)}
+.lastrun{margin:8px 0 0;background:#040303;border:2px solid #000;padding:7px 10px;font:600 12px/1.4 var(--mono);color:var(--ink-dim);min-height:52px}
+.lastrun .nw{white-space:nowrap}
+.lastrun b{color:var(--ink)}
+.machine-note{font:600 12px/1.4 var(--mono);color:var(--ink-dim);margin-top:8px}
+
+/* ---------- consent dialog ---------- */
+dialog{border:0;padding:10px;background:var(--chrome);color:var(--ink);max-width:min(640px,calc(100vw - 24px));width:100%;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(5,4,3,.72)}
+.dlg{background:#0a0908;border:2px solid #000;padding:22px 22px 20px}
+.dlg h2{font-size:32px;color:var(--l2)}
+.dlg .k{font:700 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.dlg p{color:var(--ink-dim);margin:10px 0}
+.dlg pre{margin:12px 0;background:#000;border:1px solid #3a2f22;padding:12px;font:13px/1.5 var(--mono);color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:36vh;overflow:auto}
+.dlg .not{font:600 13px/1.4 var(--mono);color:#9fd77a}
+.keyrow{display:flex;align-items:center;gap:18px;margin:16px 0 18px;padding:14px;border:2px dashed #3a2f22}
+.key{position:relative;flex:none;width:86px;height:86px;border-radius:50%;border:2px solid #000;background:radial-gradient(circle at 35% 30%,#fff,#b9b9b9 35%,#5d5d5d 70%,#2b2b2b);cursor:pointer;box-shadow:0 4px 0 #000,0 0 0 4px #1c1610}
+.key::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:44px;margin:-22px 0 0 -5px;background:#111;border-radius:3px;box-shadow:inset 0 0 0 2px #444;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.key[aria-checked="true"]::before{transform:rotate(90deg)}
+.key[aria-checked="true"]{box-shadow:0 4px 0 #000,0 0 0 4px var(--l2),0 0 24px var(--l2)}
+.keyrow .lbl{color:var(--ink)}
+.keyrow small{display:block;font:600 13px/1.4 var(--mono);color:var(--ink-dim);margin-top:6px}
+.keywrap{position:relative;flex:none;padding:18px 56px 4px 0}
+.keyrow .pos{position:absolute;font:700 11px/1 var(--mono);letter-spacing:.1em;color:var(--ink-dim)}
+.p-off{top:0;left:31px}.p-on{top:47px;right:0}
+.key[aria-checked="true"]+.p-on{color:var(--l2)}
+.dlg-acts{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{grid-column:1/-1;margin-top:90px;border-top:3px solid transparent;border-image:var(--chrome) 1;padding-top:22px;font:600 13px/1.6 var(--mono);color:var(--ink-dim);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+/* ---------- motion controls ---------- */
+html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "machine" "rest";padding:22px 24px 60px}
+  .machine-col{position:static;margin-top:56px;max-width:560px;width:100%;justify-self:center}
+  .bezel{width:100%}
+}
+@media (max-width:760px){
+  .bar{padding:0 16px;gap:12px}
+  .bar nav{display:none}
+  .stage{padding:18px 16px 48px}
+  .hero h1{font-size:38px;margin-top:22px}
+  .lede{font-size:17px}
+  .sec{margin-top:64px}
+  .sh .num{font-size:62px}
+  .store{grid-template-columns:1fr;gap:34px}
+  .card.create{grid-template-columns:1fr}
+  .card.create form{padding:18px 26px 0}
+  .card h3{font-size:30px}
+  .setup-in{padding:24px 20px 26px}
+  .setup-head h3{font-size:32px}
+  .form{grid-template-columns:1fr}
+  .payout thead{display:none}
+  .payout tr{display:grid;grid-template-columns:1fr;padding:12px 12px;border-bottom:1px solid #2a221a}
+  .payout th,.payout td{border:0;padding:4px 0}
+  .payout td[data-l]::before{content:attr(data-l);display:block;font:700 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  .ltable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ltable tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n auto ms" "read read read" "sent sent sent";column-gap:12px;padding:12px 12px;border-bottom:1px solid #2a221a}
+  .ltable td{border:0;padding:2px 0;width:auto!important}
+  .ltable td.c-n{grid-area:n}.ltable td.c-auto{grid-area:auto;white-space:normal}
+  .ltable td.c-ms{grid-area:ms}.ltable td.c-read{grid-area:read;padding-top:8px}.ltable td.c-sent{grid-area:sent}
+  .ltable td.c-sent::before{content:"Left device: ";color:var(--ink-dim)}
+  .counters{grid-template-columns:1fr 1fr 1fr}
+  .score{grid-template-columns:1fr 1fr}
+  .score .clock{grid-column:1/-1}
+  .flash b{font-size:32px}
+  .cab-title .am{display:none}
+  dialog{padding:6px}
+  .dlg{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Once, back to top">ONCE<i aria-hidden="true"></i></a>
+  <nav aria-label="Sections">
+    <a href="#payout"><b>01</b>Slots</a>
+    <a href="#store"><b>02</b>Store</a>
+    <a href="#setup"><b>03</b>Price alert</a>
+    <a href="#ledger"><b>04</b>Ledger</a>
+  </nav>
+  <span class="spacer"></span>
+  <button class="pause" id="pause" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"></span><span class="pl">Pause motion</span></button>
+</header>
+
+<main id="main" class="stage">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="ticker-wrap" aria-hidden="true"><canvas id="ticker"></canvas></div>
+    <div class="backglass"><div class="backglass-in"><canvas id="marquee" role="img" aria-label="ONCE, in lit marquee bulbs"></canvas></div></div>
+    <h1 id="h1">The cloud sets it up <span class="u">once.</span> <em>Every run after that lands on your device.</em></h1>
+    <p class="lede">Once is a store of browser automations you can also build. Gemini in the cloud configures each one for you a single time. After that, runs drop into <b>NO MODEL</b>, where plain code checks a rule, or <b>ON DEVICE (NANO)</b> when a page changed and the rule has to be rebuilt. <b>CLOUD</b> is the tiny slot on the far right. It opens only when you turn the key, after you've seen exactly what will be sent.</p>
+    <div class="ctas">
+      <a class="btn" href="#setup">Watch a price <span aria-hidden="true">→</span></a>
+      <a class="btn chrome" href="#store">Open the store</a>
+      <p class="hint">Each ball is one run. <b>The slot it lands in is the level it used.</b></p>
+    </div>
+  </section>
+
+  <aside class="machine-col" aria-labelledby="mh">
+    <div class="cab">
+      <div class="cab-title"><h2 id="mh">Run machine</h2><span><span class="am">ATTRACT MODE · </span>SAMPLE RUNS</span></div>
+      <div class="score">
+        <div class="ledbox"><span class="t">Runs</span><canvas id="ledRuns" role="img"></canvas></div>
+        <div class="ledbox"><span class="t">Model fees · no&#8209;model runs</span><canvas id="ledFees" role="img"></canvas></div>
+        <div class="ledbox clock"><span class="t">Sim clock · 2 min/ball</span><canvas id="ledClock" role="img"></canvas></div>
+      </div>
+      <div class="bezel">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="flash" id="flash"><b id="flashBig">Price drop</b><small id="flashSmall">ALERTED ONCE</small></div>
+      </div>
+      <div class="counters">
+        <div class="ledbox c0"><span class="t">No model</span><canvas id="ledL0" role="img"></canvas></div>
+        <div class="ledbox c1"><span class="t">On device (Nano)</span><canvas id="ledL1" role="img"></canvas></div>
+        <div class="ledbox c2"><span class="t">Cloud</span><canvas id="ledL2" role="img"></canvas></div>
+      </div>
+      <div class="apron">
+        <button class="btn sm" id="dropNext" type="button">Drop next run</button>
+        <span class="keystat" id="keystat"><i aria-hidden="true"></i><span>Cloud key: off</span></span>
+      </div>
+      <p class="lastrun" id="lastrun" aria-live="off">Waiting for the first ball…</p>
+          </div>
+  </aside>
+
+  <div class="rest">
+    <section class="sec" id="payout" aria-labelledby="ph">
+      <div class="sh"><span class="num" aria-hidden="true">01</span><span class="k">Payout table</span><h2 id="ph">Where each run lands</h2></div>
+      <table class="payout">
+        <thead><tr><th scope="col">Slot</th><th scope="col">A run lands here when</th><th scope="col">Model used</th><th scope="col">What leaves your device</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="lv lv0">NO MODEL</span></th><td data-l="Lands here when"><b>Most runs.</b> The page looks like it did at setup, so plain code reads the value and checks your rule.</td><td data-l="Model used">None. <b>$0 in model fees.</b></td><td data-l="Leaves your device">Nothing</td></tr>
+          <tr><th scope="row"><span class="lv lv1">ON DEVICE (NANO)</span></th><td data-l="Lands here when">The page changed and the rule can't find the price. Nano re-finds it on your device and the rule is rebuilt. Also bills and replies.</td><td data-l="Model used">Gemini Nano, in Chrome on your device</td><td data-l="Leaves your device">Nothing</td></tr>
+          <tr><th scope="row"><span class="lv lv2">CLOUD</span></th><td data-l="Lands here when">Setup, building a new automation, or help you explicitly allow.</td><td data-l="Model used">Gemini in the cloud, through Firebase AI Logic</td><td data-l="Leaves your device">Exactly what you were shown, and only after you turn the key</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="store" aria-labelledby="sth">
+      <div class="sh"><span class="num" aria-hidden="true">02</span><span class="k">The store</span><h2 id="sth">Pick a table</h2></div>
+      <p class="sec-intro">Four automations, plus one you describe. Each card lists the slots its runs can land in. "Drop a sample run" plays one through the machine.</p>
+      <div class="store">
+        <article class="card paper" aria-labelledby="t1">
+          <div class="card-top"><span>Table 1</span><span>Watch</span></div>
+          <h3 id="t1">Price drop alert</h3>
+          <p>Give it a product page and <b>your price</b>. It checks every 2 min and alerts you <b>once per drop</b>.</p>
+          <ul class="slots">
+            <li><span class="w">Setup, once</span><span class="lv lv2">CLOUD</span></li>
+            <li><span class="w">Every check</span><span class="lv lv0">NO MODEL</span></li>
+            <li><span class="w">Page changed</span><span class="lv lv1">ON DEVICE (NANO)</span></li>
+          </ul>
+          <div class="acts"><a class="btn sm" href="#setup" data-focus="url">Set up</a><button class="btn sm dark" type="button" data-sample="price">Drop a sample run</button></div>
+        </article>
+        <article class="card paper" aria-labelledby="t2">
+          <div class="card-top"><span>Table 2</span><span>Watch</span></div>
+          <h3 id="t2">Results posted watcher</h3>
+          <p>Checks a results page every 2 min and <b>alerts when results post</b>.</p>
+          <ul class="slots">
+            <li><span class="w">Setup, once</span><span class="lv lv2">CLOUD</span></li>
+            <li><span class="w">Every check</span><span class="lv lv0">NO MODEL</span></li>
+          </ul>
+          <div class="acts"><button class="btn sm dark" type="button" data-sample="results">Drop a sample run</button></div>
+        </article>
+        <article class="card paper" aria-labelledby="t3">
+          <div class="card-top"><span>Table 3</span><span>Transform</span></div>
+          <h3 id="t3">Bill to calendar reminder</h3>
+          <p>Paste a bill. Nano pulls out the <b>amount and due date</b>, code checks both values appear in the bill, and you get a <b>calendar file</b>.</p>
+          <ul class="slots">
+            <li><span class="w">Each bill</span><span class="lv lv1">ON DEVICE (NANO)</span></li>
+            <li><span class="w">Value check</span><span class="lv lv0">NO MODEL</span></li>
+          </ul>
+          <div class="acts"><button class="btn sm dark" type="button" data-sample="bill">Drop a sample run</button></div>
+        </article>
+        <article class="card paper" aria-labelledby="t4">
+          <div class="card-top"><span>Table 4</span><span>Transform</span></div>
+          <h3 id="t4">Polite reply</h3>
+          <p>Turns a blunt message into a polite one, with <b>the facts kept</b>.</p>
+          <ul class="slots">
+            <li><span class="w">Each message</span><span class="lv lv1">ON DEVICE (NANO)</span></li>
+          </ul>
+          <div class="acts"><button class="btn sm dark" type="button" data-sample="polite">Drop a sample run</button></div>
+        </article>
+        <article class="card paper create" aria-labelledby="t5">
+          <div class="card-top"><span>Build your own</span><span>Create</span></div>
+          <div>
+            <h3 id="t5">Create with cloud</h3>
+            <p>Describe an automation in plain words. The cloud builds it <b>once</b>. You see the exact request first.</p>
+            <ul class="slots">
+              <li><span class="w">Building it</span><span class="lv lv2">CLOUD</span></li>
+              <li><span class="w">Its runs</span><span class="help">Shown on its card once it's built</span></li>
+            </ul>
+          </div>
+          <form id="createForm" novalidate>
+            <label for="desc">Describe it</label>
+            <textarea id="desc" aria-describedby="descErr" placeholder="Tell me when the Northfield Water bill is ready to download"></textarea>
+            <p class="err" id="descErr" aria-live="polite"></p>
+            <div><button class="btn sm" type="submit">Build with cloud</button></div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="setup" aria-labelledby="suh">
+      <div class="sh"><span class="num" aria-hidden="true">03</span><span class="k">Load table 1</span><h2 id="suh">Set up a price drop alert</h2></div>
+      <div class="setup paper"><div class="setup-in">
+        <div class="setup-head">
+          <h3>Price drop alert</h3>
+          <p>The cloud reads the page outline once and builds the rule. After that, checks run on your device.</p>
+        </div>
+        <form class="form" id="setupForm" novalidate>
+          <div class="field full">
+            <label for="url">Product page URL</label>
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://northfield-home.example/aurora-kettle-1-7l" aria-describedby="urlHelp urlErr">
+            <span class="help" id="urlHelp">Sample store. Any https product page works the same way.</span>
+            <span class="err" id="urlErr" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="price">Your price</label>
+            <div class="money"><span aria-hidden="true">₹</span><input id="price" name="price" inputmode="decimal" autocomplete="off" value="2,199" aria-describedby="priceHelp priceErr"></div>
+            <span class="help" id="priceHelp">Alert when the price is at or below this, in rupees.</span>
+            <span class="err" id="priceErr" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <span class="lbl" id="cadLbl">Checks</span>
+            <div class="cadence" aria-labelledby="cadLbl"><canvas id="ledCad" role="img"></canvas><small>Every 2 min.<br>Alerts once per drop.</small></div>
+          </div>
+          <div class="form-acts">
+            <button class="btn" type="submit">Set up once with cloud <span aria-hidden="true">→</span></button>
+            <p class="help">Next you'll see exactly what goes to the cloud. Nothing is sent until you turn the key.</p>
+          </div>
+          <p class="armed" id="armed" aria-live="polite"></p>
+        </form>
+      </div></div>
+    </section>
+
+    <section class="sec" id="ledger" aria-labelledby="lh">
+      <div class="sh"><span class="num" aria-hidden="true">04</span><span class="k">Activity ledger</span><h2 id="lh">Every run, written down</h2></div>
+      <div class="ledger">
+        <div class="ledger-head"><span class="sample-tag">SAMPLE DATA</span><p>Simulated in this page. Not measured, not your data.</p></div>
+        <table class="ltable">
+          <caption class="sr">Activity ledger, newest run first</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Automation · level</th><th scope="col">ms</th><th scope="col">What was read → result</th><th scope="col">Left device</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="ledger-foot">Newest first. Showing the last 12 runs.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Once · prototype for #BuildHybridAI. Hybrid inference through Firebase AI Logic.</span>
+    <span>Sample runs are simulated. Built with help from AI coding assistants.</span>
+  </footer>
+</main>
+
+<p class="sr" aria-live="polite" id="announce"></p>
+
+<dialog id="consent" aria-labelledby="cTitle" aria-describedby="cWhat">
+  <div class="dlg">
+    <p class="k">Cloud slot · key required</p>
+    <h2 id="cTitle">Send this to the cloud?</h2>
+    <p id="cWhat">This is the exact request for one call to Gemini in the cloud, through Firebase AI Logic.</p>
+    <pre id="cPayload"></pre>
+    <p class="not" id="cNot">Not sent: cookies, passwords, card fields, other tabs.</p>
+    <div class="keyrow">
+      <span class="keywrap"><span class="pos p-off" aria-hidden="true">OFF</span><button class="key" id="key" type="button" role="switch" aria-checked="false" aria-labelledby="keyLbl" aria-describedby="keyHelp"></button><span class="pos p-on" aria-hidden="true">SEND</span></span>
+      <div><span class="lbl" id="keyLbl">Cloud key</span><small id="keyHelp">Turn it to allow this one call. It turns back after the call.</small></div>
+    </div>
+    <div class="dlg-acts">
+      <button class="btn" id="send" type="button" disabled>Send once</button>
+      <button class="btn chrome" id="cancel" type="button">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+// Seeded so every load (and every screenshot) tells the same story.
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rint = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const inr = (n) => '₹' + n.toLocaleString('en-IN');
+const fmt = (n) => n.toLocaleString('en-IN');
+
+/* ---------- motion state ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = reduce.matches;
+const pauseBtn = $('#pause');
+function setPaused(p) {
+  paused = p;
+  document.documentElement.dataset.motion = p ? 'paused' : 'running';
+  pauseBtn.setAttribute('aria-pressed', String(p));
+  pauseBtn.querySelector('.pl').textContent = p ? 'Play motion' : 'Pause motion';
+}
+pauseBtn.addEventListener('click', () => setPaused(!paused));
+reduce.addEventListener('change', (e) => setPaused(e.matches));
+setPaused(paused);
+
+/* ---------- 5x7 dot-matrix font ---------- */
+const F = {
+  '0':'.###. #...# #..## #.#.# ##..# #...# .###.',
+  '1':'..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.',
+  '2':'.###. #...# ....# ...#. ..#.. .#... #####',
+  '3':'##### ...#. ..#.. ...#. ....# #...# .###.',
+  '4':'...#. ..##. .#.#. #..#. ##### ...#. ...#.',
+  '5':'##### #.... ####. ....# ....# #...# .###.',
+  '6':'..##. .#... #.... ####. #...# #...# .###.',
+  '7':'##### ....# ...#. ..#.. .#... .#... .#...',
+  '8':'.###. #...# #...# .###. #...# #...# .###.',
+  '9':'.###. #...# #...# .#### ....# ...#. .##..',
+  'A':'.###. #...# #...# ##### #...# #...# #...#',
+  'B':'####. #...# #...# ####. #...# #...# ####.',
+  'C':'.###. #...# #.... #.... #.... #...# .###.',
+  'D':'###.. #..#. #...# #...# #...# #..#. ###..',
+  'E':'##### #.... #.... ####. #.... #.... #####',
+  'F':'##### #.... #.... ####. #.... #.... #....',
+  'G':'.###. #...# #.... #.### #...# #...# .####',
+  'H':'#...# #...# #...# ##### #...# #...# #...#',
+  'I':'.###. ..#.. ..#.. ..#.. ..#.. ..#.. .###.',
+  'J':'..### ...#. ...#. ...#. ...#. #..#. .##..',
+  'K':'#...# #..#. #.#.. ##... #.#.. #..#. #...#',
+  'L':'#.... #.... #.... #.... #.... #.... #####',
+  'M':'#...# ##.## #.#.# #.#.# #...# #...# #...#',
+  'N':'#...# #...# ##..# #.#.# #..## #...# #...#',
+  'O':'.###. #...# #...# #...# #...# #...# .###.',
+  'P':'####. #...# #...# ####. #.... #.... #....',
+  'Q':'.###. #...# #...# #...# #.#.# #..#. .##.#',
+  'R':'####. #...# #...# ####. #.#.. #..#. #...#',
+  'S':'.#### #.... #.... .###. ....# ....# ####.',
+  'T':'##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#..',
+  'U':'#...# #...# #...# #...# #...# #...# .###.',
+  'V':'#...# #...# #...# #...# #...# .#.#. ..#..',
+  'W':'#...# #...# #...# #.#.# #.#.# #.#.# .#.#.',
+  'X':'#...# #...# .#.#. ..#.. .#.#. #...# #...#',
+  'Y':'#...# #...# .#.#. ..#.. ..#.. ..#.. ..#..',
+  'Z':'##### ....# ...#. ..#.. .#... #.... #####',
+  '$':'..#.. .#### #.#.. .###. ..#.# ####. ..#..',
+  '.':'..... ..... ..... ..... ..... .##.. .##..',
+  ':':'..... .##.. .##.. ..... .##.. .##.. .....',
+  '#':'.#.#. .#.#. ##### .#.#. ##### .#.#. .#.#.',
+  '-':'..... ..... ..... ##### ..... ..... .....',
+  '/':'..... ....# ...#. ..#.. .#... #.... .....',
+  '·':'..... ..... ..... ..#.. ..... ..... .....',
+  '(':'...#. ..#.. .#... .#... .#... ..#.. ...#.',
+  ')':'.#... ..#.. ...#. ...#. ...#. ..#.. .#...',
+  ' ':'..... ..... ..... ..... ..... ..... .....',
+  '₹':'##### ...#. ##### ...#. ###.. ..#.. ...##',
+  '!':'..#.. ..#.. ..#.. ..#.. ..#.. ..... ..#..',
+  '\'':'..#.. ..#.. .#... ..... ..... ..... .....',
+  '+':'..... ..#.. ..#.. ##### ..#.. ..#.. .....',
+  '>':'#.... .#... ..#.. ...#. ..#.. .#... #....',
+};
+for (const k in F) F[k] = F[k].replace(/ /g, '');
+const glyph = (c) => F[c] || F[c.toUpperCase()] || F[' '];
+const textCols = (s) => s.length * 6 - 1;
+
+// Draws text on a dot grid; unlit dots stay faintly visible like a real panel.
+function drawDots(ctx, text, x0, y0, pitch, on, off, glow, startCol = 0, totalCols = Infinity) {
+  const r = pitch * 0.36;
+  for (let i = 0; i < text.length; i++) {
+    const g = glyph(text[i]);
+    for (let row = 0; row < 7; row++) for (let col = 0; col < 6; col++) {
+      const gc = i * 6 + col - startCol;
+      if (gc < 0 || gc >= totalCols) continue;
+      const lit = col < 5 && g[row * 5 + col] === '#';
+      ctx.beginPath();
+      ctx.arc(x0 + gc * pitch + pitch / 2, y0 + row * pitch + pitch / 2, r, 0, Math.PI * 2);
+      if (lit) { ctx.fillStyle = on; ctx.shadowColor = glow; ctx.shadowBlur = pitch * 1.1; }
+      else { ctx.fillStyle = off; ctx.shadowBlur = 0; }
+      ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+}
+
+/* ---------- small LED readouts ---------- */
+function makeLed(el, cols, color, pitch = 4) {
+  const w = cols * 6 * pitch, h = 7 * pitch;
+  el.width = w * DPR; el.height = h * DPR; el.style.width = w + 'px'; el.style.height = h + 'px';
+  const ctx = el.getContext('2d');
+  let last = null;
+  return (text) => {
+    text = String(text).toUpperCase().padStart(cols).slice(-cols);
+    if (text === last) return; last = text;
+    el.setAttribute('aria-label', text.trim());
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    drawDots(ctx, text, 0, 0, pitch, color, 'rgba(255,255,255,.06)', color);
+  };
+}
+const ledPitch = innerWidth < 760 ? 3.2 : 3.5;
+const ledRuns = makeLed($('#ledRuns'), 4, '#ffb21a', ledPitch);
+const ledFees = makeLed($('#ledFees'), 5, '#a8ff3e', ledPitch);
+const ledClock = makeLed($('#ledClock'), 5, '#ffb21a', ledPitch);
+const ledL = [makeLed($('#ledL0'), 4, '#a8ff3e', ledPitch), makeLed($('#ledL1'), 3, '#ffb21a', ledPitch), makeLed($('#ledL2'), 2, '#ff6a5c', ledPitch)];
+makeLed($('#ledCad'), 5, '#a8ff3e', 4)('2 MIN');
+
+/* ---------- hero marquee: ONCE in bulbs with a chase ring ---------- */
+const mq = $('#marquee'), mctx = mq.getContext('2d');
+const MC = 31, MR = 11;
+const ring = [];
+for (let c = 0; c < MC; c++) ring.push([c, 0]);
+for (let r = 1; r < MR; r++) ring.push([MC - 1, r]);
+for (let c = MC - 2; c >= 0; c--) ring.push([c, MR - 1]);
+for (let r = MR - 2; r > 0; r--) ring.push([0, r]);
+const powerOn = [];
+for (let i = 0; i < 4 * 35; i++) powerOn.push(rnd());
+let mqStep = 0, mqStart = performance.now();
+function sizeCanvas(c) {
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+  return [w, h];
+}
+let mqW = 0, mqH = 0;
+function drawMarquee(now) {
+  const p = mqW / MC;
+  mctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  mctx.clearRect(0, 0, mqW, mqH);
+  const t = paused ? 1 : Math.min(1, (now - mqStart) / 1100);
+  // inner field of unlit dots
+  for (let r = 1; r < MR - 1; r++) for (let c = 1; c < MC - 1; c++) {
+    mctx.beginPath(); mctx.arc(c * p + p / 2, r * p + p / 2, p * .2, 0, 7); mctx.fillStyle = 'rgba(255,190,120,.07)'; mctx.fill();
+  }
+  // letters power on in random order
+  const word = 'ONCE', x0 = 4 * p, y0 = 2 * p;
+  for (let i = 0; i < 4; i++) {
+    const g = glyph(word[i]);
+    for (let k = 0; k < 35; k++) {
+      if (g[k] !== '#') continue;
+      if (powerOn[i * 35 + k] > t) continue;
+      const cx = x0 + (i * 6 + k % 5) * p + p / 2, cy = y0 + Math.floor(k / 5) * p + p / 2;
+      mctx.beginPath(); mctx.arc(cx, cy, p * .42, 0, 7);
+      mctx.fillStyle = '#fff3c4'; mctx.shadowColor = '#ff7a1a'; mctx.shadowBlur = p * 1.2; mctx.fill();
+      mctx.shadowBlur = 0;
+      mctx.beginPath(); mctx.arc(cx - p * .12, cy - p * .12, p * .14, 0, 7); mctx.fillStyle = '#fff'; mctx.fill();
+    }
+  }
+  // chase ring: every third bulb lit, stepping round
+  ring.forEach(([c, r], i) => {
+    const lit = (i + mqStep) % 3 === 0;
+    const cx = c * p + p / 2, cy = r * p + p / 2;
+    mctx.beginPath(); mctx.arc(cx, cy, p * .32, 0, 7);
+    if (lit) { mctx.fillStyle = '#ffd34a'; mctx.shadowColor = '#ffb21a'; mctx.shadowBlur = p * .9; }
+    else { mctx.fillStyle = '#5a2a0c'; mctx.shadowBlur = 0; }
+    mctx.fill(); mctx.shadowBlur = 0;
+  });
+}
+
+/* ---------- ticker ---------- */
+const tk = $('#ticker'), tctx = tk.getContext('2d');
+const TICK = '   ATTRACT MODE · SAMPLE RUNS SIMULATED IN THIS PAGE · NOT YOUR DATA · THE CLOUD SETS IT UP ONCE · MOST RUNS NEED NO MODEL · THE CLOUD SLOT OPENS ONLY WITH YOUR KEY ·';
+let tkW = 0, tkOff = 0;
+function drawTicker() {
+  const pitch = 4, cols = Math.floor(tkW / pitch);
+  tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  tctx.clearRect(0, 0, tkW, 28);
+  const total = textCols(TICK) + 1;
+  const start = tkOff % total;
+  drawDots(tctx, TICK + TICK, 0, 0, pitch, '#ffb21a', 'rgba(255,178,26,.08)', '#ff8a00', start, cols);
+}
+
+/* ---------- playfield ---------- */
+const W = 440, H = 540, R = 7, PR = 3.6, G = 1150;
+const SLOT_TOP = 440, FLOOR = 530, DIV1 = 252, CX = 400, GATE_Y = 392, LEFT = 10, RIGHT = 430;
+const POCKETS = [[LEFT, DIV1], [DIV1, CX], [CX, RIGHT]];
+const COLORS = ['#a8ff3e', '#ffb21a', '#ff6a5c'];
+const NAMES = ['NO MODEL', 'ON DEVICE (NANO)', 'CLOUD'];
+const inArch = (x, y) => {
+  const rx = 198, ry = 113;
+  if (y >= ry) return true;
+  const ex = x < rx ? x - rx : x > W - rx ? x - (W - rx) : 0;
+  return (ex / rx) ** 2 + ((y - ry) / ry) ** 2 <= 1;
+};
+const pegs = [];
+for (let r = 0; r < 9; r++) {
+  const y = 74 + r * 40, off = r % 2 ? 22 : 0;
+  for (let x = 30 + off; x <= 412; x += 44) {
+    if (!inArch(x, y - 14)) continue;
+    if (x > CX - 6 && y > GATE_Y - 20) continue;
+    pegs.push({ x, y, hit: 0 });
+  }
+}
+const fieldEl = $('#field'), fctx = fieldEl.getContext('2d');
+const bg = document.createElement('canvas'), bctx = bg.getContext('2d');
+let scale = 1;
+function drawStatic() {
+  bg.width = fieldEl.width; bg.height = fieldEl.height;
+  const c = bctx; c.setTransform(scale * DPR, 0, 0, scale * DPR, 0, 0);
+  const grd = c.createRadialGradient(220, 230, 20, 220, 230, 380);
+  grd.addColorStop(0, '#1b2f63'); grd.addColorStop(.55, '#0e1838'); grd.addColorStop(1, '#070b18');
+  c.fillStyle = grd; c.fillRect(0, 0, W, H);
+  // concentric art rings, classic pachinko playfield décor
+  c.lineWidth = 1;
+  for (let i = 1; i < 9; i++) { c.beginPath(); c.arc(220, 250, i * 34, 0, 7); c.strokeStyle = `rgba(255,178,26,${.09 - i * .008})`; c.stroke(); }
+  // sunburst
+  c.save(); c.translate(220, 250);
+  for (let i = 0; i < 24; i++) { c.rotate(Math.PI / 12); c.beginPath(); c.moveTo(0, 30); c.lineTo(6, 300); c.lineTo(-6, 300); c.closePath(); c.fillStyle = 'rgba(255,255,255,.018)'; c.fill(); }
+  c.restore();
+  // pockets
+  POCKETS.forEach(([a, b], i) => {
+    const pg = c.createLinearGradient(0, SLOT_TOP, 0, FLOOR);
+    pg.addColorStop(0, 'rgba(0,0,0,.2)'); pg.addColorStop(1, COLORS[i] + '33');
+    c.fillStyle = pg; c.fillRect(a, i === 2 ? GATE_Y : SLOT_TOP, b - a, FLOOR - (i === 2 ? GATE_Y : SLOT_TOP));
+    c.fillStyle = COLORS[i]; c.fillRect(a, FLOOR, b - a, H - FLOOR);
+  });
+  // rails
+  const rail = (x, y1, y2, w = 4) => {
+    const rg = c.createLinearGradient(x - w, 0, x + w, 0);
+    rg.addColorStop(0, '#555'); rg.addColorStop(.5, '#f2f2f2'); rg.addColorStop(1, '#666');
+    c.fillStyle = rg; c.fillRect(x - w / 2, y1, w, y2 - y1);
+  };
+  rail(DIV1, SLOT_TOP, FLOOR); rail(CX, GATE_Y, FLOOR, 5);
+  rail(LEFT - 2, 110, FLOOR); rail(RIGHT + 2, 110, FLOOR);
+  // pocket labels
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '800 22px "Avenir Next Condensed","Arial Narrow",sans-serif';
+  c.fillStyle = COLORS[0]; c.fillText('NO MODEL', (LEFT + DIV1) / 2, SLOT_TOP + 22);
+  c.fillStyle = COLORS[1]; c.font = '800 18px "Avenir Next Condensed","Arial Narrow",sans-serif';
+  c.fillText('ON DEVICE', (DIV1 + CX) / 2, SLOT_TOP + 18); c.font = '800 14px "Avenir Next Condensed","Arial Narrow",sans-serif'; c.fillText('(NANO)', (DIV1 + CX) / 2, SLOT_TOP + 35);
+  c.fillStyle = COLORS[2]; c.font = '800 13px "Avenir Next Condensed","Arial Narrow",sans-serif';
+  'CLOUD'.split('').forEach((ch, i) => c.fillText(ch, (CX + RIGHT) / 2, GATE_Y + 26 + i * 13));
+  c.font = '800 10px ui-monospace,Menlo,monospace'; c.fillText('KEY', (CX + RIGHT) / 2, GATE_Y - 12);
+  // launch hole
+  c.beginPath(); c.arc(220, 22, 12, 0, 7); c.fillStyle = '#000'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#c9c9c9'; c.stroke();
+}
+function sizeField() {
+  const [w] = sizeCanvas(fieldEl);
+  scale = w / W;
+  drawStatic();
+}
+
+/* ---------- balls, piles, physics ---------- */
+const balls = [];
+const piles = [0, 0, 0];      // balls resting in each pocket (visual)
+const reserved = [0, 0, 0];
+const glow = [0, 0, 0];
+let gateOpen = 0, gateWant = false;
+function pilePos(level, j) {
+  const [a, b] = POCKETS[level];
+  const per = Math.max(1, Math.floor((b - a - 4) / (2 * R)));
+  const rows = level === 2 ? 9 : 5;
+  j = j % (per * rows);
+  const row = Math.floor(j / per), col = j % per;
+  const shift = row % 2 && per > 1 ? R * .9 : 0;
+  return { x: a + 2 + R + col * 2 * R + shift, y: FLOOR - R - row * 2 * R * .88 };
+}
+function spawn(run) {
+  const lv = run.level;
+  const target = pilePos(lv, reserved[lv]++);
+  if (paused) { land({ run, ...target, lv }); return; }
+  balls.push({ run, lv, x: 220 + (rnd() - .5) * 18, y: 22, vx: lv === 2 ? 120 : (rnd() - .5) * 60, vy: 40, tx: target.x, ty: target.y, trail: [] });
+  if (lv === 2) gateWant = true;
+}
+function step(b, dt) {
+  b.vy = Math.min(b.vy + G * dt, 620);
+  const ramp = Math.min(1, b.y / 140);
+  const k = b.y > SLOT_TOP - 80 ? 16 : b.lv === 2 ? 7 : 4;
+  b.vx += Math.max(-1000, Math.min(1000, (b.tx - b.x) * k)) * ramp * dt;
+  b.vx *= 0.994;
+  const px = b.x;
+  b.x += b.vx * dt; b.y += b.vy * dt;
+  for (const p of pegs) {
+    const dx = b.x - p.x, dy = b.y - p.y, d2 = dx * dx + dy * dy, m = R + PR;
+    if (d2 < m * m && d2 > 0.01) {
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+      b.x += nx * (m - d); b.y += ny * (m - d);
+      const vn = b.vx * nx + b.vy * ny;
+      if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; b.vx += (rnd() - .5) * 40; p.hit = 1; }
+    }
+  }
+  if (b.x < LEFT + R) { b.x = LEFT + R; b.vx = Math.abs(b.vx) * .5; }
+  if (b.x > RIGHT - R) { b.x = RIGHT - R; b.vx = -Math.abs(b.vx) * .5; }
+  const vrail = (sx, y1) => {
+    if (b.y > y1 - R && Math.abs(b.x - sx) < R) { const s = px < sx ? -1 : 1; b.x = sx + s * R; b.vx = s * Math.abs(b.vx) * .4; }
+  };
+  vrail(DIV1, SLOT_TOP); vrail(CX, GATE_Y);
+  if (gateOpen < .5 && b.x > CX && b.y + R > GATE_Y && b.y - R < GATE_Y) { b.y = GATE_Y - R; b.vy = -Math.abs(b.vy) * .3; }
+  // Safety: the level was chosen before the run, so the ball always ends in its pocket.
+  if (b.y > SLOT_TOP) { const [a, c] = POCKETS[b.lv]; b.x = Math.max(a + R, Math.min(c - R, b.x)); }
+  if (b.y >= b.ty && Math.abs(b.x - b.tx) < 3 * R) { b.done = true; }
+}
+function land(b) {
+  piles[b.lv]++;
+  glow[b.lv] = 1;
+  if (b.lv === 2) gateWant = false;
+  commit(b.run);
+}
+function drawField(now) {
+  const c = fctx;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, fieldEl.width, fieldEl.height);
+  c.drawImage(bg, 0, 0);
+  c.setTransform(scale * DPR, 0, 0, scale * DPR, 0, 0);
+  // pocket glow when a ball lands
+  POCKETS.forEach(([a, b], i) => {
+    if (glow[i] <= 0.01) return;
+    const top = i === 2 ? GATE_Y : SLOT_TOP;
+    c.fillStyle = COLORS[i]; c.globalAlpha = glow[i] * .35; c.fillRect(a, top, b - a, FLOOR - top); c.globalAlpha = 1;
+  });
+  // gate
+  c.save(); c.translate(CX + 2, GATE_Y); c.rotate(-gateOpen * Math.PI / 2 * .95);
+  c.fillStyle = gateOpen > .5 ? '#a8ff3e' : '#ff6a5c'; c.fillRect(0, -3, RIGHT - CX - 2, 6);
+  c.restore();
+  // pegs: brass pins, flash when hit
+  for (const p of pegs) {
+    c.beginPath(); c.arc(p.x, p.y, PR, 0, 7);
+    c.fillStyle = p.hit > .05 ? `rgb(255,${200 + 55 * p.hit},${120 + 135 * p.hit})` : '#c9a04a';
+    if (p.hit > .05) { c.shadowColor = '#ffd34a'; c.shadowBlur = 12 * p.hit; }
+    c.fill(); c.shadowBlur = 0;
+    c.beginPath(); c.arc(p.x - 1, p.y - 1, 1.2, 0, 7); c.fillStyle = '#fff3c4'; c.fill();
+  }
+  // resting balls
+  for (let lv = 0; lv < 3; lv++) {
+    const cap = Math.max(1, Math.floor((POCKETS[lv][1] - POCKETS[lv][0] - 4) / (2 * R))) * (lv === 2 ? 9 : 5);
+    const n = Math.min(piles[lv], cap);
+    const startJ = piles[lv] > cap ? piles[lv] - cap : 0;
+    for (let j = 0; j < n; j++) { const q = pilePos(lv, startJ + j); drawBall(c, q.x, q.y, .85); }
+  }
+  // falling balls with a short trail
+  for (const b of balls) {
+    b.trail.forEach((t, i) => { c.beginPath(); c.arc(t[0], t[1], R * (.4 + i * .1), 0, 7); c.fillStyle = `rgba(220,230,255,${.04 + i * .04})`; c.fill(); });
+    drawBall(c, b.x, b.y, 1);
+  }
+}
+function drawBall(c, x, y, a) {
+  const g = c.createRadialGradient(x - R * .4, y - R * .45, 1, x, y, R);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#d4d8de'); g.addColorStop(.8, '#6b7179'); g.addColorStop(1, '#2a2d33');
+  c.globalAlpha = a; c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = g; c.fill(); c.globalAlpha = 1;
+}
+
+/* ---------- runs ---------- */
+const state = { host: 'northfield-home.example', path: '/aurora-kettle-1-7l', target: 2199, alerted: false, pi: 0, ri: 0, posted: false, mix: 0 };
+let runNo = 0, clockMin = 9 * 60;
+const counts = [0, 0, 0];
+const clockStr = () => String(Math.floor(clockMin / 60) % 24).padStart(2, '0') + ':' + String(clockMin % 60).padStart(2, '0');
+const PRICES = [2499, 2499, 2499, 'changed', 2499, 2499, 2149, 2149, 2499, 2499, 'changed', 2449, 2499, 2499, 2149];
+function priceRun() {
+  const p = PRICES[state.pi++ % PRICES.length];
+  if (p === 'changed') return { auto: 'Price drop alert', level: 1, ms: rint(1100, 2100), read: 'Price missing from where the rule looked', res: 'Layout changed. Nano re-found ₹2,499, rule rebuilt. No alert.', sent: null };
+  const run = { auto: 'Price drop alert', level: 0, ms: rint(19, 58), read: `${inr(p)}, next to the title`, sent: null };
+  if (p <= state.target) {
+    if (state.alerted) run.res = `Still ≤ ${inr(state.target)}. Same drop, no repeat alert.`;
+    else { state.alerted = true; run.alert = 'Price drop'; run.res = `${inr(p)} ≤ your ${inr(state.target)}. ALERT sent, once for this drop.`; }
+  } else { state.alerted = false; run.res = `Above your ${inr(state.target)}. No alert.`; }
+  return run;
+}
+function resultsRun() {
+  const i = state.ri++;
+  const run = { auto: 'Results posted watcher', level: 0, ms: rint(17, 49), sent: null };
+  if (i < 5) { run.read = '"Results will be posted soon"'; run.res = 'Not posted. No alert.'; }
+  else if (!state.posted) { state.posted = true; run.alert = 'Results posted'; run.read = '"Results: Term 2" table'; run.res = 'Posted. ALERT sent, once.'; }
+  else { run.read = '"Results: Term 2" table'; run.res = 'Still posted. Already alerted.'; }
+  return run;
+}
+const SAMPLES = {
+  price: priceRun, results: resultsRun,
+  bill: () => ({ auto: 'Bill to calendar reminder', level: 1, ms: rint(1300, 2300), read: 'Sample bill from Northfield Water', res: 'Nano found ₹1,840 due 12 Dec. Code checked both are in the bill. Calendar file ready.', sent: null }),
+  polite: () => ({ auto: 'Polite reply', level: 1, ms: rint(900, 1700), read: '"Send the file today."', res: '"Could you send the file today, please? Thank you." Facts kept.', sent: null }),
+};
+function nextAttract() { const m = state.mix++ % 3; return m === 2 ? resultsRun() : priceRun(); }
+function newRun(spec, tick = true) { if (tick) clockMin += 2; return { n: ++runNo, time: clockStr(), ...spec }; }
+
+const rows = $('#rows'), lastrun = $('#lastrun'), announce = $('#announce');
+function rowHtml(r, fresh) {
+  const tr = document.createElement('tr');
+  if (fresh) tr.className = 'new';
+  if (r.alert) tr.classList.add('alert');
+  const td = (cls, html) => { const d = document.createElement('td'); d.className = cls; d.innerHTML = html; tr.appendChild(d); return d; };
+  const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  td('c-n', '#' + String(r.n).padStart(3, '0') + `<span class="tm">${r.time}</span>`);
+  td('c-auto', esc(r.auto) + `<span class="lv lv${r.level}">${NAMES[r.level]}</span>`);
+  td('c-ms', fmt(r.ms) + ' ms');
+  td('c-read', `<b>Read</b> ${esc(r.read)}<span class="res">→ ${esc(r.res)}</span>`);
+  td('c-sent ' + (r.sent ? 'out' : 'none'), r.sent ? esc(r.sent) : 'Nothing');
+  return tr;
+}
+function commit(r, quiet) {
+  counts[r.level]++;
+  // Balls can land out of order; the ledger stays sorted by run number.
+  const tr = rowHtml(r, !quiet); tr.dataset.n = r.n;
+  const after = [...rows.children].find((x) => +x.dataset.n < r.n);
+  rows.insertBefore(tr, after || null);
+  while (rows.children.length > 12) rows.lastChild.remove();
+  ledRuns(String(runNo - balls.length).padStart(4, '0'));
+  ledFees('$0.00');
+  ledClock(r.time);
+  counts.forEach((n, i) => ledL[i](String(n).padStart(i === 0 ? 4 : i === 1 ? 3 : 2, '0')));
+  lastrun.innerHTML = `<b>#${String(r.n).padStart(3, '0')} · ${r.time} · ${r.auto}</b> · <span class="nw" style="color:${COLORS[r.level]}">${NAMES[r.level]}</span> · <span class="nw">${fmt(r.ms)} ms</span><br>${r.res} Left device: ${r.sent ? r.sent : 'nothing'}.`;
+  if (r.alert && !quiet) {
+    $('#flashBig').textContent = r.alert;
+    $('#flashSmall').textContent = 'ALERTED ONCE · ' + r.auto.toUpperCase();
+    const f = $('#flash'), cab = $('.cab');
+    [f, cab].forEach((el) => { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); });
+    clearTimeout(commit.t); commit.t = setTimeout(() => [f, cab].forEach((el) => el.classList.remove('on')), 2600);
+    announce.textContent = `Sample run ${r.n}: ${r.alert}. ${r.res}`;
+  }
+}
+
+// History that happened before this page opened: the two setups, then a few checks.
+[
+  { auto: 'Price drop alert · setup', level: 2, ms: 3120, read: 'Page outline of northfield-home.example/aurora-kettle-1-7l', res: 'Rule built: read the price near the title, alert at or below ₹2,199.', sent: 'Page outline + your price ₹2,199 (key turned)' },
+  { auto: 'Results posted watcher · setup', level: 2, ms: 2760, read: 'Page outline of results.northfield-board.example', res: 'Rule built: alert when a results table appears.', sent: 'Page outline (key turned)' },
+].forEach((s) => commit(newRun(s, false), true));
+for (let i = 0; i < 22; i++) commit(newRun(nextAttract()), true);
+counts.forEach((n, i) => { piles[i] = n; reserved[i] = n; });
+
+function drop(spec) { spawn(newRun(spec)); ledRuns(String(runNo - balls.length).padStart(4, '0')); }
+$('#dropNext').addEventListener('click', () => drop(nextAttract()));
+document.querySelectorAll('[data-sample]').forEach((b) => b.addEventListener('click', () => drop(SAMPLES[b.dataset.sample]())));
+document.querySelectorAll('[data-focus]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('#' + a.dataset.focus).focus({ preventScroll: true }), 400)));
+
+/* ---------- consent + key ---------- */
+const dlg = $('#consent'), key = $('#key'), send = $('#send'), keystat = $('#keystat');
+let onSend = null;
+function setKey(on) {
+  key.setAttribute('aria-checked', String(on));
+  send.disabled = !on;
+  keystat.classList.toggle('on', on);
+  keystat.querySelector('span').textContent = 'Cloud key: ' + (on ? 'on' : 'off');
+  if (on) gateWant = true; else if (!balls.some((b) => b.lv === 2)) gateWant = false;
+}
+key.addEventListener('click', () => setKey(key.getAttribute('aria-checked') !== 'true'));
+function openConsent(payload, fn) {
+  $('#cPayload').textContent = payload;
+  onSend = fn; setKey(false);
+  dlg.showModal();
+}
+dlg.addEventListener('close', () => setKey(false));
+$('#cancel').addEventListener('click', () => dlg.close());
+send.addEventListener('click', () => { const fn = onSend; onSend = null; fn && fn(); dlg.close(); });
+
+/* ---------- setup form ---------- */
+const url = $('#url'), price = $('#price');
+function fieldErr(input, errEl, msg) { input.setAttribute('aria-invalid', msg ? 'true' : 'false'); $(errEl).textContent = msg || ''; return !msg; }
+$('#setupForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  let u = null;
+  try { u = new URL(url.value.trim()); } catch { /* reported below */ }
+  const okU = fieldErr(url, '#urlErr', !u ? 'Enter a full page address, starting with https://' : u.protocol !== 'https:' ? 'Use an https:// page.' : '');
+  const p = Number(price.value.replace(/[,\s₹]/g, ''));
+  const okP = fieldErr(price, '#priceErr', !(p > 0 && p < 1e9) ? 'Enter a price above zero, like 2,199.' : '');
+  if (!okU) return url.focus();
+  if (!okP) return price.focus();
+  const page = u.host + u.pathname;
+  openConsent(
+`One call · Gemini (cloud) via Firebase AI Logic
+Outline lines below are sample data in this prototype.
+{
+  "task": "configure price-drop-alert",
+  "page": "${u.href}",
+  "outline": [
+    "h1          Aurora Kettle 1.7L",
+    "price-like  ₹2,499   (next to h1)",
+    "price-like  ₹2,999   (struck through)",
+    "button      Add to cart"
+  ],
+  "yourPrice": ${p},
+  "checkEvery": "2 min"
+}`,
+    () => {
+      Object.assign(state, { host: u.host, path: u.pathname === '/' ? '' : u.pathname, target: p, alerted: false, pi: 0 });
+      drop({ auto: 'Price drop alert · setup', level: 2, ms: rint(2400, 3900), read: 'Page outline of ' + page, res: `Rule built: read the price near the title, alert at or below ${inr(p)}.`, sent: `Page outline + your price ${inr(p)} (key turned)` });
+      const a = $('#armed');
+      a.innerHTML = `<b>ARMED.</b> Watching ${page.replace(/[<>&]/g, '')} every 2 min for ${inr(p)} or less. Checks from here land in NO MODEL. Watch the machine and the ledger.`;
+      a.classList.add('on');
+    });
+});
+
+$('#createForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = $('#desc'), v = d.value.trim() || d.placeholder;
+  if (!fieldErr(d, '#descErr', v.length < 8 ? 'Say a bit more about what it should do.' : '')) return d.focus();
+  openConsent(
+`One call · Gemini (cloud) via Firebase AI Logic
+{
+  "task": "build automation",
+  "description": ${JSON.stringify(v)}
+}`,
+    () => drop({ auto: 'Create with cloud', level: 2, ms: rint(2800, 4200), read: 'Your description', res: 'Draft built. Review its card before you install it.', sent: 'Your description (key turned)' }));
+});
+
+/* ---------- main loop ---------- */
+let lastT = performance.now(), dropAcc = 0, tkAcc = 0, mqAcc = 0;
+function resize() {
+  [mqW, mqH] = sizeCanvas(mq);
+  tk.style.height = '28px'; [tkW] = sizeCanvas(tk);
+  sizeField();
+  drawMarquee(performance.now()); drawTicker(); drawField();
+}
+addEventListener('resize', resize);
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  if (!paused) {
+    dropAcc += dt; tkAcc += dt; mqAcc += dt;
+    if (dropAcc > 1.75 && !document.hidden && !dlg.open) { dropAcc = 0; drop(nextAttract()); }
+    if (tkAcc > 0.06) { tkAcc = 0; tkOff++; drawTicker(); }
+    if (mqAcc > 0.14) { mqAcc = 0; mqStep++; }
+    for (let s = 0; s < 3; s++) for (const b of balls) step(b, dt / 3);
+    for (const b of balls) { b.trail.push([b.x, b.y]); if (b.trail.length > 5) b.trail.shift(); }
+    for (let i = balls.length - 1; i >= 0; i--) if (balls[i].done) { const b = balls.splice(i, 1)[0]; land({ run: b.run, lv: b.lv }); }
+    pegs.forEach((p) => { p.hit *= 0.9; });
+    glow.forEach((g, i) => { glow[i] = g * 0.94; });
+    gateOpen += ((gateWant ? 1 : 0) - gateOpen) * 0.15;
+  } else {
+    // Paused: finish anything in flight at once, so the ledger never waits on motion.
+    while (balls.length) { const b = balls.pop(); land({ run: b.run, lv: b.lv }); }
+    gateOpen = gateWant ? 1 : 0;
+  }
+  drawMarquee(now);
+  drawField(now);
+  requestAnimationFrame(frame);
+}
+resize();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

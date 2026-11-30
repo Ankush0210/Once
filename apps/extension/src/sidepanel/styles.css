@@ -1,0 +1,35 @@
+/* Side panel shell. Only @once/ui tokens (tokens.css) are used, so light and dark both follow the kit. */
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font); }
+#root { min-height: 100vh; }
+
+.sp-app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.sp-skip { position: absolute; left: var(--space-2); top: -40px; z-index: 20; padding: var(--space-2) var(--space-3);
+  background: var(--bg); color: var(--primary); border: 2px solid var(--focus); border-radius: var(--radius-sm); }
+.sp-skip:focus { top: var(--space-2); }
+
+.sp-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+.sp-once { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; padding: 0 var(--space-2); margin: var(--space-1) var(--space-2) 0; color: var(--primary); font-weight: 600; text-decoration: none; }
+.sp-nav { list-style: none; margin: 0; padding: var(--space-1) var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.sp-nav a, .sp-tabs a {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; padding: 0 var(--space-2);
+  border-radius: var(--radius-sm); color: var(--fg-muted); text-decoration: none; font-weight: 500;
+}
+.sp-nav a:hover, .sp-tabs a:hover { background: var(--surface-2); color: var(--fg); }
+.sp-nav a[aria-current='page'], .sp-tabs a[aria-current='page'] { color: var(--fg); background: var(--surface); box-shadow: inset 0 -2px 0 var(--primary); }
+.sp-nav a:focus-visible, .sp-tabs a:focus-visible, .sp-crumbs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.sp-badge { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--danger); color: var(--danger-fg);
+  font-size: 12px; line-height: 18px; text-align: center; }
+
+.sp-main { flex: 1; padding: var(--space-4); outline: none; }
+.sp-page h1 { margin: 0 0 var(--space-3); font-size: 20px; }
+
+.sp-studio { display: grid; gap: var(--space-3); }
+.sp-crumbs { margin: 0; font-size: 13px; color: var(--fg-muted); }
+.sp-crumbs a { color: var(--primary); }
+.sp-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); overflow-x: auto; border-bottom: 1px solid var(--border); }
+
+.sp-conn { margin: 0; padding: var(--space-2) var(--space-4); font-size: 12px; border-top: 1px solid var(--border); }
+
+.sp-toasts { position: fixed; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); z-index: 30; display: grid; gap: var(--space-2); }

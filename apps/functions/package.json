@@ -1,0 +1,32 @@
+{
+  "name": "@once/functions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsup",
+    "test:emu": "vitest run --config vitest.emu.config.ts --passWithNoTests"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.0",
+    "@google/genai": "^1.0.0",
+    "zod": "^3.24.1",
+    "@once/spec": "workspace:*",
+    "@once/ai": "workspace:*",
+    "@once/store-client": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "tsup": "^8.3.5",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.6.0"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": "20"
+  }
+}
