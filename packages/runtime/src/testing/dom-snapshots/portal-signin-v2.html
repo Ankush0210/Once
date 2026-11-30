@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Portal: sign in</title>
+</head>
+<body>
+<div id="root"><div class="app console"><div class="console__bar"><span class="console__brand">Demo Portal</span><span class="console__who">Signed in as Demo User</span> </div><div class="console__body"><aside class="console__side"><nav class="console__nav" aria-label="Sections"><ul><li><a class="console__link" href="/demo/portal/statements">Statements</a></li><li><a class="console__link" href="/demo/portal/tickets">Support tickets</a></li></ul></nav></aside><main class="console__main"><div class="panel panel--narrow"><h1 class="panel__title">Welcome back</h1><form class="login" action="/demo/portal/signin" method="post"><div class="field"><label for="login-user">Work email</label><input id="login-user" name="username" type="email" autoComplete="username"/></div><div class="field"><label for="login-pass">Password</label><input id="login-pass" name="password" type="password" autoComplete="current-password"/></div><div class="login__actions"><button class="cta cta--primary" type="submit">Log in</button></div></form><p role="alert"></p></div></main></div></div></div>
+</body>
+</html>

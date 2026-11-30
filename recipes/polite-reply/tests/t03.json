@@ -1,0 +1,15 @@
+{
+  "id": "t03",
+  "name": "refund request, sarcastic",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "draft": "Wow, great service. The lamp arrived broken AGAIN. Order 4471. I want a refund, not another 'sorry for the inconvenience'.",
+    "tone": "formal"
+  },
+  "expected": {
+    "reply.before": "rude",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

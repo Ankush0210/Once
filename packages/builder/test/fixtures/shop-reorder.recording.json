@@ -1,0 +1,394 @@
+{
+  "url": "http://localhost:5174/demo/shop",
+  "events": [
+    {
+      "t": 2500,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      }
+    },
+    {
+      "t": 3100,
+      "kind": "type",
+      "url": "http://localhost:5174/demo/shop",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "oat"
+    },
+    {
+      "t": 3800,
+      "kind": "type",
+      "url": "http://localhost:5174/demo/shop",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "oat milk"
+    },
+    {
+      "t": 4100,
+      "kind": "press",
+      "url": "http://localhost:5174/demo/shop",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "Enter"
+    },
+    {
+      "t": 4110,
+      "kind": "submit",
+      "url": "http://localhost:5174/demo/shop",
+      "locator": {
+        "css": "[data-testid=\"search-form\"]"
+      }
+    },
+    {
+      "t": 4260,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/search?q=oat+milk"
+    },
+    {
+      "t": 6460,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/search?q=oat+milk",
+      "fingerprint": {
+        "role": "link",
+        "name": "Oat milk, 1 litre",
+        "text": "Oat milk, 1 litre",
+        "tag": "a",
+        "testId": "result-link",
+        "near": "Oat milk, 1 litre",
+        "region": "main"
+      },
+      "locator": {
+        "css": "[data-testid=\"result-link\"]",
+        "role": "link",
+        "nth": 0
+      }
+    },
+    {
+      "t": 6580,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk"
+    },
+    {
+      "t": 8380,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "fingerprint": {
+        "role": "button",
+        "name": "Add to cart",
+        "text": "Add to cart",
+        "tag": "button",
+        "type": "button",
+        "testId": "add-to-cart",
+        "idAttr": "add-to-cart",
+        "near": "In stock",
+        "region": "main"
+      },
+      "locator": {
+        "css": "#add-to-cart",
+        "role": "button",
+        "name": "Add to cart"
+      }
+    },
+    {
+      "t": 9880,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      }
+    },
+    {
+      "t": 10480,
+      "kind": "type",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "cof"
+    },
+    {
+      "t": 11180,
+      "kind": "type",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "coffee beans"
+    },
+    {
+      "t": 11480,
+      "kind": "press",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "fingerprint": {
+        "role": "searchbox",
+        "name": "Search products",
+        "text": "",
+        "tag": "input",
+        "type": "search",
+        "placeholder": "Search products",
+        "testId": "search-input",
+        "idAttr": "search-input",
+        "nameAttr": "q",
+        "near": "Demo Shop",
+        "region": "header"
+      },
+      "locator": {
+        "css": "[data-testid=\"search-input\"]",
+        "role": "searchbox",
+        "name": "Search products"
+      },
+      "value": "Enter"
+    },
+    {
+      "t": 11490,
+      "kind": "submit",
+      "url": "http://localhost:5174/demo/shop/product/oat-milk",
+      "locator": {
+        "css": "[data-testid=\"search-form\"]"
+      }
+    },
+    {
+      "t": 11640,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/search?q=coffee+beans"
+    },
+    {
+      "t": 13840,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/search?q=coffee+beans",
+      "fingerprint": {
+        "role": "link",
+        "name": "Dark roast coffee beans, 500 g",
+        "text": "Dark roast coffee beans, 500 g",
+        "tag": "a",
+        "testId": "result-link",
+        "near": "Dark roast coffee beans, 500 g",
+        "region": "main"
+      },
+      "locator": {
+        "css": "[data-testid=\"result-link\"]",
+        "role": "link",
+        "nth": 0
+      }
+    },
+    {
+      "t": 13960,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/product/coffee"
+    },
+    {
+      "t": 15760,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/product/coffee",
+      "fingerprint": {
+        "role": "button",
+        "name": "Add to cart",
+        "text": "Add to cart",
+        "tag": "button",
+        "type": "button",
+        "testId": "add-to-cart",
+        "idAttr": "add-to-cart",
+        "near": "In stock",
+        "region": "main"
+      },
+      "locator": {
+        "css": "#add-to-cart",
+        "role": "button",
+        "name": "Add to cart"
+      }
+    },
+    {
+      "t": 18260,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/product/coffee",
+      "fingerprint": {
+        "role": "link",
+        "name": "Cart (2)",
+        "text": "Cart (2)",
+        "tag": "a",
+        "testId": "cart-link",
+        "idAttr": "cart-link",
+        "near": "Search",
+        "region": "header"
+      },
+      "locator": {
+        "css": "#cart-link",
+        "role": "link"
+      }
+    },
+    {
+      "t": 18360,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/cart"
+    },
+    {
+      "t": 20360,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/cart",
+      "fingerprint": {
+        "role": "link",
+        "name": "Proceed to checkout",
+        "text": "Proceed to checkout",
+        "tag": "a",
+        "testId": "checkout-link",
+        "idAttr": "checkout-link",
+        "near": "Subtotal",
+        "region": "main"
+      },
+      "locator": {
+        "css": "#checkout-link",
+        "role": "link",
+        "name": "Proceed to checkout"
+      }
+    },
+    {
+      "t": 20460,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/checkout"
+    },
+    {
+      "t": 22960,
+      "kind": "click",
+      "url": "http://localhost:5174/demo/shop/checkout",
+      "fingerprint": {
+        "role": "button",
+        "name": "Place order",
+        "text": "Place order",
+        "tag": "button",
+        "type": "submit",
+        "testId": "place-order",
+        "idAttr": "place-order",
+        "near": "Checkout",
+        "region": "main"
+      },
+      "locator": {
+        "css": "#place-order",
+        "role": "button",
+        "name": "Place order"
+      }
+    },
+    {
+      "t": 22970,
+      "kind": "submit",
+      "url": "http://localhost:5174/demo/shop/checkout",
+      "locator": {
+        "css": "[data-testid=\"checkout-form\"]"
+      }
+    },
+    {
+      "t": 23170,
+      "kind": "navigate",
+      "url": "http://localhost:5174/demo/shop/order"
+    }
+  ]
+}

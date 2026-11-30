@@ -1,0 +1,19 @@
+{
+  "id": "t11",
+  "name": "plain text bulletin: bins moved to Tuesday",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "$baselineText": "Elm Court residents\nBins are collected on Monday mornings.\nThe garden gate code changes monthly; ask the caretaker."
+  },
+  "source": {
+    "text": "Elm Court residents\nBins are collected on Tuesday mornings from next week. Put them out by 7:00.\nThe garden gate code changes monthly; ask the caretaker."
+  },
+  "expected": {
+    "changed.changed": true,
+    "digest.actionNeeded": true,
+    "$inbox": 1,
+    "$notifications": 1
+  }
+}

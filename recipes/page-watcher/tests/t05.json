@@ -1,0 +1,19 @@
+{
+  "id": "t05",
+  "name": "article typo fix",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/article",
+    "focus": "news about the street gardens program",
+    "$baselineFile": "sources/article-v1-typo.html"
+  },
+  "source": {
+    "htmlFile": "sources/article-v1.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "judge.meaningful": false,
+    "$notifications": 0
+  }
+}

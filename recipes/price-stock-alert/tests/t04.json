@@ -1,0 +1,19 @@
+{
+  "id": "t04",
+  "name": "v1 page, price drop to 18.50",
+  "kind": "data",
+  "layout": "v1",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 20
+  },
+  "source": {
+    "htmlFile": "sources/product-v1-18.50.html"
+  },
+  "expected": {
+    "facts.price": 18.5,
+    "facts.inStock": true,
+    "hit.result": true,
+    "$notifications": 1
+  }
+}

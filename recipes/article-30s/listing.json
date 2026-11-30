@@ -1,0 +1,8 @@
+{
+  "title": "Article in 30 seconds",
+  "description": "Open an article and get its gist as a notification: two or three sentences, up to three key points and the topic. Gemini Nano writes it on your computer, so the article never leaves your device unless you allow cloud help.",
+  "category": "news",
+  "tags": ["summary", "news", "reading"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

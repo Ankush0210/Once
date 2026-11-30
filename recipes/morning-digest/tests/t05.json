@@ -1,0 +1,19 @@
+{
+  "id": "t05",
+  "name": "term results posted (v2 layout)",
+  "kind": "data",
+  "layout": "v2",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/results",
+    "$baselineFile": "sources/results-pending-v2.html"
+  },
+  "source": {
+    "htmlFile": "sources/results-posted-v2.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "digest.actionNeeded": false,
+    "$inbox": 1,
+    "$notifications": 0
+  }
+}

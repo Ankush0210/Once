@@ -1,0 +1,14 @@
+{
+  "id": "t02",
+  "name": "meeting move, curt",
+  "kind": "data",
+  "inputs": {
+    "draft": "Can't do Thursday. Move it to Friday 10am.",
+    "tone": "formal"
+  },
+  "expected": {
+    "reply.before": "curt",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

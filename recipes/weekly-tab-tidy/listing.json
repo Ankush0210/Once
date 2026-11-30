@@ -1,0 +1,8 @@
+{
+  "title": "Weekly tab tidy",
+  "description": "Every Sunday at 18:00 Gemini Nano looks at the titles and addresses of your open tabs and puts a suggestion in your inbox: the duplicates, finished checkouts and old pages you could close. Your tab list never leaves your computer (on-device only), and nothing is closed until you approve it.",
+  "category": "productivity",
+  "tags": ["tabs", "tidy", "weekly"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

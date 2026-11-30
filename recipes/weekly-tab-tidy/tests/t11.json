@@ -1,0 +1,35 @@
+{
+  "id": "t11",
+  "name": "order confirmation pages from two shops",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 111,
+        "title": "Thanks for your order",
+        "url": "https://plants.example.org/thanks",
+        "lastAccessed": 1795851000000
+      },
+      {
+        "id": 112,
+        "title": "Order #5521 received",
+        "url": "https://books.example.org/orders/5521",
+        "lastAccessed": 1795591800000
+      },
+      {
+        "id": 113,
+        "title": "Docs",
+        "url": "https://docs.example.org/",
+        "lastAccessed": 1796020200000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      111,
+      112
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  }
+}

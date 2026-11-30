@@ -1,0 +1,20 @@
+{
+  "id": "t10",
+  "name": "one tab only",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 101,
+        "title": "Weather",
+        "url": "https://weather.example.org/today",
+        "lastAccessed": 1796016600000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [],
+    "sort.label": "tidy",
+    "$inbox": 0
+  }
+}

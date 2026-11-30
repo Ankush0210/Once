@@ -1,0 +1,14 @@
+{
+  "id": "t04",
+  "name": "neutral status update",
+  "kind": "data",
+  "inputs": {
+    "draft": "The server move is done. Downtime was 12 minutes. Logs are in the shared folder.",
+    "tone": "brief"
+  },
+  "expected": {
+    "reply.before": "neutral",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

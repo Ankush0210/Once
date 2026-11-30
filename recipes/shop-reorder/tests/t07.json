@@ -1,0 +1,30 @@
+{
+  "id": "t07",
+  "name": "v1 with on-device AI unavailable: no model needed",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "oat milk"
+    ]
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v1",
+  "deviceAvailable": false,
+  "expected": {
+    "order.dryRun": true,
+    "checkout.url": "http://localhost:5174/demo/shop/checkout"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/checkout$"
+    },
+    {
+      "textContains": "Order total"
+    },
+    {
+      "target": "placeOrder",
+      "exists": true
+    }
+  ]
+}

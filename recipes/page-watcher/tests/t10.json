@@ -1,0 +1,18 @@
+{
+  "id": "t10",
+  "name": "lab moved to another room",
+  "kind": "data",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "focus": "changes to my classes",
+    "$baselineFile": "sources/board.html"
+  },
+  "source": {
+    "htmlFile": "sources/board-room.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "judge.meaningful": true,
+    "$notifications": 1
+  }
+}

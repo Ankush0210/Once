@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fix > prompt matches the snapshot 1`] = `
+"You fix a Once recipe so that a failing test case passes. Reply with JSON only, matching the output schema.
+
+Return the smallest JSON Patch (RFC 6902) that fixes it: ops "add", "replace" or "remove"; paths are JSON pointers under /steps/ or /targets/ only (for example /steps/2/instruction, /steps/2/examples/0, /targets/search/description). "value" is the new value as JSON text, and "" for remove. Prefer clearer instructions, better examples and better target descriptions. Never remove a commit mark. Explain the fix in one or two plain sentences.
+
+Hard rules:
+1. Code first. Use code.* steps for anything code can do (fetch, compare, diff, regex, templates, notify). Use ai.* steps only for judgment over text: extract, classify, summarize, rewrite, decide, generate.
+2. AI steps only return JSON that matches their output schema; they never act. Add checks: grounded for extracted values, enum for labels.
+3. Act steps need targets. Every target has a plain description, an expected role, and a binding of kind "targets" that lists it.
+4. Mark "commit": true on every target whose click is irreversible: buy, pay, purchase, order, place order, checkout, send, submit, post, publish, delete, remove, transfer, confirm, book, subscribe, unsubscribe, sign, cancel.
+5. Nothing irreversible in the background. A schedule or page_visit recipe has no side-effect (SE) code steps; its act steps need act.unattended, and each commit pauses for approval, so never put a commit inside an act.sequence with forEach there.
+6. Every side-effect (SE) code step has "confirm": true.
+7. Declare exactly the permissions the steps use, no more. Add cloud.ai only when cloud help may be needed.
+8. Act steps only on the recipe's "sites" (match patterns). code.fetch_page only fetches literal https URLs or URLs from url inputs.
+9. Never type passwords, card numbers or one-time codes. Never put keys, tokens or passwords in the recipe.
+10. Templates: {{inputs.key}}, {{steps.id.field}}, {{item}} and {{index}} inside forEach, {{trigger.url}}, {{run.now}}, {{run.id}}. Filters: trim:N, json, lines:N, lower, number. Reference only earlier steps. forEach is not nested; act.sequence sub-steps are act steps without ids.
+11. Schedules run at most every 15 minutes; times are "HH:MM"; monthly days are 1 to 28.
+
+Recipe:
+{"specVersion":1,"id":"shop-reorder","version":"1.0.0","title":"Reorder my usual items","description":"Opens the shop, finds each item on your list, adds it to the cart, and stops at checkout for you to confirm.","kind":"act","category":"shopping","trigger":{"type":"manual"},"permissions":["act.sites","cloud.ai"],"sites":["http://localhost:5174/demo/shop/*"],"inputs":[{"key":"shopUrl","label":"Shop address","kind":"url","required":true,"scope":"install"},{"key":"items","label":"Items to reorder","kind":"list","required":true,"scope":"install"}],"targets":{"search":{"description":"The product search box","role":"searchbox","binding":"shop"},"firstResult":{"description":"The first product in the search results","role":"link","binding":"shop"},"addToCart":{"description":"The button that adds this product to the cart","role":"button","binding":"shop"},"cart":{"description":"The link or button that opens the cart","role":"link","binding":"shop"},"placeOrder":{"description":"The button that places the order","role":"button","commit":true,"binding":"shop"}},"setup":{"bindings":[{"id":"shop","purpose":"Find the search box and shopping buttons on your shop","page":"{{inputs.shopUrl}}","kind":"targets","targets":["search","firstResult","addToCart","cart","placeOrder"]}]},"steps":[{"id":"open","kind":"act.open","with":{"url":"{{inputs.shopUrl}}"}},{"id":"find","kind":"act.sequence","with":{"steps":[{"kind":"act.type","target":"search","with":{"text":"{{item}}","submit":true}},{"kind":"act.click","target":"firstResult"},{"kind":"act.click","target":"addToCart"},{"kind":"act.assert","with":{"textContains":"added"}}]},"forEach":"{{inputs.items}}"},{"id":"toCart","kind":"act.click","target":"cart"},{"id":"review","kind":"act.read","with":{"css":"main","as":"text"}},{"id":"order","kind":"act.click","target":"placeOrder"}]}
+
+Failing test case:
+{"id":"t01","name":"Two items on v2","kind":"act","inputs":{"shopUrl":"http://localhost:5174/demo/shop","items":["oat milk","tea"]},"startUrl":"http://localhost:5174/demo/shop","layout":"v2","asserts":[{"textContains":"Added"}]}
+
+What happened:
+{"id":"t01","pass":false,"levels":{"find":"L1"},"failedChecks":["assert"],"ms":900,"error":{"code":"ASSERT_FAILED","message":"text \\"added\\" not found","stepId":"find"}}"
+`;

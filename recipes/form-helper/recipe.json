@@ -1,0 +1,69 @@
+{
+  "specVersion": 1,
+  "id": "form-helper",
+  "version": "1.0.0",
+  "kind": "act",
+  "category": "productivity",
+  "title": "Form helper",
+  "description": "Turns your rough notes into a clear, polite paragraph and types it into the big text box of a web form you choose. It keeps your facts, adds none, and never submits the form.",
+  "tags": ["forms", "writing", "typing"],
+  "trigger": { "type": "manual" },
+  "permissions": ["act.sites", "cloud.ai"],
+  "sites": ["http://localhost:5174/demo/*"],
+  "inputs": [
+    { "key": "notes", "label": "Your rough notes", "kind": "longtext", "required": true, "scope": "run" },
+    { "key": "formUrl", "label": "The form's address", "kind": "url", "required": true, "default": "http://localhost:5174/demo/portal/tickets", "scope": "install" }
+  ],
+  "targets": {
+    "field": { "description": "The large text box for the main message or details", "role": "textbox", "binding": "form" }
+  },
+  "setup": {
+    "bindings": [
+      { "id": "form", "purpose": "Find the text box on your form that the answer goes into", "page": "{{inputs.formUrl}}", "kind": "targets", "targets": ["field"] }
+    ]
+  },
+  "steps": [
+    {
+      "id": "facts",
+      "kind": "ai.extract",
+      "instruction": "List the facts in the notes as short phrases copied from them: names, numbers, dates, places and what is wanted. Then say whether the notes describe a problem, a request, a question or feedback.",
+      "input": "{{inputs.notes | trim:3000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "facts": { "type": "array", "items": { "type": "string", "maxLength": 160 }, "maxItems": 8 },
+          "kind": { "type": "string", "enum": ["problem", "request", "question", "feedback"] }
+        },
+        "required": ["facts", "kind"]
+      },
+      "route": "local_first",
+      "checks": [{ "type": "grounded", "fields": ["facts.*"] }]
+    },
+    {
+      "id": "answer",
+      "kind": "ai.rewrite",
+      "instruction": "Write the notes as one clear, polite paragraph for a web form. Use every fact listed and add no new ones. Plain words, full sentences, no greeting line.",
+      "input": "Kind: {{steps.facts.kind}}\nFacts: {{steps.facts.facts | json}}\nNotes:\n{{inputs.notes | trim:3000}}",
+      "output": {
+        "type": "object",
+        "properties": { "text": { "type": "string", "maxLength": 1500 } },
+        "required": ["text"]
+      },
+      "examples": [
+        {
+          "input": "Kind: request\nFacts: [\"desk 14\",\"chair broken\",\"by Friday\"]\nNotes:\nchair at desk 14 broken again!! need new one by fri",
+          "output": { "text": "The chair at desk 14 is broken again. Could a replacement be arranged by Friday, please?" }
+        }
+      ],
+      "route": "local_first",
+      "checks": [
+        { "type": "length", "field": "text", "min": 20, "max": 1500 },
+        { "type": "not_equal_input", "field": "text" },
+        { "type": "language", "field": "text", "lang": "en" }
+      ]
+    },
+    { "id": "open", "kind": "act.open", "with": { "url": "{{inputs.formUrl}}" } },
+    { "id": "fill", "kind": "act.type", "target": "field", "with": { "text": "{{steps.answer.text}}" } },
+    { "id": "check", "kind": "act.assert", "target": "field", "with": { "valueEquals": "{{steps.answer.text}}" } }
+  ]
+}

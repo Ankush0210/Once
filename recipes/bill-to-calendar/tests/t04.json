@@ -1,0 +1,14 @@
+{
+  "id": "t04",
+  "name": "broadband bill with D Month YYYY and pounds",
+  "kind": "data",
+  "source": {
+    "text": "Cobalt Fibre broadband\nYour monthly bill\nAmount due £39.00\nWe will collect it on 20 December 2026"
+  },
+  "expected": {
+    "bill.payee": "Cobalt Fibre",
+    "bill.amount": 39,
+    "bill.dueDate": "2026-12-20",
+    "$downloads": 1
+  }
+}

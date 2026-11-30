@@ -1,0 +1,24 @@
+{
+  "id": "t04",
+  "name": "question about leave days",
+  "kind": "act",
+  "inputs": {
+    "notes": "how many leave days left for 2026? hr portal shows 0 but I only took 12 of 25",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "question",
+    "answer.text": "How many leave days do I have left for 2026? The HR portal shows 0, but I have only taken 12 of my 25 days."
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "How many leave days do I have left for 2026? The HR portal shows 0, but I have only taken 12 of my 25 days."
+    }
+  ]
+}

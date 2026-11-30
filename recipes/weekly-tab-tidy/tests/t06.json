@@ -1,0 +1,13 @@
+{
+  "id": "t06",
+  "name": "no tabs open: no model call",
+  "kind": "data",
+  "inputs": {
+    "$tabs": []
+  },
+  "expected": {
+    "sort.closeIds": null,
+    "$aiCalls": 0,
+    "$inbox": 0
+  }
+}

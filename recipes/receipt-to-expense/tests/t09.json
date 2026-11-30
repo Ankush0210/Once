@@ -1,0 +1,22 @@
+{
+  "id": "t09",
+  "name": "faded, blurred pharmacy receipt",
+  "kind": "data",
+  "hard": true,
+  "source": {
+    "imageFile": "sources/r09-pharmacy-faded.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Corner Pharmacy",
+        "CORNER PHARMACY"
+      ]
+    },
+    "receipt.date": "2026-11-25",
+    "receipt.total": 9.75,
+    "receipt.currency": "GBP",
+    "receipt.category": "other",
+    "$downloads": 1
+  }
+}

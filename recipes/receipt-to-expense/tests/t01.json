@@ -1,0 +1,21 @@
+{
+  "id": "t01",
+  "name": "cafe receipt with tax",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r01-cafe.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Juniper Street Cafe",
+        "JUNIPER STREET CAFE"
+      ]
+    },
+    "receipt.date": "2026-11-20",
+    "receipt.total": 7.24,
+    "receipt.currency": "USD",
+    "receipt.category": "meals",
+    "$downloads": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "t09",
+  "name": "one-word reply",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "draft": "Fine.",
+    "tone": "friendly"
+  },
+  "expected": {
+    "reply.before": {
+      "anyOf": [
+        "curt",
+        "neutral"
+      ]
+    },
+    "$shown": 1,
+    "$copied": 1
+  }
+}

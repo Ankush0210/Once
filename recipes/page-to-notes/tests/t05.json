@@ -1,0 +1,14 @@
+{
+  "id": "t05",
+  "name": "glossary page",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/glossary",
+  "source": {
+    "htmlFile": "sources/glossary.html"
+  },
+  "expected": {
+    "notes.pageType": "reference",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

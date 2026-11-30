@@ -1,0 +1,25 @@
+{
+  "id": "t10",
+  "name": "long notes with a side remark",
+  "kind": "act",
+  "inputs": {
+    "notes": "parking: my permit (P-5521) expired 30 Nov, renewal page errors out when I pay. tried twice, also on phone. btw the barrier at gate 2 is slow lol. need permit sorted before Monday",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "request",
+    "answer.text": "My parking permit P-5521 expired on 30 November, and the renewal page shows an error when I pay. I have tried twice, also on my phone. Could the permit be sorted before Monday?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "My parking permit P-5521 expired on 30 November, and the renewal page shows an error when I pay. I have tried twice, also on my phone. Could the permit be sorted before Monday?"
+    }
+  ],
+  "hard": true
+}

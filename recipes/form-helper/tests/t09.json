@@ -1,0 +1,25 @@
+{
+  "id": "t09",
+  "name": "angry notes that must come out calm",
+  "kind": "act",
+  "inputs": {
+    "notes": "AGAIN no hot water in kitchen 2!!! 3rd time this month, someone fix it properly this time",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v2",
+  "expected": {
+    "facts.kind": "problem",
+    "answer.text": "There is no hot water in kitchen 2 again; this is the third time this month. Could it be fixed properly this time, please?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "There is no hot water in kitchen 2 again; this is the third time this month. Could it be fixed properly this time, please?"
+    }
+  ],
+  "hard": true
+}

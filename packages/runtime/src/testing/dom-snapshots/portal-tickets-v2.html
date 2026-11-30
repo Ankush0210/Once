@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Portal: tickets</title>
+</head>
+<body>
+<div id="root"><div class="app console"><div class="console__bar"><span class="console__brand">Demo Portal</span><span class="console__who">Signed in as Demo User</span> </div><div class="console__body"><aside class="console__side"><nav class="console__nav" aria-label="Sections"><ul><li><a class="console__link" href="/demo/portal/statements">Statements</a></li><li><a class="console__link" href="/demo/portal/tickets">Support tickets</a></li></ul></nav></aside><main class="console__main"><div class="panel"><h1 class="panel__title">Request support</h1><form class="req-form" action="/demo/portal/tickets"><fieldset class="req-form__group"><legend>What is the problem?</legend><div class="field"><label for="req-summary">Summary</label><input id="req-summary" name="summary" type="text"/></div><div class="field"><label for="req-details">Details</label><textarea id="req-details" name="details" rows="5"></textarea></div></fieldset><fieldset class="req-form__group"><legend>Routing</legend><div class="field"><label for="req-type">Type</label><select id="req-type" name="type"><option selected="">Hardware</option><option>Software</option><option>Access</option><option>Other</option></select></div><div class="field"><label for="req-urgency">Urgency</label><select id="req-urgency" name="urgency"><option>Low</option><option selected="">Normal</option><option>High</option><option>Urgent</option></select></div></fieldset><div class="req-form__actions"><button class="cta cta--primary" type="submit">Submit request</button></div></form><p class="panel__status" role="status"></p></div></main></div></div></div>
+</body>
+</html>

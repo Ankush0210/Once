@@ -1,0 +1,22 @@
+{
+  "id": "t11",
+  "name": "tilted taxi receipt in Canadian dollars",
+  "kind": "data",
+  "hard": true,
+  "source": {
+    "imageFile": "sources/r11-taxi-tilted.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Lantern Taxi",
+        "LANTERN TAXI"
+      ]
+    },
+    "receipt.date": "2026-11-26",
+    "receipt.total": 23.6,
+    "receipt.currency": "CAD",
+    "receipt.category": "travel",
+    "$downloads": 1
+  }
+}

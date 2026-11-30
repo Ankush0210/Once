@@ -1,0 +1,21 @@
+{
+  "id": "t06",
+  "name": "noodle bar in yen with a thousands separator",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r06-noodles.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Kumo Noodle Bar",
+        "KUMO NOODLE BAR"
+      ]
+    },
+    "receipt.date": "2026-11-21",
+    "receipt.total": 1850,
+    "receipt.currency": "JPY",
+    "receipt.category": "meals",
+    "$downloads": 1
+  }
+}

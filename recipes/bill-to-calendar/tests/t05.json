@@ -1,0 +1,14 @@
+{
+  "id": "t05",
+  "name": "rent reminder with ISO date and thousands separator",
+  "kind": "data",
+  "source": {
+    "text": "Elm Court Lettings\nRent reminder for Flat 4\nRent of $1,450.00 is due on 2027-01-01.\nPay by bank transfer, reference FLAT4."
+  },
+  "expected": {
+    "bill.payee": "Elm Court Lettings",
+    "bill.amount": 1450,
+    "bill.dueDate": "2027-01-01",
+    "$downloads": 1
+  }
+}

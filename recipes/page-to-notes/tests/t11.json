@@ -1,0 +1,15 @@
+{
+  "id": "t11",
+  "name": "questions and answers, on-device AI unavailable",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/faq",
+  "deviceAvailable": false,
+  "source": {
+    "htmlFile": "sources/faq.html"
+  },
+  "expected": {
+    "notes.pageType": "reference",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

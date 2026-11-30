@@ -1,0 +1,8 @@
+{
+  "title": "Page to notes",
+  "description": "Run it on any page you are reading to get study notes: a short summary, the key points as a list, and the kind of page. Gemini Nano writes them on your computer, so the page stays with you. The notes appear in the side panel and are copied to your clipboard after you confirm.",
+  "category": "study",
+  "tags": ["notes", "summary", "study"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "t03",
+  "name": "page unchanged: no AI call, no alert",
+  "kind": "data",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/results",
+    "focus": "my exam results",
+    "$baselineFile": "sources/results-pending-v1.html"
+  },
+  "source": {
+    "htmlFile": "sources/results-pending-v1.html"
+  },
+  "expected": {
+    "changed.changed": false,
+    "judge": null,
+    "$aiCalls": 0,
+    "$notifications": 0
+  }
+}

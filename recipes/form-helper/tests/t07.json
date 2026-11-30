@@ -1,0 +1,25 @@
+{
+  "id": "t07",
+  "name": "access to the shared folder, device unavailable",
+  "kind": "act",
+  "inputs": {
+    "notes": "cant open Shared/Plans/2027, says no permission, need it for budget draft due 4 Dec",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "deviceAvailable": false,
+  "expected": {
+    "facts.kind": "request",
+    "answer.text": "I can't open Shared/Plans/2027; it says I have no permission. I need it for the budget draft due on 4 December."
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "I can't open Shared/Plans/2027; it says I have no permission. I need it for the budget draft due on 4 December."
+    }
+  ]
+}

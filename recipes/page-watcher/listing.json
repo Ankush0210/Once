@@ -1,0 +1,8 @@
+{
+  "title": "Page watcher",
+  "description": "Tell it which page to watch and what matters to you. Every hour it checks the page with plain code; only when the text changed does on-device AI look at the changed lines and decide whether to notify you. Timestamps, typo fixes and layout changes stay quiet.",
+  "category": "productivity",
+  "tags": ["watch", "changes", "alerts"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

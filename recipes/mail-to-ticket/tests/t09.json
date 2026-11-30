@@ -1,0 +1,38 @@
+{
+  "id": "t09",
+  "name": "casual note with no clear priority words",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/folder-v2.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-209",
+  "layout": "v2",
+  "expected": {
+    "issue.title": "Edit access to the Shared/Marketing/2027 folder",
+    "issue.category": "Access",
+    "issue.priority": "Low",
+    "issue.reporter": "Ines Duarte",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "Edit access to the Shared/Marketing/2027 folder"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Access"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "Low"
+    }
+  ],
+  "hard": true
+}

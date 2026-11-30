@@ -1,0 +1,83 @@
+{
+  "specVersion": 1,
+  "id": "portal-statement",
+  "version": "1.0.0",
+  "kind": "act",
+  "category": "money",
+  "title": "Monthly statement saver",
+  "description": "Once a month it opens your account portal on its own, goes to Statements, reads the latest amount and date, tells you, and saves the statement's CSV file.",
+  "tags": ["statements", "bills", "monthly"],
+  "trigger": { "type": "schedule", "monthly": { "day": 2, "at": "09:00" } },
+  "permissions": ["act.sites", "act.unattended", "download", "storage.local", "notify", "cloud.ai"],
+  "sites": ["http://localhost:5174/demo/portal*"],
+  "inputs": [
+    { "key": "portalUrl", "label": "Account portal address", "kind": "url", "required": true, "default": "http://localhost:5174/demo/portal", "scope": "install" }
+  ],
+  "targets": {
+    "statementsLink": { "description": "The menu link that opens the Statements or billing documents page", "role": "link", "binding": "portal" },
+    "latestCsv": { "description": "The link that downloads the newest statement as a CSV file", "role": "link", "page": "{{inputs.portalUrl}}/statements", "binding": "portal" }
+  },
+  "setup": {
+    "bindings": [
+      {
+        "id": "portal",
+        "purpose": "Find the Statements link and the newest statement's download link on your portal",
+        "page": "{{inputs.portalUrl}}",
+        "kind": "targets",
+        "targets": ["statementsLink", "latestCsv"]
+      },
+      {
+        "id": "statement",
+        "purpose": "Where the newest statement's period, issue date and amount are on the Statements page",
+        "page": "{{inputs.portalUrl}}/statements",
+        "kind": "fields",
+        "fields": [
+          { "name": "period", "description": "the month the newest statement covers", "parse": "text", "required": true },
+          { "name": "issued", "description": "the date the newest statement was issued", "parse": "date", "required": true },
+          { "name": "amount", "description": "the newest statement's total amount", "parse": "price", "required": true }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    { "id": "open", "kind": "act.open", "with": { "url": "{{inputs.portalUrl}}" } },
+    { "id": "go", "kind": "act.click", "target": "statementsLink" },
+    { "id": "list", "kind": "act.read", "with": { "css": "main", "as": "text" } },
+    {
+      "id": "latest",
+      "kind": "ai.extract",
+      "instruction": "Find the newest statement on this page: the month or period it covers, the date it was issued as YYYY-MM-DD, and its total amount as a number. Ignore older statements.",
+      "input": "{{steps.list.value | trim:4000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "period": { "type": "string", "maxLength": 40 },
+          "issued": { "type": "string", "format": "date" },
+          "amount": { "type": "number", "min": 0 }
+        },
+        "required": ["period", "issued", "amount"]
+      },
+      "examples": [
+        {
+          "input": "Statements\nPeriod\nIssued\nAmount\nMay 2026\n2026-06-01\n$31.20\nApril 2026\n2026-05-01\n$29.80",
+          "output": { "period": "May 2026", "issued": "2026-06-01", "amount": 31.2 }
+        }
+      ],
+      "route": "local_first",
+      "checks": [{ "type": "grounded", "fields": ["period", "issued", "amount"] }],
+      "compile": { "binding": "statement", "source": "{{steps.list.value}}" }
+    },
+    { "id": "seen", "kind": "code.diff", "with": { "key": "latest-statement", "text": "{{steps.latest.issued}} {{steps.latest.amount}}" } },
+    { "id": "save", "kind": "act.download", "target": "latestCsv", "if": "{{steps.seen.changed}}" },
+    {
+      "id": "note",
+      "kind": "code.notify",
+      "if": "{{steps.seen.changed}}",
+      "with": {
+        "title": "New statement: {{steps.latest.amount}}",
+        "body": "Your {{steps.latest.period}} statement was issued on {{steps.latest.issued}}. Once saved its CSV file.",
+        "url": "{{inputs.portalUrl}}/statements"
+      }
+    }
+  ]
+}

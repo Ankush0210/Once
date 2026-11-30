@@ -1,0 +1,8 @@
+{
+  "title": "Form helper",
+  "description": "Paste rough notes and run it: on-device AI lists your facts, writes them up as one clear, polite paragraph, and Once types it into the big text box of the form you set up. It types into that one field only and never presses Submit, so you can read it and send it yourself.",
+  "category": "productivity",
+  "tags": ["forms", "writing", "typing"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

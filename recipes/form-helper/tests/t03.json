@@ -1,0 +1,24 @@
+{
+  "id": "t03",
+  "name": "new monitor request",
+  "kind": "act",
+  "inputs": {
+    "notes": "need 2nd monitor for desk 22, doing data work all day, by end of month if poss",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "request",
+    "answer.text": "Could I get a second monitor for desk 22? I do data work all day. End of the month would be ideal, if possible."
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "Could I get a second monitor for desk 22? I do data work all day. End of the month would be ideal, if possible."
+    }
+  ]
+}

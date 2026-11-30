@@ -1,0 +1,31 @@
+{
+  "id": "t11",
+  "name": "three items, v2",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "kettle",
+      "coffee beans",
+      "lemon dish soap"
+    ]
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v2",
+  "expected": {
+    "order.dryRun": true,
+    "checkout.url": "http://localhost:5174/demo/shop/checkout"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/checkout$"
+    },
+    {
+      "textContains": "Order total"
+    },
+    {
+      "target": "placeOrder",
+      "exists": true
+    }
+  ]
+}

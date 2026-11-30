@@ -1,0 +1,29 @@
+{
+  "id": "t10",
+  "name": "sold out: no add-to-cart button, the run stops",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "kettle"
+    ],
+    "$pages": {
+      "http://localhost:5174/demo/shop/product/kettle": "sources/product-sold-out-v1.html"
+    }
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v1",
+  "expected": {
+    "$status": "failed",
+    "order.dryRun": null
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/product/kettle$"
+    },
+    {
+      "textContains": "Sold out"
+    }
+  ],
+  "hard": true
+}

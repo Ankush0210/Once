@@ -1,0 +1,54 @@
+{
+  "specVersion": 1,
+  "id": "page-to-notes",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "study",
+  "title": "Page to notes",
+  "description": "Turns the page you are reading into short study notes: a summary, the key points as a list, and what kind of page it is. It shows the notes and copies them to your clipboard after you confirm.",
+  "tags": ["notes", "summary", "study"],
+  "trigger": { "type": "manual" },
+  "permissions": ["page.read", "clipboard.write", "cloud.ai"],
+  "inputs": [],
+  "steps": [
+    { "id": "page", "kind": "code.read_page", "with": {} },
+    {
+      "id": "notes",
+      "kind": "ai.summarize",
+      "instruction": "Make study notes from this page. Write a summary of two to four sentences, then the key points as a list with one point per line, each line starting with \"- \" (at most six). Keep names, numbers and dates exactly as written. Skip menus, adverts and links to other pages. Also say what kind of page it is.",
+      "input": "Title: {{steps.page.title}}\n{{steps.page.text | trim:6000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": { "type": "string", "maxLength": 600 },
+          "keyPoints": { "type": "string", "maxLength": 1200 },
+          "pageType": { "type": "string", "enum": ["article", "how-to", "reference", "meeting-notes", "announcement", "other"] }
+        },
+        "required": ["summary", "keyPoints", "pageType"]
+      },
+      "examples": [
+        {
+          "input": "Title: Recycling changes\nFrom 4 January, glass goes in the green bin. Paper and card stay in the blue bin. Collection moves to Wednesdays.",
+          "output": {
+            "summary": "From 4 January glass goes in the green bin, and collection moves to Wednesdays.",
+            "keyPoints": "- Glass goes in the green bin from 4 January\n- Paper and card stay in the blue bin\n- Collection day is Wednesday",
+            "pageType": "announcement"
+          }
+        }
+      ],
+      "route": "local_first",
+      "checks": [
+        { "type": "length", "field": "summary", "min": 20, "max": 600 },
+        { "type": "pattern", "field": "keyPoints", "regex": "^- \\S" },
+        { "type": "language", "field": "summary", "lang": "en" }
+      ]
+    },
+    {
+      "id": "text",
+      "kind": "code.template",
+      "with": { "text": "{{steps.page.title}}\n\n{{steps.notes.summary}}\n\n{{steps.notes.keyPoints}}\n\nSource: {{steps.page.url}}" }
+    },
+    { "id": "show", "kind": "code.show", "with": { "text": "{{steps.text.text}}" } },
+    { "id": "copy", "kind": "code.copy", "confirm": true, "with": { "text": "{{steps.text.text}}" } }
+  ]
+}

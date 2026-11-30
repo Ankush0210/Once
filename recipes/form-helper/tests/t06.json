@@ -1,0 +1,24 @@
+{
+  "id": "t06",
+  "name": "room booking problem",
+  "kind": "act",
+  "inputs": {
+    "notes": "room B booking system double booked us thu 14:00 w/ finance team, who gets it??",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v2",
+  "expected": {
+    "facts.kind": "problem",
+    "answer.text": "The booking system double-booked room B for us and the finance team on Thursday at 14:00. Who should have the room?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "The booking system double-booked room B for us and the finance team on Thursday at 14:00. Who should have the room?"
+    }
+  ]
+}

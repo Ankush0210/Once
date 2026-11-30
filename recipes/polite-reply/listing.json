@@ -1,0 +1,8 @@
+{
+  "title": "Polite reply",
+  "description": "Turn a blunt draft into a polite message in a friendly, formal or brief tone. Facts, names, dates and requests stay as they are. Gemini Nano rewrites it on your computer, so it works offline; it shows the result and copies it to your clipboard after you confirm.",
+  "category": "work",
+  "tags": ["writing", "email", "tone"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

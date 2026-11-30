@@ -1,0 +1,21 @@
+{
+  "id": "t05",
+  "name": "two-night hotel folio",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r05-inn.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Harbor View Inn",
+        "HARBOR VIEW INN"
+      ]
+    },
+    "receipt.date": "2026-11-17",
+    "receipt.total": 182,
+    "receipt.currency": "USD",
+    "receipt.category": "lodging",
+    "$downloads": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "specVersion": 1,
+  "id": "price-stock-alert",
+  "version": "1.0.0",
+  "kind": "watch",
+  "category": "shopping",
+  "title": "Price and stock alert",
+  "description": "Checks a product page on a schedule and tells you when the price drops below your number or it is back in stock.",
+  "tags": ["price", "stock", "alerts", "shopping"],
+  "trigger": { "type": "schedule", "every": { "minutes": 60 } },
+  "permissions": ["net.fetch", "storage.local", "notify", "cloud.ai"],
+  "inputs": [
+    { "key": "url", "label": "Product page", "kind": "url", "required": true, "scope": "install" },
+    { "key": "target", "label": "Alert below price", "kind": "number", "required": true, "scope": "install" }
+  ],
+  "setup": {
+    "bindings": [
+      {
+        "id": "product",
+        "purpose": "Where the price and stock status are on your product page",
+        "page": "{{inputs.url}}",
+        "kind": "fields",
+        "fields": [
+          { "name": "price", "description": "current selling price", "parse": "price", "required": true },
+          { "name": "inStock", "description": "whether the item can be bought now", "parse": "match", "required": true }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    { "id": "page", "kind": "code.fetch_page", "with": { "url": "{{inputs.url}}" } },
+    { "id": "changed", "kind": "code.diff", "with": { "key": "page", "text": "{{steps.page.text}}" } },
+    {
+      "id": "facts",
+      "kind": "ai.extract",
+      "if": "{{steps.changed.changed}}",
+      "instruction": "Extract the current price as a number and whether the item is in stock.",
+      "input": "{{steps.page.text | trim:4000}}",
+      "output": {
+        "type": "object",
+        "properties": { "price": { "type": "number" }, "inStock": { "type": "boolean" } },
+        "required": ["price", "inStock"]
+      },
+      "examples": [
+        { "input": "Blue kettle ... Now 24.99 ... In stock", "output": { "price": 24.99, "inStock": true } },
+        { "input": "Desk lamp. Was 45.00, now 39.50. Sold out", "output": { "price": 39.5, "inStock": false } }
+      ],
+      "route": "local_first",
+      "checks": [{ "type": "grounded", "fields": ["price"] }],
+      "compile": { "binding": "product", "source": "{{steps.page.html}}" }
+    },
+    {
+      "id": "hit",
+      "kind": "code.compare",
+      "if": "{{steps.facts.inStock}}",
+      "with": { "left": "{{steps.facts.price}}", "op": "lt", "right": "{{inputs.target}}" }
+    },
+    {
+      "id": "alert",
+      "kind": "code.notify",
+      "if": "{{steps.hit.result}}",
+      "with": { "title": "Price dropped", "body": "Now {{steps.facts.price}}", "url": "{{inputs.url}}" }
+    }
+  ]
+}

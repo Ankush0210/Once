@@ -1,0 +1,4 @@
+{
+  "statementsLink": { "page": "/demo/portal/tickets", "css": "#nav-statements", "names": ["Statements"] },
+  "latestCsv": { "page": "/demo/portal/statements", "css": "[data-testid=download-csv]", "names": ["Download CSV", "Export CSV"] }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "t01",
+  "name": "a finished checkout and a duplicate among work tabs",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 11,
+        "title": "Project plan",
+        "url": "https://docs.example.org/plan",
+        "lastAccessed": 1796016600000
+      },
+      {
+        "id": 12,
+        "title": "Order confirmed - Demo Shop",
+        "url": "http://localhost:5174/demo/shop/order",
+        "lastAccessed": 1795764600000
+      },
+      {
+        "id": 13,
+        "title": "Project plan",
+        "url": "https://docs.example.org/plan",
+        "lastAccessed": 1795937400000
+      },
+      {
+        "id": 14,
+        "title": "Team calendar",
+        "url": "https://calendar.example.org/week",
+        "lastAccessed": 1796020200000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      12,
+      13
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  }
+}

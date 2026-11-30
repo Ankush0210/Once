@@ -1,0 +1,32 @@
+{
+  "id": "t05",
+  "name": "a stale tab on a site you keep",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 51,
+        "title": "Wiki home",
+        "url": "https://wiki.example.org/",
+        "lastAccessed": 1794295800000
+      },
+      {
+        "id": 52,
+        "title": "Old forum thread",
+        "url": "https://forum.example.org/t/88",
+        "lastAccessed": 1794727800000
+      }
+    ],
+    "keep": [
+      "wiki.example.org"
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      52
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  },
+  "hard": true
+}

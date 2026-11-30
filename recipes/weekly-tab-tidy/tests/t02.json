@@ -1,0 +1,26 @@
+{
+  "id": "t02",
+  "name": "everything in use",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 21,
+        "title": "Inbox",
+        "url": "https://mail.example.org/",
+        "lastAccessed": 1796023200000
+      },
+      {
+        "id": 22,
+        "title": "Budget 2027",
+        "url": "https://sheets.example.org/budget",
+        "lastAccessed": 1796013000000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [],
+    "sort.label": "tidy",
+    "$inbox": 0
+  }
+}

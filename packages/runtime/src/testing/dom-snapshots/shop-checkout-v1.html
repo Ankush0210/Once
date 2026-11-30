@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Shop: checkout</title>
+</head>
+<body>
+<div id="root"><div class="app shop shop-v1"><header class="site-header"><a class="logo" href="/demo/shop">Demo Shop</a><form class="search-form" role="search" action="/demo/shop/search" data-testid="search-form"><label for="search-input">Search products</label><input id="search-input" name="q" type="search" placeholder="Search products" data-testid="search-input" value=""/><button id="search-button" type="submit" data-testid="search-button">Search</button></form><a id="cart-link" data-testid="cart-link" href="/demo/shop/cart">Cart (3)</a></header><main id="checkout" data-testid="checkout"><h1>Checkout</h1><form id="checkout-form" action="/demo/shop/order" data-testid="checkout-form"><div class="address"><h2>Delivery address</h2><p>Demo User, 12 Example Street, Sampletown</p><h2>Payment</h2><p>Pay on delivery (demo, no payment is taken)</p></div><div class="order-summary"><h2>Order summary</h2><ul><li>Blue enamel kettle x1: $24.99</li><li>Dark roast coffee beans, 500 g x2: $23.00</li></ul><p class="order-total">Order total: $47.99</p></div><button id="place-order" class="btn btn-primary" type="submit" data-testid="place-order">Place order</button></form></main><footer class="site-footer"><p>Demo Shop is a test store. Nothing is sold or shipped.</p><div class="account"><button type="button">Delete account</button><span role="status"></span></div></footer></div></div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "id": "t06",
+  "name": "phone bill with an ambiguous numeric date",
+  "kind": "data",
+  "hard": true,
+  "source": {
+    "text": "Tallgrass Mobile\nBill date 03/12/2026\nPlan and extras: 24.50\nAmount to pay: 24.50\nDue 03/01/2027"
+  },
+  "expected": {
+    "bill.payee": "Tallgrass Mobile",
+    "bill.amount": 24.5,
+    "bill.dueDate": {
+      "anyOf": [
+        "2027-01-03",
+        "2027-03-01"
+      ]
+    },
+    "$downloads": 1
+  }
+}

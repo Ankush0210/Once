@@ -1,0 +1,14 @@
+{
+  "id": "t07",
+  "name": "cooking recipe",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/recipe-soup",
+  "source": {
+    "htmlFile": "sources/recipe-soup.html"
+  },
+  "expected": {
+    "notes.pageType": "how-to",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

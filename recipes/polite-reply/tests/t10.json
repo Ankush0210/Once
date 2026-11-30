@@ -1,0 +1,18 @@
+{
+  "id": "t10",
+  "name": "default tone (friendly)",
+  "kind": "data",
+  "inputs": {
+    "draft": "Stop sending me the same question. The answer is in the FAQ, section 3."
+  },
+  "expected": {
+    "reply.before": {
+      "anyOf": [
+        "rude",
+        "curt"
+      ]
+    },
+    "$shown": 1,
+    "$copied": 1
+  }
+}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Portal: tickets</title>
+</head>
+<body>
+<div id="root"><div class="app portal portal-v1"><header class="site-header"><a class="logo" href="/demo/portal">Demo Portal</a><nav aria-label="Portal"><a id="nav-tickets" data-testid="nav-tickets" href="/demo/portal/tickets">Tickets</a> <a id="nav-statements" data-testid="nav-statements" href="/demo/portal/statements">Statements</a></nav><span class="who" data-testid="who">Signed in as Demo User</span> </header><main id="tickets"><h1>New ticket</h1><form id="ticket-form" action="/demo/portal/tickets" data-testid="ticket-form"><p><label for="ticket-title">Title</label><br/><input id="ticket-title" name="title" type="text" data-testid="ticket-title"/></p><p><label for="ticket-category">Category</label><br/><select id="ticket-category" name="category" data-testid="ticket-category"><option selected="">Hardware</option><option>Software</option><option>Access</option><option>Other</option></select></p><p><label for="ticket-priority">Priority</label><br/><select id="ticket-priority" name="priority" data-testid="ticket-priority"><option>Low</option><option selected="">Normal</option><option>High</option><option>Urgent</option></select></p><p><label for="ticket-description">Description</label><br/><textarea id="ticket-description" name="description" rows="5" data-testid="ticket-description"></textarea></p><button id="submit-ticket" class="btn btn-primary" type="submit" data-testid="submit-ticket">Submit</button></form><p class="form-status" role="status" data-testid="ticket-status"></p></main></div></div>
+</body>
+</html>

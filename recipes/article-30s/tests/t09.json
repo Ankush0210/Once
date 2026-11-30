@@ -1,0 +1,19 @@
+{
+  "id": "t09",
+  "name": "one-paragraph notice",
+  "kind": "data",
+  "hard": true,
+  "startUrl": "http://localhost:5174/demo-pages/article?id=short",
+  "source": {
+    "htmlFile": "sources/short.html"
+  },
+  "expected": {
+    "tldr.topic": {
+      "anyOf": [
+        "local",
+        "other"
+      ]
+    },
+    "$notifications": 1
+  }
+}

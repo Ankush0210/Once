@@ -1,0 +1,24 @@
+{
+  "id": "t05",
+  "name": "feedback on the canteen",
+  "kind": "act",
+  "inputs": {
+    "notes": "canteen new menu great but queue at 12:30 way too long, maybe open 2nd till?",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v2",
+  "expected": {
+    "facts.kind": "feedback",
+    "answer.text": "The new canteen menu is great, but the queue at 12:30 is far too long. Could a second till be opened?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "The new canteen menu is great, but the queue at 12:30 is far too long. Could a second till be opened?"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "t04",
+  "name": "only the updated date changed",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/results",
+    "focus": "my exam results",
+    "$baselineFile": "sources/results-posted-v1.html"
+  },
+  "source": {
+    "htmlFile": "sources/results-posted-v1-restamped.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "judge.meaningful": false,
+    "$notifications": 0
+  }
+}

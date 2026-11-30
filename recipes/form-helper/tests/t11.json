@@ -1,0 +1,24 @@
+{
+  "id": "t11",
+  "name": "short question",
+  "kind": "act",
+  "inputs": {
+    "notes": "is the office open on 24 Dec?",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "question",
+    "answer.text": "Will the office be open on 24 December?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "Will the office be open on 24 December?"
+    }
+  ]
+}

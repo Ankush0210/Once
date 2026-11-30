@@ -1,0 +1,15 @@
+{
+  "id": "t11",
+  "name": "insurance renewal, device unavailable",
+  "kind": "data",
+  "deviceAvailable": false,
+  "source": {
+    "text": "Lighthouse Home Insurance\nYour renewal premium is $318.00\nPay by 15 January 2027 to stay covered."
+  },
+  "expected": {
+    "bill.payee": "Lighthouse Home Insurance",
+    "bill.amount": 318,
+    "bill.dueDate": "2027-01-15",
+    "$downloads": 1
+  }
+}

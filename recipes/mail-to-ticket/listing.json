@@ -1,0 +1,8 @@
+{
+  "title": "Mail to support ticket",
+  "description": "Open an email that reports a problem and run this: on-device AI works out a title, category, priority and details, then Once opens your support portal and fills in the new-ticket form. It never submits by itself: you check the form and confirm Submit.",
+  "category": "work",
+  "tags": ["support", "tickets", "email"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "t06",
+  "name": "neighbour noise complaint",
+  "kind": "data",
+  "inputs": {
+    "draft": "Your music was blasting until 2am again. Some of us work. Turn it down.",
+    "tone": "friendly"
+  },
+  "expected": {
+    "reply.before": "rude",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

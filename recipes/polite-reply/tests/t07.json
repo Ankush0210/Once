@@ -1,0 +1,19 @@
+{
+  "id": "t07",
+  "name": "declining extra work, curt",
+  "kind": "data",
+  "inputs": {
+    "draft": "No. I already have three projects. Ask someone else.",
+    "tone": "formal"
+  },
+  "expected": {
+    "reply.before": {
+      "anyOf": [
+        "curt",
+        "rude"
+      ]
+    },
+    "$shown": 1,
+    "$copied": 1
+  }
+}

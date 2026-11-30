@@ -1,0 +1,18 @@
+{
+  "id": "t11",
+  "name": "notice board: only the date stamp changed",
+  "kind": "data",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "focus": "changes to my classes",
+    "$baselineFile": "sources/board.html"
+  },
+  "source": {
+    "htmlFile": "sources/board-stamp.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "judge.meaningful": false,
+    "$notifications": 0
+  }
+}

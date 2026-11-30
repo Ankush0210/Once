@@ -1,0 +1,54 @@
+{
+  "specVersion": 1,
+  "id": "page-watcher",
+  "version": "1.0.0",
+  "kind": "watch",
+  "category": "productivity",
+  "title": "Page watcher",
+  "description": "Checks a page on a schedule and tells you when it changes in a way that matters to you. An unchanged page costs no AI at all; when something changed, on-device AI looks only at the changed lines and ignores noise like timestamps and typo fixes.",
+  "tags": ["watch", "changes", "alerts"],
+  "trigger": { "type": "schedule", "every": { "minutes": 60 } },
+  "permissions": ["net.fetch", "storage.local", "notify", "cloud.ai"],
+  "inputs": [
+    { "key": "url", "label": "Page to watch", "kind": "url", "required": true, "scope": "install" },
+    { "key": "focus", "label": "What kind of change matters to you", "kind": "text", "required": false, "default": "any new or changed information", "scope": "install" },
+    { "key": "region", "label": "Only watch this part of the page (CSS selector, optional)", "kind": "text", "required": false, "scope": "install" }
+  ],
+  "steps": [
+    { "id": "page", "kind": "code.fetch_page", "with": { "url": "{{inputs.url}}", "selector": "{{inputs.region}}" } },
+    { "id": "changed", "kind": "code.diff", "with": { "key": "page", "text": "{{steps.page.text}}" } },
+    {
+      "id": "judge",
+      "kind": "ai.decide",
+      "if": "{{steps.changed.changed}}",
+      "instruction": "A watched web page changed. Decide whether the change is meaningful for what the user cares about. Changed timestamps, typo fixes, small rewording and layout changes are not meaningful. Give a short reason that names the change.",
+      "input": "User cares about: {{inputs.focus}}\nPage: {{steps.page.title}}\nLines added:\n{{steps.changed.added | json | trim:3000}}\nLines removed:\n{{steps.changed.removed | json | trim:3000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "meaningful": { "type": "boolean" },
+          "reason": { "type": "string", "maxLength": 200 }
+        },
+        "required": ["meaningful", "reason"]
+      },
+      "examples": [
+        {
+          "input": "User cares about: opening hours\nPage: Town pool\nLines added:\n[\"The pool opens at 7:00 from Monday.\"]\nLines removed:\n[\"The pool opens at 9:00.\"]",
+          "output": { "meaningful": true, "reason": "Opening time moved from 9:00 to 7:00 from Monday." }
+        },
+        {
+          "input": "User cares about: opening hours\nPage: Town pool\nLines added:\n[\"Last updated 3 May.\"]\nLines removed:\n[\"Last updated 2 May.\"]",
+          "output": { "meaningful": false, "reason": "Only the last-updated date changed." }
+        }
+      ],
+      "route": "local_first",
+      "checks": [{ "type": "length", "field": "reason", "min": 3, "max": 200 }]
+    },
+    {
+      "id": "alert",
+      "kind": "code.notify",
+      "if": "{{steps.judge.meaningful}}",
+      "with": { "title": "Changed: {{steps.page.title | trim:60}}", "body": "{{steps.judge.reason}}", "url": "{{inputs.url}}" }
+    }
+  ]
+}

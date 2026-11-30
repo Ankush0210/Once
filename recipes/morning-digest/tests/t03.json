@@ -1,0 +1,19 @@
+{
+  "id": "t03",
+  "name": "nothing changed: no AI call, no digest",
+  "kind": "data",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "$baselineFile": "sources/board.html"
+  },
+  "source": {
+    "htmlFile": "sources/board.html"
+  },
+  "expected": {
+    "changed.changed": false,
+    "digest": null,
+    "$aiCalls": 0,
+    "$inbox": 0,
+    "$notifications": 0
+  }
+}

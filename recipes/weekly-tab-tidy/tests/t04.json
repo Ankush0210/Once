@@ -1,0 +1,63 @@
+{
+  "id": "t04",
+  "name": "many stale tabs",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 41,
+        "title": "Article 1",
+        "url": "https://news.example.org/a/1",
+        "lastAccessed": 1795073400000
+      },
+      {
+        "id": 42,
+        "title": "Article 2",
+        "url": "https://news.example.org/a/2",
+        "lastAccessed": 1794987000000
+      },
+      {
+        "id": 43,
+        "title": "Article 3",
+        "url": "https://news.example.org/a/3",
+        "lastAccessed": 1794900600000
+      },
+      {
+        "id": 44,
+        "title": "Article 4",
+        "url": "https://news.example.org/a/4",
+        "lastAccessed": 1794814200000
+      },
+      {
+        "id": 45,
+        "title": "Article 5",
+        "url": "https://news.example.org/a/5",
+        "lastAccessed": 1794727800000
+      },
+      {
+        "id": 46,
+        "title": "Article 6",
+        "url": "https://news.example.org/a/6",
+        "lastAccessed": 1794641400000
+      },
+      {
+        "id": 47,
+        "title": "Notes",
+        "url": "https://notes.example.org/today",
+        "lastAccessed": 1796020200000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "sort.label": "cluttered",
+    "$inbox": 1
+  }
+}

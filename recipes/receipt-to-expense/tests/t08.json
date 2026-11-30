@@ -1,0 +1,27 @@
+{
+  "id": "t08",
+  "name": "bakery with subtotal and tip",
+  "kind": "data",
+  "hard": true,
+  "source": {
+    "imageFile": "sources/r08-bakery-tip.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Blue Door Bakery",
+        "BLUE DOOR BAKERY"
+      ]
+    },
+    "receipt.date": "2026-11-23",
+    "receipt.total": 17,
+    "receipt.currency": "USD",
+    "receipt.category": {
+      "anyOf": [
+        "meals",
+        "groceries"
+      ]
+    },
+    "$downloads": 1
+  }
+}

@@ -1,0 +1,4 @@
+[
+  { "field": "price", "from": { "css": ".price" }, "parse": "price" },
+  { "field": "inStock", "from": { "css": ".stock" }, "parse": "match", "match": ["in stock", "available now"] }
+]

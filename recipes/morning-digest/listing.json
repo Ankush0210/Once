@@ -1,0 +1,8 @@
+{
+  "title": "Morning digest",
+  "description": "Follow a notice board, a class page or any page that changes slowly. At 7:30 each morning it compares the page with yesterday's and, only if something changed, writes a short on-device summary to your inbox. Changes that need you today, such as a payment or a moved deadline, also send a notification.",
+  "category": "news",
+  "tags": ["digest", "daily", "summary"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

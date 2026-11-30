@@ -1,0 +1,14 @@
+{
+  "id": "t04",
+  "name": "meeting notes with decisions and actions",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/meeting",
+  "source": {
+    "htmlFile": "sources/meeting.html"
+  },
+  "expected": {
+    "notes.pageType": "meeting-notes",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

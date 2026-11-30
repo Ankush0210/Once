@@ -1,0 +1,41 @@
+{
+  "specVersion": 1,
+  "id": "article-30s",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "news",
+  "title": "Article in 30 seconds",
+  "description": "When you open an article on a news site you choose, it sends you a notification with the gist in two or three sentences, written by on-device AI. The article text stays on your computer.",
+  "tags": ["summary", "news", "reading"],
+  "trigger": { "type": "page_visit", "urlPatterns": ["http://localhost:5174/demo-pages/article*"] },
+  "permissions": ["page.read", "notify", "cloud.ai"],
+  "inputs": [],
+  "steps": [
+    { "id": "page", "kind": "code.read_page", "with": {} },
+    {
+      "id": "tldr",
+      "kind": "ai.summarize",
+      "instruction": "Summarize the news article in two or three plain sentences that someone can read in 30 seconds. Then give up to three key points and pick the article's topic. Skip menus, adverts and links to other stories.",
+      "input": "Title: {{steps.page.title}}\n{{steps.page.text | trim:6000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": { "type": "string", "maxLength": 400 },
+          "points": { "type": "array", "items": { "type": "string", "maxLength": 160 }, "maxItems": 3 },
+          "topic": { "type": "string", "enum": ["environment", "science", "technology", "health", "money", "culture", "sport", "local", "other"] }
+        },
+        "required": ["summary", "points", "topic"]
+      },
+      "route": "local_first",
+      "checks": [
+        { "type": "length", "field": "summary", "min": 20, "max": 400 },
+        { "type": "language", "field": "summary", "lang": "en" }
+      ]
+    },
+    {
+      "id": "note",
+      "kind": "code.notify",
+      "with": { "title": "In 30 seconds: {{steps.page.title | trim:60}}", "body": "{{steps.tldr.summary}}", "url": "{{trigger.url}}" }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "t03",
+  "name": "v1 page, out of stock: compare skipped",
+  "kind": "data",
+  "layout": "v1",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 30
+  },
+  "source": {
+    "htmlFile": "sources/product-v1-out.html"
+  },
+  "expected": {
+    "facts.price": 24.99,
+    "facts.inStock": false,
+    "hit": null,
+    "$notifications": 0
+  }
+}

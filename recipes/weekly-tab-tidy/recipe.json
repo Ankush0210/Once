@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "weekly-tab-tidy",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "productivity",
+  "title": "Weekly tab tidy",
+  "description": "Every Sunday evening it looks at your open tabs on your computer and suggests the ones you can close: duplicates, finished checkouts and searches, and pages you haven't opened for over a week. It never closes a tab itself; you approve the list in the inbox.",
+  "tags": ["tabs", "tidy", "weekly"],
+  "trigger": { "type": "schedule", "weekly": { "day": 0, "at": "18:00" } },
+  "permissions": ["tabs.read", "storage.local"],
+  "inputs": [
+    { "key": "keep", "label": "Sites to always keep open (optional)", "kind": "list", "required": false, "default": [], "scope": "install" }
+  ],
+  "steps": [
+    { "id": "tabs", "kind": "code.list_tabs", "with": { "window": "all" } },
+    {
+      "id": "sort",
+      "kind": "ai.classify",
+      "if": "{{steps.tabs.tabs}}",
+      "instruction": "Suggest which open tabs can be closed: exact or near duplicates (keep one), finished checkouts, order confirmations and sign-out pages, old search results, and pages not opened for more than a week. Never suggest a tab on a site in the keep list. Times are epoch milliseconds; one week is 604800000. Give the ids to close, how cluttered the tabs are, and why in one sentence.",
+      "input": "Now: {{run.now}}\nKeep: {{inputs.keep | json}}\nTabs: {{steps.tabs.tabs | json | trim:6000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "closeIds": { "type": "array", "items": { "type": "number" }, "maxItems": 50 },
+          "label": { "type": "string", "enum": ["tidy", "some clutter", "cluttered"] },
+          "why": { "type": "string", "maxLength": 300 }
+        },
+        "required": ["closeIds", "label", "why"]
+      },
+      "examples": [
+        {
+          "input": "Now: 1700604800000\nKeep: []\nTabs: [{\"id\":4,\"title\":\"Order confirmed\",\"url\":\"https://shop.example.org/order/77\",\"lastAccessed\":1700600000000},{\"id\":5,\"title\":\"Project plan\",\"url\":\"https://docs.example.org/plan\",\"lastAccessed\":1700604000000}]",
+          "output": { "closeIds": [4], "label": "some clutter", "why": "The order confirmation is finished; the project plan is in use." }
+        }
+      ],
+      "route": "local_only",
+      "checks": [
+        { "type": "grounded", "fields": ["closeIds.*"] },
+        { "type": "length", "field": "why", "min": 5, "max": 300 }
+      ]
+    },
+    {
+      "id": "propose",
+      "kind": "code.inbox",
+      "if": "{{steps.sort.closeIds}}",
+      "with": {
+        "title": "Tab tidy: some tabs can be closed",
+        "body": "{{steps.sort.why}}",
+        "action": { "type": "close_tabs", "ids": "{{steps.sort.closeIds}}" }
+      }
+    }
+  ]
+}

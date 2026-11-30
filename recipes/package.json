@@ -1,0 +1,21 @@
+{
+  "name": "@once/recipes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@once/spec": "workspace:*",
+    "@once/ai": "workspace:*",
+    "@once/runtime": "workspace:*",
+    "@once/configure": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "happy-dom": "^16.3.0"
+  }
+}

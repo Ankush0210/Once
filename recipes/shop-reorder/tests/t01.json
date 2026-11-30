@@ -1,0 +1,29 @@
+{
+  "id": "t01",
+  "name": "one item, v1: every target at L0",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "kettle"
+    ]
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v1",
+  "expected": {
+    "order.dryRun": true,
+    "checkout.url": "http://localhost:5174/demo/shop/checkout"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/checkout$"
+    },
+    {
+      "textContains": "Order total"
+    },
+    {
+      "target": "placeOrder",
+      "exists": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "t01",
+  "name": "demo statements (v1)",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "startUrl": "http://localhost:5174/demo/portal",
+  "layout": "v1",
+  "expected": {
+    "latest.period": "October 2026",
+    "latest.issued": "2026-11-01",
+    "latest.amount": 142.18,
+    "seen.changed": true,
+    "save.filename": "Download CSV",
+    "$notifications": 1
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/statements$"
+    },
+    {
+      "textContains": "$142.18"
+    }
+  ]
+}

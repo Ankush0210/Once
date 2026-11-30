@@ -1,0 +1,15 @@
+{
+  "id": "t11",
+  "name": "device unavailable: cloud rewrite with consent",
+  "kind": "data",
+  "deviceAvailable": false,
+  "inputs": {
+    "draft": "You forgot to book the room. Again. Book it now.",
+    "tone": "friendly"
+  },
+  "expected": {
+    "reply.before": "rude",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "t06",
+  "name": "lab moved to another room",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "$baselineFile": "sources/board.html"
+  },
+  "source": {
+    "htmlFile": "sources/board-room.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "digest.actionNeeded": {
+      "anyOf": [
+        true,
+        false
+      ]
+    },
+    "$inbox": 1
+  }
+}

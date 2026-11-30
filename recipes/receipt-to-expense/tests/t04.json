@@ -1,0 +1,21 @@
+{
+  "id": "t04",
+  "name": "stationery for the office",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r04-stationers.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Paper & Pin Stationers",
+        "PAPER & PIN STATIONERS"
+      ]
+    },
+    "receipt.date": "2026-11-12",
+    "receipt.total": 20.49,
+    "receipt.currency": "USD",
+    "receipt.category": "office",
+    "$downloads": 1
+  }
+}

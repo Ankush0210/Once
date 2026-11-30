@@ -1,0 +1,16 @@
+{
+  "id": "t02",
+  "name": "demo water bill (v2 layout)",
+  "kind": "data",
+  "layout": "v2",
+  "startUrl": "http://localhost:5174/demo-pages/bill",
+  "source": {
+    "htmlFile": "sources/bill-v2.html"
+  },
+  "expected": {
+    "bill.payee": "Riverbend Utilities",
+    "bill.amount": 86.4,
+    "bill.dueDate": "2026-12-15",
+    "$downloads": 1
+  }
+}

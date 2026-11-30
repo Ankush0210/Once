@@ -1,0 +1,37 @@
+{
+  "id": "t07",
+  "name": "door badge stopped working",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/badge-v2.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-207",
+  "layout": "v2",
+  "expected": {
+    "issue.title": "Badge no longer opens 4th floor doors",
+    "issue.category": "Access",
+    "issue.priority": "High",
+    "issue.reporter": "Sofia Lindqvist",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "Badge no longer opens 4th floor doors"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Access"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "High"
+    }
+  ]
+}

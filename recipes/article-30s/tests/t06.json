@@ -1,0 +1,13 @@
+{
+  "id": "t06",
+  "name": "museum reopening",
+  "kind": "data",
+  "startUrl": "http://localhost:5174/demo-pages/article?id=museum",
+  "source": {
+    "htmlFile": "sources/museum.html"
+  },
+  "expected": {
+    "tldr.topic": "culture",
+    "$notifications": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "t07",
+  "name": "v2 layout, sold out",
+  "kind": "data",
+  "layout": "v2",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 30
+  },
+  "source": {
+    "htmlFile": "sources/product-v2-out.html"
+  },
+  "expected": {
+    "facts.price": 24.99,
+    "facts.inStock": false,
+    "hit": null,
+    "$notifications": 0
+  }
+}

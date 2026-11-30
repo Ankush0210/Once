@@ -1,0 +1,21 @@
+{
+  "id": "t10",
+  "name": "parking ticket with MM/DD/YYYY",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r10-parking.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Riverside Parking",
+        "RIVERSIDE PARKING"
+      ]
+    },
+    "receipt.date": "2026-11-24",
+    "receipt.total": 14,
+    "receipt.currency": "USD",
+    "receipt.category": "travel",
+    "$downloads": 1
+  }
+}

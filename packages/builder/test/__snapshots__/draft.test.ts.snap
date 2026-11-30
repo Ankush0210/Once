@@ -1,0 +1,82 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`draft prompt > matches the snapshot 1`] = `
+"You write a Once recipe from a plan. Reply with JSON only: {"recipe": "<the whole recipe as a JSON string>"}.
+
+Hard rules:
+1. Code first. Use code.* steps for anything code can do (fetch, compare, diff, regex, templates, notify). Use ai.* steps only for judgment over text: extract, classify, summarize, rewrite, decide, generate.
+2. AI steps only return JSON that matches their output schema; they never act. Add checks: grounded for extracted values, enum for labels.
+3. Act steps need targets. Every target has a plain description, an expected role, and a binding of kind "targets" that lists it.
+4. Mark "commit": true on every target whose click is irreversible: buy, pay, purchase, order, place order, checkout, send, submit, post, publish, delete, remove, transfer, confirm, book, subscribe, unsubscribe, sign, cancel.
+5. Nothing irreversible in the background. A schedule or page_visit recipe has no side-effect (SE) code steps; its act steps need act.unattended, and each commit pauses for approval, so never put a commit inside an act.sequence with forEach there.
+6. Every side-effect (SE) code step has "confirm": true.
+7. Declare exactly the permissions the steps use, no more. Add cloud.ai only when cloud help may be needed.
+8. Act steps only on the recipe's "sites" (match patterns). code.fetch_page only fetches literal https URLs or URLs from url inputs.
+9. Never type passwords, card numbers or one-time codes. Never put keys, tokens or passwords in the recipe.
+10. Templates: {{inputs.key}}, {{steps.id.field}}, {{item}} and {{index}} inside forEach, {{trigger.url}}, {{run.now}}, {{run.id}}. Filters: trim:N, json, lines:N, lower, number. Reference only earlier steps. forEach is not nested; act.sequence sub-steps are act steps without ids.
+11. Schedules run at most every 15 minutes; times are "HH:MM"; monthly days are 1 to 28.
+
+Step catalog (kind | params | output | permissions | notes):
+code.read_page | selector? | text, html, title, url | page.read | background only for page_visit
+code.read_selection | - | text | page.read | manual only
+code.fetch_page | url, selector? | text, html, title, status | net.fetch | background ok
+code.diff | key, text | changed, added, removed, first | storage.local | background ok
+code.compare | left, op(eq|ne|lt|gt|lte|gte|contains), right | result | - | background ok
+code.template | text | text | - | background ok
+code.regex | text, pattern, flags? | matches | - | background ok
+code.store_get | key | value | storage.local | background ok
+code.store_set | key, value | - | storage.local | background ok
+code.notify | title, body, url? | - | notify | background ok
+code.inbox | title, body, action? | itemId | storage.local | background ok
+code.show | text?, json? | - | - | manual only
+code.make_ics | title, date, time?, notes? | file | download | SE: needs confirm, never in background
+code.download_csv | rows, filename | - | download | SE: needs confirm, never in background
+code.copy | text | - | clipboard.write | SE: needs confirm, never in background
+code.list_tabs | window?(current|all) | tabs | tabs.read | background ok
+code.close_tabs | ids | - | tabs.manage | SE: needs confirm, never in background
+code.capture_tab | - | image | page.read | manual only
+ai.extract | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first, compilable
+ai.classify | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first, compilable
+ai.rewrite | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.summarize | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.decide | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.generate | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route cloud_first
+act.open | url, reuse? | tabId, url | act.sites | risk read; target none
+act.navigate | url | url | act.sites | risk read; target none
+act.wait | state(visible|hidden|url|text), value? | - | act.sites | risk read; target optional
+act.read | css?, as(text|value|list), parse?(text|number|price|date|present|match) | value | act.sites | risk read; target optional
+act.assert | exists?, textContains?, urlMatches?, valueEquals? | - | act.sites | risk read; target optional
+act.click | - | - | act.sites | risk interact; target required
+act.type | text, clear?, submit? | - | act.sites | risk interact; target required
+act.select | option | - | act.sites | risk interact; target required
+act.check | checked | - | act.sites | risk interact; target required
+act.press | key(Enter|Tab|Escape|ArrowDown|ArrowUp) | - | act.sites | risk interact; target none
+act.scroll | to(top|bottom|target) | - | act.sites | risk read; target optional
+act.download | - | filename | act.sites, download | risk interact; target required
+act.screenshot | - | image | act.sites | risk read; target none
+act.sequence | steps | items | act.sites | risk = highest of its sub-steps; target none
+act.close | - | - | act.sites | risk read; target none
+
+Recipe format (JSON):
+{"specVersion":1, "id": kebab-case slug, "version":"0.1.0", "title": ≤60 chars, "description": ≤400 chars, "kind":"watch"|"transform"|"act", "category": one of shopping|work|study|money|news|productivity, "tags"?: ≤5,
+ "trigger": {"type":"manual"} | {"type":"schedule","every":{"minutes":N}} | {"type":"schedule","dailyAt":"HH:MM"} | {"type":"schedule","weekly":{"day":0-6,"at":"HH:MM"}} | {"type":"schedule","monthly":{"day":1-28,"at":"HH:MM"}} | {"type":"page_visit","urlPatterns":[...]},
+ "permissions": [...], "sites"?: [match patterns like "https://shop.example.org/*"],
+ "inputs": [{"key","label","kind":"text"|"longtext"|"url"|"number"|"select"|"list","required":bool,"scope":"install"|"run","options"?:[...],"default"?}],
+ "targets"?: {"<key>": {"description","role"?,"commit"?:true,"many"?:true,"binding":"<binding id>"}},
+ "setup"?: {"bindings":[{"id","purpose","page":"{{inputs.url}}","kind":"fields"|"targets","fields"?:[{"name","description","parse":"text"|"number"|"price"|"date"|"present"|"match","required":bool}],"targets"?:["<target key>"]}]},
+ "steps": [ code: {"id","kind":"code.*","with":{params},"confirm"?:true,"if"?,"forEach"?}
+          | ai: {"id","kind":"ai.*","instruction","input":"<template>","output":<OutSchema>,"examples"?:[{"input","output"}],"route":"local_first"|"cloud_first"|"local_only"|"cloud_only","checks":[...],"compile"?:{"binding","source"}}
+          | act: {"id","kind":"act.*","target"?:"<target key>","with"?:{params}} ],
+ "cloud"?: {"allow":bool,"reason"?}}
+OutSchema: {"type":"string","enum"?,"maxLength"?,"format"?:"date"|"url"|"email"} | {"type":"number","min"?,"max"?} | {"type":"boolean"} | {"type":"array","items":OutSchema,"maxItems"?} | {"type":"object","properties":{...},"required":[...]}; depth ≤ 4, ≤ 30 properties.
+Checks: {"type":"required"|"grounded"|"agree","fields":[...]} | {"type":"enum","field","values"} | {"type":"length","field","min"?,"max"?} | {"type":"pattern","field","regex"} | {"type":"not_equal_input","field"} | {"type":"language","field","lang"}.
+act.sequence: {"id","kind":"act.sequence","forEach":"{{inputs.list}}","with":{"steps":[act sub-steps without ids]}}.
+
+Example recipe:
+{"specVersion":1,"id":"price-stock-alert","version":"1.0.0","kind":"watch","category":"shopping","title":"Price and stock alert","description":"Checks a product page on a schedule and tells you when the price drops below your number or it is back in stock.","trigger":{"type":"schedule","every":{"minutes":60}},"permissions":["net.fetch","storage.local","notify","cloud.ai"],"inputs":[{"key":"url","label":"Product page","kind":"url","required":true,"scope":"install"},{"key":"target","label":"Alert below price","kind":"number","required":true,"scope":"install"}],"setup":{"bindings":[{"id":"product","purpose":"Where the price and stock status are on your product page","page":"{{inputs.url}}","kind":"fields","fields":[{"name":"price","description":"current selling price","parse":"price","required":true},{"name":"inStock","description":"whether the item can be bought now","parse":"match","required":true}]}]},"steps":[{"id":"page","kind":"code.fetch_page","with":{"url":"{{inputs.url}}"}},{"id":"changed","kind":"code.diff","with":{"key":"page","text":"{{steps.page.text}}"}},{"id":"facts","kind":"ai.extract","if":"{{steps.changed.changed}}","instruction":"Extract the current price as a number and whether the item is in stock.","input":"{{steps.page.text | trim:4000}}","output":{"type":"object","properties":{"price":{"type":"number"},"inStock":{"type":"boolean"}},"required":["price","inStock"]},"examples":[{"input":"Blue kettle ... Now 24.99 ... In stock","output":{"price":24.99,"inStock":true}}],"route":"local_first","checks":[{"type":"grounded","fields":["price"]}],"compile":{"binding":"product","source":"{{steps.page.html}}"}},{"id":"hit","kind":"code.compare","if":"{{steps.facts.inStock}}","with":{"left":"{{steps.facts.price}}","op":"lt","right":"{{inputs.target}}"}},{"id":"alert","kind":"code.notify","if":"{{steps.hit.result}}","with":{"title":"Price dropped","body":"Now {{steps.facts.price}}","url":"{{inputs.url}}"}}]}
+
+Plan:
+{"title":"Reorder my usual items","summary":"Adds each item to the cart and stops at checkout.","kind":"act","trigger":"manual","inputs":[{"key":"shopUrl","label":"Shop address","kind":"url"},{"key":"items","label":"Items","kind":"list"}],"targets":[{"key":"placeOrder","description":"The button that places the order","role":"button","commit":true}],"steps":[{"kind":"act.open","does":"Open the shop"},{"kind":"act.sequence","does":"Add each item"},{"kind":"act.click","does":"Place the order","target":"placeOrder"}],"permissions":["act.sites","cloud.ai"],"questions":[]}
+
+Creator's description: Reorder my usual groceries from the demo shop."
+`;

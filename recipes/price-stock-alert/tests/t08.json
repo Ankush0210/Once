@@ -1,0 +1,19 @@
+{
+  "id": "t08",
+  "name": "v2 layout, price 12.00 below 15",
+  "kind": "data",
+  "layout": "v2",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 15
+  },
+  "source": {
+    "htmlFile": "sources/product-v2-12.00.html"
+  },
+  "expected": {
+    "facts.price": 12,
+    "facts.inStock": true,
+    "hit.result": true,
+    "$notifications": 1
+  }
+}

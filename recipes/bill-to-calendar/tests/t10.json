@@ -1,0 +1,14 @@
+{
+  "id": "t10",
+  "name": "council tax instalment with an ordinal date",
+  "kind": "data",
+  "source": {
+    "text": "Easton Vale Council\nCouncil tax 2026/27\nInstalment 4 of 10: $142.00 due 1st February 2027"
+  },
+  "expected": {
+    "bill.payee": "Easton Vale Council",
+    "bill.amount": 142,
+    "bill.dueDate": "2027-02-01",
+    "$downloads": 1
+  }
+}

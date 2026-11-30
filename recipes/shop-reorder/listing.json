@@ -1,0 +1,8 @@
+{
+  "title": "Reorder my usual items",
+  "description": "Opens your shop, searches for each item on your list, adds it to the cart and opens checkout. It never places the order by itself: you see the highlighted \"Place order\" button and confirm. After a one-time setup the buttons are found with plain code; on-device AI finds them again if the shop's layout changes.",
+  "category": "shopping",
+  "tags": ["shopping", "reorder", "cart"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

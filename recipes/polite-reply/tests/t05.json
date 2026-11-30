@@ -1,0 +1,14 @@
+{
+  "id": "t05",
+  "name": "already polite thank-you",
+  "kind": "data",
+  "inputs": {
+    "draft": "Thank you so much for covering my shift on Saturday, I really appreciate it.",
+    "tone": "friendly"
+  },
+  "expected": {
+    "reply.before": "polite",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

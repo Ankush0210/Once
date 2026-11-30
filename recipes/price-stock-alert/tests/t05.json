@@ -1,0 +1,19 @@
+{
+  "id": "t05",
+  "name": "v1 page, price equal to target is not below",
+  "kind": "data",
+  "layout": "v1",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 30
+  },
+  "source": {
+    "htmlFile": "sources/product-v1-30.00.html"
+  },
+  "expected": {
+    "facts.price": 30,
+    "facts.inStock": true,
+    "hit.result": false,
+    "$notifications": 0
+  }
+}

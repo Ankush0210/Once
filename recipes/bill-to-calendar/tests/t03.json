@@ -1,0 +1,14 @@
+{
+  "id": "t03",
+  "name": "electricity bill with Month D, YYYY",
+  "kind": "data",
+  "source": {
+    "text": "Pebble Lane Energy\nAccount 88213\nElectricity used: 312 kWh\nTotal due: $112.75\nPayment due by January 8, 2027"
+  },
+  "expected": {
+    "bill.payee": "Pebble Lane Energy",
+    "bill.amount": 112.75,
+    "bill.dueDate": "2027-01-08",
+    "$downloads": 1
+  }
+}

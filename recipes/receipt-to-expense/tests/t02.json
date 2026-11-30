@@ -1,0 +1,21 @@
+{
+  "id": "t02",
+  "name": "grocery receipt paid in cash",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r02-grocer.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Greenleaf Grocers",
+        "GREENLEAF GROCERS"
+      ]
+    },
+    "receipt.date": "2026-11-18",
+    "receipt.total": 12.44,
+    "receipt.currency": "USD",
+    "receipt.category": "groceries",
+    "$downloads": 1
+  }
+}

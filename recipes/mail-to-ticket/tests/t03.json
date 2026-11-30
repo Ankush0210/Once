@@ -1,0 +1,37 @@
+{
+  "id": "t03",
+  "name": "VPN access for a new starter",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/vpn-v1.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-203",
+  "layout": "v1",
+  "expected": {
+    "issue.title": "VPN access for new starter Tomas Berg",
+    "issue.category": "Access",
+    "issue.priority": "Normal",
+    "issue.reporter": "Mara Okafor",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "VPN access for new starter Tomas Berg"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Access"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "Normal"
+    }
+  ]
+}

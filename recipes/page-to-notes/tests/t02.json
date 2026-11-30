@@ -1,0 +1,15 @@
+{
+  "id": "t02",
+  "name": "demo article (v2 layout)",
+  "kind": "data",
+  "layout": "v2",
+  "startUrl": "http://localhost:5174/demo-pages/article",
+  "source": {
+    "htmlFile": "sources/article-v2.html"
+  },
+  "expected": {
+    "notes.pageType": "article",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

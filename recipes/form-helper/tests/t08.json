@@ -1,0 +1,25 @@
+{
+  "id": "t08",
+  "name": "bullet fragments with typos",
+  "kind": "act",
+  "inputs": {
+    "notes": "- wifi in meetng rm C drops evry 10 min\n- since mon\n- calls cut off w/ clients\n- laptop + phone both",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "problem",
+    "answer.text": "The Wi-Fi in meeting room C has dropped every 10 minutes since Monday, on both laptops and phones, and calls with clients get cut off."
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "The Wi-Fi in meeting room C has dropped every 10 minutes since Monday, on both laptops and phones, and calls with clients get cut off."
+    }
+  ],
+  "hard": true
+}

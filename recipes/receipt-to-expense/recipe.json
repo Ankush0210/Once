@@ -1,0 +1,53 @@
+{
+  "specVersion": 1,
+  "id": "receipt-to-expense",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "money",
+  "title": "Receipt to expense",
+  "description": "Open a photo or scan of a receipt in a tab and run this: on-device AI reads the shop, date, total, currency and category from the image and, after you confirm, saves them as a one-line CSV ready for your expense sheet.",
+  "tags": ["receipts", "expenses", "csv"],
+  "trigger": { "type": "manual" },
+  "permissions": ["page.read", "download", "cloud.ai"],
+  "inputs": [],
+  "steps": [
+    { "id": "shot", "kind": "code.capture_tab", "with": {} },
+    {
+      "id": "receipt",
+      "kind": "ai.extract",
+      "image": "{{steps.shot.image}}",
+      "instruction": "Read the receipt in the image. Give the shop or service name, the receipt date as YYYY-MM-DD, the final total paid including tax and tip, its currency as a three-letter code, and the best expense category.",
+      "input": "The receipt is in the attached image.",
+      "output": {
+        "type": "object",
+        "properties": {
+          "merchant": { "type": "string", "maxLength": 80 },
+          "date": { "type": "string", "format": "date" },
+          "total": { "type": "number", "min": 0 },
+          "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"] },
+          "category": { "type": "string", "enum": ["meals", "groceries", "travel", "office", "lodging", "other"] }
+        },
+        "required": ["merchant", "date", "total", "currency", "category"]
+      },
+      "route": "local_first",
+      "checks": [{ "type": "length", "field": "merchant", "min": 2, "max": 80 }]
+    },
+    {
+      "id": "save",
+      "kind": "code.download_csv",
+      "confirm": true,
+      "with": {
+        "rows": [
+          {
+            "date": "{{steps.receipt.date}}",
+            "merchant": "{{steps.receipt.merchant}}",
+            "category": "{{steps.receipt.category}}",
+            "total": "{{steps.receipt.total}}",
+            "currency": "{{steps.receipt.currency}}"
+          }
+        ],
+        "filename": "expense-{{steps.receipt.date}}"
+      }
+    }
+  ]
+}

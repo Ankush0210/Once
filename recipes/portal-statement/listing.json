@@ -1,0 +1,8 @@
+{
+  "title": "Monthly statement saver",
+  "description": "On the 2nd of each month it opens your account portal in a background tab, goes to Statements, reads the newest statement's period, date and amount, notifies you and saves the CSV file. After setup it reads the page with plain code; on-device AI steps in only if the portal's layout changes. It needs \"run unattended\" turned on.",
+  "category": "money",
+  "tags": ["statements", "bills", "monthly"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

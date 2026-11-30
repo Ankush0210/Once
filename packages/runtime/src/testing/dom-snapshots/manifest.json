@@ -1,0 +1,212 @@
+[
+  {
+    "name": "shop-search-v1",
+    "app": "shop",
+    "page": "search",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop"
+  },
+  {
+    "name": "shop-results-v1",
+    "app": "shop",
+    "page": "results",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop/search?q=kettle"
+  },
+  {
+    "name": "shop-product-v1",
+    "app": "shop",
+    "page": "product",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop/product/kettle"
+  },
+  {
+    "name": "shop-cart-v1",
+    "app": "shop",
+    "page": "cart",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop/cart"
+  },
+  {
+    "name": "shop-checkout-v1",
+    "app": "shop",
+    "page": "checkout",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop/checkout"
+  },
+  {
+    "name": "shop-confirmation-v1",
+    "app": "shop",
+    "page": "confirmation",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/shop/order"
+  },
+  {
+    "name": "mail-inbox-v1",
+    "app": "mail",
+    "page": "inbox",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/mail"
+  },
+  {
+    "name": "mail-message-v1",
+    "app": "mail",
+    "page": "message",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/mail/message/m-1005"
+  },
+  {
+    "name": "portal-tickets-v1",
+    "app": "portal",
+    "page": "tickets",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/portal/tickets"
+  },
+  {
+    "name": "portal-statements-v1",
+    "app": "portal",
+    "page": "statements",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/portal/statements"
+  },
+  {
+    "name": "portal-signin-v1",
+    "app": "portal",
+    "page": "signin",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo/portal/signin"
+  },
+  {
+    "name": "pages-results-v1",
+    "app": "pages",
+    "page": "results",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo-pages/results"
+  },
+  {
+    "name": "pages-product-v1",
+    "app": "pages",
+    "page": "product",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo-pages/product"
+  },
+  {
+    "name": "pages-bill-v1",
+    "app": "pages",
+    "page": "bill",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo-pages/bill"
+  },
+  {
+    "name": "pages-article-v1",
+    "app": "pages",
+    "page": "article",
+    "layout": "v1",
+    "url": "http://localhost:5174/demo-pages/article"
+  },
+  {
+    "name": "shop-search-v2",
+    "app": "shop",
+    "page": "search",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop"
+  },
+  {
+    "name": "shop-results-v2",
+    "app": "shop",
+    "page": "results",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop/search?q=kettle"
+  },
+  {
+    "name": "shop-product-v2",
+    "app": "shop",
+    "page": "product",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop/product/kettle"
+  },
+  {
+    "name": "shop-cart-v2",
+    "app": "shop",
+    "page": "cart",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop/cart"
+  },
+  {
+    "name": "shop-checkout-v2",
+    "app": "shop",
+    "page": "checkout",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop/checkout"
+  },
+  {
+    "name": "shop-confirmation-v2",
+    "app": "shop",
+    "page": "confirmation",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/shop/order"
+  },
+  {
+    "name": "mail-inbox-v2",
+    "app": "mail",
+    "page": "inbox",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/mail"
+  },
+  {
+    "name": "mail-message-v2",
+    "app": "mail",
+    "page": "message",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/mail/message/m-1005"
+  },
+  {
+    "name": "portal-tickets-v2",
+    "app": "portal",
+    "page": "tickets",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/portal/tickets"
+  },
+  {
+    "name": "portal-statements-v2",
+    "app": "portal",
+    "page": "statements",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/portal/statements"
+  },
+  {
+    "name": "portal-signin-v2",
+    "app": "portal",
+    "page": "signin",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo/portal/signin"
+  },
+  {
+    "name": "pages-results-v2",
+    "app": "pages",
+    "page": "results",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo-pages/results"
+  },
+  {
+    "name": "pages-product-v2",
+    "app": "pages",
+    "page": "product",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo-pages/product"
+  },
+  {
+    "name": "pages-bill-v2",
+    "app": "pages",
+    "page": "bill",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo-pages/bill"
+  },
+  {
+    "name": "pages-article-v2",
+    "app": "pages",
+    "page": "article",
+    "layout": "v2",
+    "url": "http://localhost:5174/demo-pages/article"
+  }
+]

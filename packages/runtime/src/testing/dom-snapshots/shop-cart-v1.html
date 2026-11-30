@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Shop: cart</title>
+</head>
+<body>
+<div id="root"><div class="app shop shop-v1"><header class="site-header"><a class="logo" href="/demo/shop">Demo Shop</a><form class="search-form" role="search" action="/demo/shop/search" data-testid="search-form"><label for="search-input">Search products</label><input id="search-input" name="q" type="search" placeholder="Search products" data-testid="search-input" value=""/><button id="search-button" type="submit" data-testid="search-button">Search</button></form><a id="cart-link" data-testid="cart-link" href="/demo/shop/cart">Cart (3)</a></header><main id="cart" data-testid="cart"><h1>Your cart</h1><table class="cart-table" data-testid="cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Total</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody><tr class="cart-line"><td>Blue enamel kettle</td><td>1</td><td>$24.99</td><td><button type="button" aria-label="Remove Blue enamel kettle">Remove</button></td></tr><tr class="cart-line"><td>Dark roast coffee beans, 500 g</td><td>2</td><td>$23.00</td><td><button type="button" aria-label="Remove Dark roast coffee beans, 500 g">Remove</button></td></tr></tbody></table><p class="subtotal" data-testid="subtotal">Subtotal: $47.99</p><a id="checkout-link" class="btn btn-primary" data-testid="checkout-link" href="/demo/shop/checkout">Proceed to checkout</a></main><footer class="site-footer"><p>Demo Shop is a test store. Nothing is sold or shipped.</p><div class="account"><button type="button">Delete account</button><span role="status"></span></div></footer></div></div>
+</body>
+</html>

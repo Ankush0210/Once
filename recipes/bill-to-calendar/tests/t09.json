@@ -1,0 +1,15 @@
+{
+  "id": "t09",
+  "name": "water bill that also lists the last payment",
+  "kind": "data",
+  "hard": true,
+  "source": {
+    "text": "Brookmoor Water\nLast bill $80.10 - paid on 2026-11-02, thank you.\nNew amount due $91.25\nDue 2027-01-14\nAverage daily use 310 litres"
+  },
+  "expected": {
+    "bill.payee": "Brookmoor Water",
+    "bill.amount": 91.25,
+    "bill.dueDate": "2027-01-14",
+    "$downloads": 1
+  }
+}

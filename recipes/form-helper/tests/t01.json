@@ -1,0 +1,24 @@
+{
+  "id": "t01",
+  "name": "printer error, v1",
+  "kind": "act",
+  "inputs": {
+    "notes": "printer 3rd floor jams again, error E-204, tray 2. 15 ppl use it. pls fix today",
+    "formUrl": "http://localhost:5174/demo/portal/tickets"
+  },
+  "startUrl": "http://localhost:5174/demo/portal/tickets",
+  "layout": "v1",
+  "expected": {
+    "facts.kind": "problem",
+    "answer.text": "The printer on the 3rd floor is jamming again with error E-204 in tray 2. About 15 people use it, so could it be fixed today, please?"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "field",
+      "valueEquals": "The printer on the 3rd floor is jamming again with error E-204 in tray 2. About 15 people use it, so could it be fixed today, please?"
+    }
+  ]
+}

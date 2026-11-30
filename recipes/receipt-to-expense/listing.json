@@ -1,0 +1,8 @@
+{
+  "title": "Receipt to expense",
+  "description": "Turn a receipt image into an expense line. Gemini Nano reads the shop, date, total, currency and category from the picture on your computer, and the result is saved as a CSV after you confirm. A paid example listing in test mode: no real money is charged.",
+  "category": "money",
+  "tags": ["receipts", "expenses", "csv"],
+  "price": { "amount": 199, "currency": "USD" },
+  "changelog": "First version."
+}

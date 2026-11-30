@@ -1,0 +1,18 @@
+{
+  "id": "t02",
+  "name": "fees due tomorrow",
+  "kind": "data",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/notices",
+    "$baselineFile": "sources/board.html"
+  },
+  "source": {
+    "htmlFile": "sources/board-fee.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "digest.actionNeeded": true,
+    "$inbox": 1,
+    "$notifications": 1
+  }
+}

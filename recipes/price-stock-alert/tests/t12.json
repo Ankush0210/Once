@@ -1,0 +1,19 @@
+{
+  "id": "t12",
+  "name": "comma decimal price, currently unavailable",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/product",
+    "target": 30
+  },
+  "source": {
+    "text": "Linen tea towels, set of 3\nPrice: 14,90 EUR\nCurrently unavailable. We will restock in January.\nDelivery 2-4 working days"
+  },
+  "expected": {
+    "facts.price": 14.9,
+    "facts.inStock": false,
+    "hit": null,
+    "$notifications": 0
+  }
+}

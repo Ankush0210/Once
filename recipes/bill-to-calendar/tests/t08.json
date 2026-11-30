@@ -1,0 +1,14 @@
+{
+  "id": "t08",
+  "name": "gym membership in euros with a comma decimal",
+  "kind": "data",
+  "source": {
+    "text": "Summit Hall Fitness\nMembership renewal\n29,90 EUR will be charged on 5 January 2027.\nCancel any time before the charge date."
+  },
+  "expected": {
+    "bill.payee": "Summit Hall Fitness",
+    "bill.amount": 29.9,
+    "bill.dueDate": "2027-01-05",
+    "$downloads": 1
+  }
+}

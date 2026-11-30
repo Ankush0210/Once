@@ -1,0 +1,37 @@
+{
+  "id": "t06",
+  "name": "licence request for a drawing tool",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/licence-v1.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-206",
+  "layout": "v1",
+  "expected": {
+    "issue.title": "Licence request for the diagram tool",
+    "issue.category": "Software",
+    "issue.priority": "Low",
+    "issue.reporter": "Ravi Menon",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "Licence request for the diagram tool"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Software"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "Low"
+    }
+  ]
+}

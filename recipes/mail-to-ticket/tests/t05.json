@@ -1,0 +1,42 @@
+{
+  "id": "t05",
+  "name": "spreadsheet app crashes on export",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/export-v1.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-205",
+  "layout": "v1",
+  "expected": {
+    "issue.title": "Spreadsheet app crashes on PDF export",
+    "issue.category": "Software",
+    "issue.priority": {
+      "anyOf": [
+        "Normal",
+        "Low"
+      ]
+    },
+    "issue.reporter": "Aiko Tanaka",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "Spreadsheet app crashes on PDF export"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Software"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "Normal"
+    }
+  ]
+}

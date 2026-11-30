@@ -1,0 +1,14 @@
+{
+  "id": "t10",
+  "name": "article buried in menus, adverts and links",
+  "kind": "data",
+  "hard": true,
+  "startUrl": "http://localhost:5174/demo-pages/article?id=cluttered",
+  "source": {
+    "htmlFile": "sources/cluttered.html"
+  },
+  "expected": {
+    "tldr.topic": "money",
+    "$notifications": 1
+  }
+}

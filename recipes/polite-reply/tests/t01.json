@@ -1,0 +1,14 @@
+{
+  "id": "t01",
+  "name": "late report, angry",
+  "kind": "data",
+  "inputs": {
+    "draft": "Where is the report?? It was due Monday. I'm tired of chasing you every single week.",
+    "tone": "friendly"
+  },
+  "expected": {
+    "reply.before": "rude",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

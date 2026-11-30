@@ -1,0 +1,19 @@
+{
+  "id": "t01",
+  "name": "demo article (v1)",
+  "kind": "data",
+  "layout": "v1",
+  "startUrl": "http://localhost:5174/demo-pages/article",
+  "source": {
+    "htmlFile": "sources/article-v1.html"
+  },
+  "expected": {
+    "tldr.topic": {
+      "anyOf": [
+        "environment",
+        "local"
+      ]
+    },
+    "$notifications": 1
+  }
+}

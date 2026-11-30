@@ -1,0 +1,14 @@
+{
+  "id": "t11",
+  "name": "device unavailable: cloud summary with consent",
+  "kind": "data",
+  "deviceAvailable": false,
+  "startUrl": "http://localhost:5174/demo-pages/article?id=museum",
+  "source": {
+    "htmlFile": "sources/museum.html"
+  },
+  "expected": {
+    "tldr.topic": "culture",
+    "$notifications": 1
+  }
+}

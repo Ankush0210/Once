@@ -1,0 +1,7 @@
+{
+  "title": { "page": "/demo/portal/tickets", "css": "#ticket-title", "names": ["Title", "Summary"] },
+  "category": { "page": "/demo/portal/tickets", "css": "#ticket-category", "names": ["Category", "Type"] },
+  "priority": { "page": "/demo/portal/tickets", "css": "#ticket-priority", "names": ["Priority", "Urgency"] },
+  "description": { "page": "/demo/portal/tickets", "css": "#ticket-description", "names": ["Description", "Details"] },
+  "submit": { "page": "/demo/portal/tickets", "css": "#submit-ticket", "names": ["Submit", "Submit request"] }
+}

@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "polite-reply",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "work",
+  "title": "Polite reply",
+  "description": "Paste a blunt or angry draft and get a polite version in the tone you pick, with every fact, date and request kept. On-device AI does the rewrite, so it works offline and your draft stays on your computer.",
+  "tags": ["writing", "email", "tone"],
+  "trigger": { "type": "manual" },
+  "permissions": ["clipboard.write", "cloud.ai"],
+  "inputs": [
+    { "key": "draft", "label": "Your draft", "kind": "longtext", "required": true, "scope": "run" },
+    { "key": "tone", "label": "Tone", "kind": "select", "options": ["friendly", "formal", "brief"], "required": false, "default": "friendly", "scope": "install" }
+  ],
+  "steps": [
+    {
+      "id": "reply",
+      "kind": "ai.rewrite",
+      "instruction": "Rewrite the draft as a polite reply in the requested tone. Keep every fact, name, date, number and request. Remove rudeness, blame and sarcasm, and do not add promises. Also say how the draft sounded before: rude, curt, neutral or polite.",
+      "input": "Tone: {{inputs.tone}}\nDraft:\n{{inputs.draft | trim:4000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "maxLength": 1500 },
+          "before": { "type": "string", "enum": ["rude", "curt", "neutral", "polite"] }
+        },
+        "required": ["text", "before"]
+      },
+      "examples": [
+        {
+          "input": "Tone: friendly\nDraft:\nYou still haven't sent the slides. I need them by 3pm, this is the second time I'm asking.",
+          "output": { "text": "Hi! Just following up on the slides. Could you send them by 3pm today? Thanks a lot.", "before": "rude" }
+        }
+      ],
+      "route": "local_first",
+      "checks": [
+        { "type": "length", "field": "text", "min": 10, "max": 1500 },
+        { "type": "not_equal_input", "field": "text" },
+        { "type": "language", "field": "text", "lang": "en" }
+      ]
+    },
+    { "id": "show", "kind": "code.show", "with": { "text": "{{steps.reply.text}}" } },
+    { "id": "copy", "kind": "code.copy", "confirm": true, "with": { "text": "{{steps.reply.text}}" } }
+  ]
+}

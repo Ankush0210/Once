@@ -1,0 +1,15 @@
+{
+  "id": "t09",
+  "name": "one-line notice",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/short",
+  "source": {
+    "htmlFile": "sources/short.html"
+  },
+  "expected": {
+    "notes.pageType": "announcement",
+    "$shown": 1,
+    "$copied": 1
+  },
+  "hard": true
+}

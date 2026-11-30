@@ -1,0 +1,13 @@
+{
+  "id": "t07",
+  "name": "rowing regatta",
+  "kind": "data",
+  "startUrl": "http://localhost:5174/demo-pages/article?id=rowing",
+  "source": {
+    "htmlFile": "sources/rowing.html"
+  },
+  "expected": {
+    "tldr.topic": "sport",
+    "$notifications": 1
+  }
+}

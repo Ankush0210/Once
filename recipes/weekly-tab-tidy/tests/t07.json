@@ -1,0 +1,35 @@
+{
+  "id": "t07",
+  "name": "duplicate pages that differ only by a tracking parameter",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 71,
+        "title": "Bike lights review",
+        "url": "https://reviews.example.org/bike-lights",
+        "lastAccessed": 1795937400000
+      },
+      {
+        "id": 72,
+        "title": "Bike lights review",
+        "url": "https://reviews.example.org/bike-lights?ref=newsletter",
+        "lastAccessed": 1795678200000
+      },
+      {
+        "id": 73,
+        "title": "Map",
+        "url": "https://maps.example.org/route",
+        "lastAccessed": 1796016600000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      72
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  },
+  "hard": true
+}

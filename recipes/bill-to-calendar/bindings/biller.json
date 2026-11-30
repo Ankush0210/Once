@@ -1,0 +1,5 @@
+[
+  { "field": "payee", "from": { "css": ".site-name" }, "parse": "text" },
+  { "field": "amount", "from": { "css": ".amount-due" }, "parse": "price" },
+  { "field": "dueDate", "from": { "css": ".due-date" }, "parse": "date" }
+]

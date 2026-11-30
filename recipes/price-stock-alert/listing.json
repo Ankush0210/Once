@@ -1,0 +1,8 @@
+{
+  "title": "Price and stock alert",
+  "description": "Watches a product page every hour and notifies you when the price drops below your number while the item is in stock. After a one-time setup it reads the page with plain code, so most checks use no AI at all; on-device AI steps in only when the page layout changes.",
+  "category": "shopping",
+  "tags": ["price", "stock", "alerts", "shopping"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

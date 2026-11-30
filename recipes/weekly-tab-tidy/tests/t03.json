@@ -1,0 +1,35 @@
+{
+  "id": "t03",
+  "name": "old search results and a sign-out page",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 31,
+        "title": "kettle - Search",
+        "url": "https://search.example.org/?q=kettle",
+        "lastAccessed": 1795246200000
+      },
+      {
+        "id": 32,
+        "title": "You have signed out",
+        "url": "https://portal.example.org/signed-out",
+        "lastAccessed": 1795851000000
+      },
+      {
+        "id": 33,
+        "title": "Reading list",
+        "url": "https://read.example.org/list",
+        "lastAccessed": 1796005800000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      31,
+      32
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  }
+}

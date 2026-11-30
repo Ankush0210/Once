@@ -1,0 +1,29 @@
+{
+  "id": "t09",
+  "name": "a week-old tab right at the limit stays",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 91,
+        "title": "Recipe: lentil soup",
+        "url": "https://food.example.org/lentil-soup",
+        "lastAccessed": 1795505400000
+      },
+      {
+        "id": 92,
+        "title": "Train times",
+        "url": "https://trains.example.org/t/41",
+        "lastAccessed": 1795332600000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [
+      92
+    ],
+    "sort.label": "some clutter",
+    "$inbox": 1
+  },
+  "hard": true
+}

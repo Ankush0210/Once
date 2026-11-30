@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "shop-reorder",
+  "version": "1.0.0",
+  "kind": "act",
+  "category": "shopping",
+  "title": "Reorder my usual items",
+  "description": "Opens the shop, finds each item on your list, adds it to the cart, and stops at checkout for you to confirm.",
+  "tags": ["shopping", "reorder", "cart"],
+  "trigger": { "type": "manual" },
+  "permissions": ["act.sites", "cloud.ai"],
+  "sites": ["http://localhost:5174/demo/shop*"],
+  "inputs": [
+    { "key": "shopUrl", "label": "Shop address", "kind": "url", "required": true, "default": "http://localhost:5174/demo/shop", "scope": "install" },
+    { "key": "items", "label": "Items to reorder", "kind": "list", "required": true, "scope": "install" }
+  ],
+  "targets": {
+    "search": { "description": "The product search box", "role": "searchbox", "binding": "shop" },
+    "firstResult": { "description": "The first product in the search results", "role": "link", "page": "{{inputs.shopUrl}}/search?q=kettle", "binding": "shop" },
+    "addToCart": { "description": "The button that adds this product to the cart", "role": "button", "page": "{{inputs.shopUrl}}/product/kettle", "binding": "shop" },
+    "cart": { "description": "The link that opens the cart", "role": "link", "binding": "shop" },
+    "placeOrder": { "description": "The button that places the order", "role": "button", "commit": true, "page": "{{inputs.shopUrl}}/checkout", "binding": "shop" }
+  },
+  "setup": {
+    "bindings": [
+      {
+        "id": "shop",
+        "purpose": "Find the search box and shopping buttons on your shop",
+        "page": "{{inputs.shopUrl}}",
+        "kind": "targets",
+        "targets": ["search", "firstResult", "addToCart", "cart", "placeOrder"]
+      }
+    ]
+  },
+  "steps": [
+    { "id": "open", "kind": "act.open", "with": { "url": "{{inputs.shopUrl}}" } },
+    {
+      "id": "find",
+      "kind": "act.sequence",
+      "forEach": "{{inputs.items}}",
+      "with": {
+        "steps": [
+          { "kind": "act.type", "target": "search", "with": { "text": "{{item}}", "submit": true } },
+          { "kind": "act.click", "target": "firstResult" },
+          { "kind": "act.click", "target": "addToCart" },
+          { "kind": "act.assert", "with": { "textContains": "added" } }
+        ]
+      }
+    },
+    { "id": "toCart", "kind": "act.click", "target": "cart" },
+    { "id": "review", "kind": "act.read", "with": { "css": "main", "as": "text" } },
+    { "id": "checkout", "kind": "act.navigate", "with": { "url": "{{inputs.shopUrl}}/checkout" } },
+    { "id": "order", "kind": "act.click", "target": "placeOrder" }
+  ]
+}

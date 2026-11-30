@@ -1,0 +1,24 @@
+{
+  "name": "@once/store-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:emu": "pnpm --filter @once/functions build && firebase emulators:exec --project demo-once --only auth,firestore,functions,storage \"vitest run --config vitest.emu.config.ts\""
+  },
+  "dependencies": {
+    "@once/spec": "workspace:*",
+    "firebase": "^12.6.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

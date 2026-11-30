@@ -1,0 +1,21 @@
+{
+  "id": "t03",
+  "name": "rail ticket in euros with DD/MM/YYYY",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r03-rail.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Valley Line Rail",
+        "VALLEY LINE RAIL"
+      ]
+    },
+    "receipt.date": "2026-11-22",
+    "receipt.total": 18.4,
+    "receipt.currency": "EUR",
+    "receipt.category": "travel",
+    "$downloads": 1
+  }
+}

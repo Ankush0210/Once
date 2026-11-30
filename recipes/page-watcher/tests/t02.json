@@ -1,0 +1,19 @@
+{
+  "id": "t02",
+  "name": "results posted (v2 layout)",
+  "kind": "data",
+  "layout": "v2",
+  "inputs": {
+    "url": "http://localhost:5174/demo-pages/results",
+    "focus": "my exam results",
+    "$baselineFile": "sources/results-pending-v2.html"
+  },
+  "source": {
+    "htmlFile": "sources/results-posted-v2.html"
+  },
+  "expected": {
+    "changed.changed": true,
+    "judge.meaningful": true,
+    "$notifications": 1
+  }
+}

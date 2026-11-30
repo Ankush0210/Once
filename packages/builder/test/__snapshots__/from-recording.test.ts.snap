@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fromRecording > prompt matches the snapshot 1`] = `
+"You turn a recorded browser session into a Once recipe. Reply with JSON only: {"recipe": "<the whole recipe as a JSON string>"}.
+
+Hard rules:
+1. Code first. Use code.* steps for anything code can do (fetch, compare, diff, regex, templates, notify). Use ai.* steps only for judgment over text: extract, classify, summarize, rewrite, decide, generate.
+2. AI steps only return JSON that matches their output schema; they never act. Add checks: grounded for extracted values, enum for labels.
+3. Act steps need targets. Every target has a plain description, an expected role, and a binding of kind "targets" that lists it.
+4. Mark "commit": true on every target whose click is irreversible: buy, pay, purchase, order, place order, checkout, send, submit, post, publish, delete, remove, transfer, confirm, book, subscribe, unsubscribe, sign, cancel.
+5. Nothing irreversible in the background. A schedule or page_visit recipe has no side-effect (SE) code steps; its act steps need act.unattended, and each commit pauses for approval, so never put a commit inside an act.sequence with forEach there.
+6. Every side-effect (SE) code step has "confirm": true.
+7. Declare exactly the permissions the steps use, no more. Add cloud.ai only when cloud help may be needed.
+8. Act steps only on the recipe's "sites" (match patterns). code.fetch_page only fetches literal https URLs or URLs from url inputs.
+9. Never type passwords, card numbers or one-time codes. Never put keys, tokens or passwords in the recipe.
+10. Templates: {{inputs.key}}, {{steps.id.field}}, {{item}} and {{index}} inside forEach, {{trigger.url}}, {{run.now}}, {{run.id}}. Filters: trim:N, json, lines:N, lower, number. Reference only earlier steps. forEach is not nested; act.sequence sub-steps are act steps without ids.
+11. Schedules run at most every 15 minutes; times are "HH:MM"; monthly days are 1 to 28.
+
+Step catalog (kind | params | output | permissions | notes):
+code.read_page | selector? | text, html, title, url | page.read | background only for page_visit
+code.read_selection | - | text | page.read | manual only
+code.fetch_page | url, selector? | text, html, title, status | net.fetch | background ok
+code.diff | key, text | changed, added, removed, first | storage.local | background ok
+code.compare | left, op(eq|ne|lt|gt|lte|gte|contains), right | result | - | background ok
+code.template | text | text | - | background ok
+code.regex | text, pattern, flags? | matches | - | background ok
+code.store_get | key | value | storage.local | background ok
+code.store_set | key, value | - | storage.local | background ok
+code.notify | title, body, url? | - | notify | background ok
+code.inbox | title, body, action? | itemId | storage.local | background ok
+code.show | text?, json? | - | - | manual only
+code.make_ics | title, date, time?, notes? | file | download | SE: needs confirm, never in background
+code.download_csv | rows, filename | - | download | SE: needs confirm, never in background
+code.copy | text | - | clipboard.write | SE: needs confirm, never in background
+code.list_tabs | window?(current|all) | tabs | tabs.read | background ok
+code.close_tabs | ids | - | tabs.manage | SE: needs confirm, never in background
+code.capture_tab | - | image | page.read | manual only
+ai.extract | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first, compilable
+ai.classify | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first, compilable
+ai.rewrite | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.summarize | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.decide | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route local_first
+ai.generate | instruction, input, output, route, checks, examples?, compile?, image? | per output schema | cloud.ai for cloud help | route cloud_first
+act.open | url, reuse? | tabId, url | act.sites | risk read; target none
+act.navigate | url | url | act.sites | risk read; target none
+act.wait | state(visible|hidden|url|text), value? | - | act.sites | risk read; target optional
+act.read | css?, as(text|value|list), parse?(text|number|price|date|present|match) | value | act.sites | risk read; target optional
+act.assert | exists?, textContains?, urlMatches?, valueEquals? | - | act.sites | risk read; target optional
+act.click | - | - | act.sites | risk interact; target required
+act.type | text, clear?, submit? | - | act.sites | risk interact; target required
+act.select | option | - | act.sites | risk interact; target required
+act.check | checked | - | act.sites | risk interact; target required
+act.press | key(Enter|Tab|Escape|ArrowDown|ArrowUp) | - | act.sites | risk interact; target none
+act.scroll | to(top|bottom|target) | - | act.sites | risk read; target optional
+act.download | - | filename | act.sites, download | risk interact; target required
+act.screenshot | - | image | act.sites | risk read; target none
+act.sequence | steps | items | act.sites | risk = highest of its sub-steps; target none
+act.close | - | - | act.sites | risk read; target none
+
+Recording (made by code) starting at http://localhost:5174/demo/shop:
+1. type "oat milk" into searchbox "Search products" (header) — submits, then the page becomes http://localhost:5174/demo/shop/search?q=oat+milk
+2. click link "Oat milk, 1 litre" (main) — then the page becomes http://localhost:5174/demo/shop/product/oat-milk
+3. click button "Add to cart" (main)
+4. type "coffee beans" into searchbox "Search products" (header) — submits, then the page becomes http://localhost:5174/demo/shop/search?q=coffee+beans
+5. click link "Dark roast coffee beans, 500 g" (main) — then the page becomes http://localhost:5174/demo/shop/product/coffee
+6. click button "Add to cart" (main)
+7. click link "Cart (2)" (header) — then the page becomes http://localhost:5174/demo/shop/cart
+8. click link "Proceed to checkout" (main) — COMMIT, then the page becomes http://localhost:5174/demo/shop/checkout
+9. click button "Place order" (main) — COMMIT, then the page becomes http://localhost:5174/demo/shop/order
+Actions 1-3 repeat 2 times over typed values ["oat milk","coffee beans"]: use a forEach over a list input.
+Sites: http://localhost:5174/demo/shop*
+
+Draft made by code from the recording. Keep its structure, step kinds, target keys, inputs, sites and every "commit" mark. Write a clear title, description and category, input labels, and target descriptions a person would understand (say what the control does, not its exact words). You may add act.assert or act.wait steps where a page must change. Do not add steps the recording did not show.
+
+{"specVersion":1,"id":"recorded-automation","version":"0.1.0","title":"Recorded automation","description":"Repeats the steps you recorded on localhost:5174.","kind":"act","category":"productivity","trigger":{"type":"manual"},"permissions":["act.sites","cloud.ai"],"sites":["http://localhost:5174/demo/shop*"],"inputs":[{"key":"startUrl","label":"Start page","kind":"url","required":true,"scope":"install","default":"http://localhost:5174/demo/shop"},{"key":"items","label":"Items to enter in \\"Search products\\"","kind":"list","required":true,"scope":"install"}],"targets":{"searchProducts":{"description":"The searchbox \\"Search products\\" in the header","role":"searchbox","binding":"site"},"itemLink":{"description":"The link the user picked for each item in the main area (first: \\"Oat milk, 1 litre\\")","role":"link","binding":"site"},"addToCart":{"description":"The button \\"Add to cart\\" in the main area","role":"button","binding":"site"},"cart":{"description":"The link \\"Cart (2)\\" in the header","role":"link","binding":"site"},"proceedToCheckout":{"description":"The link \\"Proceed to checkout\\" in the main area","role":"link","binding":"site","commit":true},"placeOrder":{"description":"The button \\"Place order\\" in the main area","role":"button","binding":"site","commit":true}},"setup":{"bindings":[{"id":"site","purpose":"Find the controls this automation uses on your site","page":"{{inputs.startUrl}}","kind":"targets","targets":["searchProducts","itemLink","addToCart","cart","proceedToCheckout","placeOrder"]}]},"steps":[{"id":"open","kind":"act.open","with":{"url":"{{inputs.startUrl}}"}},{"id":"eachItem","kind":"act.sequence","forEach":"{{inputs.items}}","with":{"steps":[{"kind":"act.type","target":"searchProducts","with":{"text":"{{item}}","submit":true}},{"kind":"act.assert","with":{"urlMatches":"/demo/shop/search"}},{"kind":"act.click","target":"itemLink"},{"kind":"act.assert","with":{"urlMatches":"/demo/shop/product/"}},{"kind":"act.click","target":"addToCart"}]}},{"id":"click1","kind":"act.click","target":"cart"},{"id":"assert2","kind":"act.assert","with":{"urlMatches":"/demo/shop/cart"}},{"id":"click3","kind":"act.click","target":"proceedToCheckout"},{"id":"assert4","kind":"act.assert","with":{"urlMatches":"/demo/shop/checkout"}},{"id":"click5","kind":"act.click","target":"placeOrder"},{"id":"assert6","kind":"act.assert","with":{"urlMatches":"/demo/shop/order"}}]}"
+`;

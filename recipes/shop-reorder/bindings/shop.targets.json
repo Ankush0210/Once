@@ -1,0 +1,7 @@
+{
+  "search": { "page": "/demo/shop", "css": "[data-testid=search-input]", "names": ["Search products", "Product search"] },
+  "firstResult": { "page": "/demo/shop/search?q=kettle", "css": "[data-testid=result-link]", "names": ["Blue enamel kettle"] },
+  "addToCart": { "page": "/demo/shop/product/kettle", "css": "[data-testid=add-to-cart]", "names": ["Add to cart", "Add to basket"] },
+  "cart": { "page": "/demo/shop/product/kettle", "css": "[data-testid=cart-link]", "names": ["Cart (0)", "Cart (3)"] },
+  "placeOrder": { "page": "/demo/shop/checkout", "css": "[data-testid=place-order]", "names": ["Place order"] }
+}

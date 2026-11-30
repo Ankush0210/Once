@@ -1,0 +1,21 @@
+{
+  "id": "t07",
+  "name": "restaurant in rupees with a service charge",
+  "kind": "data",
+  "source": {
+    "imageFile": "sources/r07-saffron.png"
+  },
+  "expected": {
+    "receipt.merchant": {
+      "anyOf": [
+        "Saffron House",
+        "SAFFRON HOUSE"
+      ]
+    },
+    "receipt.date": "2026-11-19",
+    "receipt.total": 1240,
+    "receipt.currency": "INR",
+    "receipt.category": "meals",
+    "$downloads": 1
+  }
+}

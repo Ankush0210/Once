@@ -1,0 +1,31 @@
+{
+  "id": "t02",
+  "name": "three items, v1",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "kettle",
+      "coffee beans",
+      "oat milk"
+    ]
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v1",
+  "expected": {
+    "order.dryRun": true,
+    "checkout.url": "http://localhost:5174/demo/shop/checkout"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/checkout$"
+    },
+    {
+      "textContains": "Order total"
+    },
+    {
+      "target": "placeOrder",
+      "exists": true
+    }
+  ]
+}

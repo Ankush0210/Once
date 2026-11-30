@@ -1,0 +1,42 @@
+{
+  "id": "t01",
+  "name": "printer jams on floor 3 (demo message, v1)",
+  "kind": "act",
+  "inputs": {
+    "portalUrl": "http://localhost:5174/demo/portal"
+  },
+  "source": {
+    "htmlFile": "sources/printer-v1.html"
+  },
+  "startUrl": "http://localhost:5174/demo/mail/message/m-1005",
+  "layout": "v1",
+  "expected": {
+    "issue.title": "Printer on floor 3 keeps jamming",
+    "issue.category": "Hardware",
+    "issue.priority": {
+      "anyOf": [
+        "High",
+        "Urgent"
+      ]
+    },
+    "issue.reporter": "Lena Fischer",
+    "submit.dryRun": true
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/portal/tickets$"
+    },
+    {
+      "target": "title",
+      "valueEquals": "Printer on floor 3 keeps jamming"
+    },
+    {
+      "target": "category",
+      "valueEquals": "Hardware"
+    },
+    {
+      "target": "priority",
+      "valueEquals": "High"
+    }
+  ]
+}

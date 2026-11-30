@@ -1,0 +1,29 @@
+{
+  "id": "t04",
+  "name": "one item, v2 layout: renamed controls re-located",
+  "kind": "act",
+  "inputs": {
+    "shopUrl": "http://localhost:5174/demo/shop",
+    "items": [
+      "kettle"
+    ]
+  },
+  "startUrl": "http://localhost:5174/demo/shop",
+  "layout": "v2",
+  "expected": {
+    "order.dryRun": true,
+    "checkout.url": "http://localhost:5174/demo/shop/checkout"
+  },
+  "asserts": [
+    {
+      "urlMatches": "/demo/shop/checkout$"
+    },
+    {
+      "textContains": "Order total"
+    },
+    {
+      "target": "placeOrder",
+      "exists": true
+    }
+  ]
+}

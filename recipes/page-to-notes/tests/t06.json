@@ -1,0 +1,14 @@
+{
+  "id": "t06",
+  "name": "opening hours announcement",
+  "kind": "data",
+  "startUrl": "https://notes.example.org/announcement",
+  "source": {
+    "htmlFile": "sources/announcement.html"
+  },
+  "expected": {
+    "notes.pageType": "announcement",
+    "$shown": 1,
+    "$copied": 1
+  }
+}

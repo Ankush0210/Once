@@ -1,0 +1,8 @@
+{
+  "title": "Bill to calendar",
+  "description": "Open a bill in your browser and run this: on-device AI reads who it is from, the amount and the due date, checks each one against the page, and saves a calendar reminder after you confirm. Set it up for your biller's page and later bills are read with plain code.",
+  "category": "money",
+  "tags": ["bills", "calendar", "reminders"],
+  "price": { "amount": 0, "currency": "USD" },
+  "changelog": "First version."
+}

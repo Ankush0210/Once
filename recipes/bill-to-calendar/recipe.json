@@ -1,0 +1,69 @@
+{
+  "specVersion": 1,
+  "id": "bill-to-calendar",
+  "version": "1.0.0",
+  "kind": "transform",
+  "category": "money",
+  "title": "Bill to calendar",
+  "description": "Reads the bill on the page you are looking at, finds who it is from, how much to pay and when it is due, and saves a calendar reminder file after you confirm.",
+  "tags": ["bills", "calendar", "reminders"],
+  "trigger": { "type": "manual" },
+  "permissions": ["page.read", "download", "cloud.ai"],
+  "inputs": [
+    { "key": "billerUrl", "label": "Your biller's bill page (optional; reading it gets faster after setup)", "kind": "url", "required": false, "scope": "install" },
+    { "key": "time", "label": "Reminder time (optional, e.g. 09:00)", "kind": "text", "required": false, "scope": "install" }
+  ],
+  "setup": {
+    "bindings": [
+      {
+        "id": "biller",
+        "purpose": "Where the biller's name, the amount due and the due date are on your bill page",
+        "page": "{{inputs.billerUrl}}",
+        "kind": "fields",
+        "fields": [
+          { "name": "payee", "description": "who the bill is from", "parse": "text", "required": true },
+          { "name": "amount", "description": "the total amount to pay now", "parse": "price", "required": true },
+          { "name": "dueDate", "description": "the date the payment is due", "parse": "date", "required": true }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    { "id": "page", "kind": "code.read_page", "with": {} },
+    {
+      "id": "bill",
+      "kind": "ai.extract",
+      "instruction": "Find who the bill is from, the total amount to pay now and the date it must be paid by. Ignore past payments, minimum payments and usage figures. Give the date as YYYY-MM-DD.",
+      "input": "{{steps.page.text | trim:6000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "payee": { "type": "string", "maxLength": 80 },
+          "amount": { "type": "number", "min": 0 },
+          "dueDate": { "type": "string", "format": "date" }
+        },
+        "required": ["payee", "amount", "dueDate"]
+      },
+      "examples": [
+        {
+          "input": "Oakfield Gas\nStatement for October\nPrevious payment 61.20, thank you\nAmount due: $58.75\nPlease pay by 12 November 2026",
+          "output": { "payee": "Oakfield Gas", "amount": 58.75, "dueDate": "2026-11-12" }
+        }
+      ],
+      "route": "local_first",
+      "checks": [{ "type": "grounded", "fields": ["payee", "amount", "dueDate"] }],
+      "compile": { "binding": "biller", "source": "{{steps.page.html}}" }
+    },
+    {
+      "id": "cal",
+      "kind": "code.make_ics",
+      "confirm": true,
+      "with": {
+        "title": "Pay {{steps.bill.payee}}: {{steps.bill.amount}}",
+        "date": "{{steps.bill.dueDate}}",
+        "time": "{{inputs.time}}",
+        "notes": "Amount due {{steps.bill.amount}} to {{steps.bill.payee}}. Added by Once from {{steps.page.url}}"
+      }
+    }
+  ]
+}

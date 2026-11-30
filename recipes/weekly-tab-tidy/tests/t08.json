@@ -1,0 +1,26 @@
+{
+  "id": "t08",
+  "name": "the demo shop cart is still in use",
+  "kind": "data",
+  "inputs": {
+    "$tabs": [
+      {
+        "id": 81,
+        "title": "Cart - Demo Shop",
+        "url": "http://localhost:5174/demo/shop/cart",
+        "lastAccessed": 1796022000000
+      },
+      {
+        "id": 82,
+        "title": "Checkout - Demo Shop",
+        "url": "http://localhost:5174/demo/shop/checkout",
+        "lastAccessed": 1796022600000
+      }
+    ]
+  },
+  "expected": {
+    "sort.closeIds": [],
+    "sort.label": "tidy",
+    "$inbox": 0
+  }
+}

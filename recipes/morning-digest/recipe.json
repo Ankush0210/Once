@@ -1,0 +1,58 @@
+{
+  "specVersion": 1,
+  "id": "morning-digest",
+  "version": "1.0.0",
+  "kind": "watch",
+  "category": "news",
+  "title": "Morning digest",
+  "description": "Every morning, checks a page you follow and leaves a short summary of what changed since yesterday in your inbox. If something needs you today, such as a payment or a moved deadline, it also sends a notification.",
+  "tags": ["digest", "daily", "summary"],
+  "trigger": { "type": "schedule", "dailyAt": "07:30" },
+  "permissions": ["net.fetch", "storage.local", "notify", "cloud.ai"],
+  "inputs": [
+    { "key": "url", "label": "Page to follow", "kind": "url", "required": true, "scope": "install" }
+  ],
+  "steps": [
+    { "id": "page", "kind": "code.fetch_page", "with": { "url": "{{inputs.url}}" } },
+    { "id": "changed", "kind": "code.diff", "with": { "key": "page", "text": "{{steps.page.text}}" } },
+    {
+      "id": "digest",
+      "kind": "ai.summarize",
+      "if": "{{steps.changed.changed}}",
+      "instruction": "Write a short morning digest of what is new or changed on this page since yesterday, using only the added and removed lines. Give up to five short points. Set actionNeeded to true only if a change asks the reader to do something soon, such as paying, meeting a deadline or going to a new place or time.",
+      "input": "Page: {{steps.page.title}}\nAdded since yesterday:\n{{steps.changed.added | json | trim:4000}}\nRemoved since yesterday:\n{{steps.changed.removed | json | trim:2000}}",
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": { "type": "string", "maxLength": 400 },
+          "points": { "type": "array", "items": { "type": "string", "maxLength": 160 }, "maxItems": 5 },
+          "actionNeeded": { "type": "boolean" }
+        },
+        "required": ["summary", "points", "actionNeeded"]
+      },
+      "examples": [
+        {
+          "input": "Page: Club news\nAdded since yesterday:\n[\"Membership fees are due by Friday.\"]\nRemoved since yesterday:\n[]",
+          "output": { "summary": "Membership fees are now due by Friday.", "points": ["Membership fees are due by Friday."], "actionNeeded": true }
+        }
+      ],
+      "route": "local_first",
+      "checks": [
+        { "type": "length", "field": "summary", "min": 10, "max": 400 },
+        { "type": "language", "field": "summary", "lang": "en" }
+      ]
+    },
+    {
+      "id": "save",
+      "kind": "code.inbox",
+      "if": "{{steps.digest.summary}}",
+      "with": { "title": "Morning digest: {{steps.page.title | trim:60}}", "body": "{{steps.digest.summary}}" }
+    },
+    {
+      "id": "ping",
+      "kind": "code.notify",
+      "if": "{{steps.digest.actionNeeded}}",
+      "with": { "title": "Something needs you today", "body": "{{steps.digest.summary | trim:200}}", "url": "{{inputs.url}}" }
+    }
+  ]
+}

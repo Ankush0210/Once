@@ -1,0 +1,21 @@
+{
+  "id": "t08",
+  "name": "invoice reminder with numbers to keep",
+  "kind": "data",
+  "hard": true,
+  "inputs": {
+    "draft": "Invoice INV-2207 for $1,240 is 30 days overdue. Pay by 15 December or we stop work.",
+    "tone": "formal"
+  },
+  "expected": {
+    "reply.before": {
+      "anyOf": [
+        "curt",
+        "rude",
+        "neutral"
+      ]
+    },
+    "$shown": 1,
+    "$copied": 1
+  }
+}

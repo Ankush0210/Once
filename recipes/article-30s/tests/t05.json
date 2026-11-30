@@ -1,0 +1,13 @@
+{
+  "id": "t05",
+  "name": "savings rates",
+  "kind": "data",
+  "startUrl": "http://localhost:5174/demo-pages/article?id=savings",
+  "source": {
+    "htmlFile": "sources/savings.html"
+  },
+  "expected": {
+    "tldr.topic": "money",
+    "$notifications": 1
+  }
+}
