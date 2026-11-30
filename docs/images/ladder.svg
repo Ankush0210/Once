@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d">
+  <title id="t">The execution ladder</title>
+  <desc id="d">Each step uses the lowest level that passes its checks. L0 is code with no model, L1 is Gemini Nano on device, L2 is Gemini in the cloud with consent and quota. Code checks every answer. Build, configure, run and heal use the ladder differently.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1f2328; }
+      .h { font-size: 20px; font-weight: 700; }
+      .s { font-size: 13px; fill: #57606a; }
+      .lv { font-size: 22px; font-weight: 800; }
+      .n { font-size: 14px; font-weight: 600; }
+      .t { font-size: 13px; }
+      .x { font-size: 12px; fill: #57606a; }
+      .l0 { fill: #f1f3f5; stroke: #6e7781; stroke-width: 1.6; }
+      .l1 { fill: #e9f6ec; stroke: #2e7d32; stroke-width: 1.6; }
+      .l2 { fill: #e8f0fe; stroke: #1a56db; stroke-width: 1.6; }
+      .row { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+      .ln { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+  <rect width="1000" height="560" rx="12" fill="#ffffff"/>
+
+  <text class="h" x="20" y="36">The execution ladder</text>
+  <text class="s" x="20" y="58">Every step of every run uses the lowest level that passes its checks. The activity ledger records which one answered.</text>
+
+  <!-- L0 -->
+  <rect class="row" x="20" y="76" width="960" height="92" rx="10"/>
+  <rect class="l0" x="36" y="88" width="210" height="68" rx="8"/>
+  <text class="lv" x="52" y="118">L0</text>
+  <text class="n" x="52" y="142">No model</text>
+  <text class="t" x="268" y="106">Code with the rules and locators set up at configure time: CSS and</text>
+  <text class="t" x="268" y="126">role + name locators, number, price and date parsing, safe regex,</text>
+  <text class="t" x="268" y="146">compare, diff, click, type.</text>
+  <text class="x" x="790" y="112">no cost, instant, offline</text>
+
+  <path class="ln" d="M141 156 L141 196" marker-end="url(#a)"/>
+  <text class="x" x="152" y="182">rule or locator fails</text>
+
+  <!-- L1 -->
+  <rect class="row" x="20" y="198" width="960" height="92" rx="10"/>
+  <rect class="l1" x="36" y="210" width="210" height="68" rx="8"/>
+  <text class="lv" x="52" y="240">L1</text>
+  <text class="n" x="52" y="264">Gemini Nano, on device</text>
+  <text class="t" x="268" y="228">Judgment (is this change meaningful?), extract, rewrite, summarize,</text>
+  <text class="t" x="268" y="248">classify. Re-locates a moved button from the page outline. One retry</text>
+  <text class="t" x="268" y="268">with the failed checks in the prompt.</text>
+  <text class="x" x="790" y="234">ONLY_ON_DEVICE</text>
+  <text class="x" x="790" y="254">no cost, offline</text>
+
+  <path class="ln" d="M141 278 L141 318" marker-end="url(#a)"/>
+  <text class="x" x="152" y="304">fails checks twice, too long, other language or no device</text>
+
+  <!-- L2 -->
+  <rect class="row" x="20" y="320" width="960" height="92" rx="10"/>
+  <rect class="l2" x="36" y="332" width="210" height="68" rx="8"/>
+  <text class="lv" x="52" y="362">L2</text>
+  <text class="n" x="52" y="386">Gemini in the cloud</text>
+  <text class="t" x="268" y="350">Build (the creator, many times), configure (once per install), heal,</text>
+  <text class="t" x="268" y="370">and hard cases Nano failed. Shows exactly what will be sent and asks</text>
+  <text class="t" x="268" y="390">first. Background runs wait in the inbox for an "always allow".</text>
+  <text class="x" x="790" y="356">ONLY_IN_CLOUD</text>
+  <text class="x" x="790" y="376">consent, quotas</text>
+
+  <!-- verifier -->
+  <rect class="row" x="20" y="428" width="960" height="56" rx="10"/>
+  <text class="n" x="36" y="452">Code checks every answer before it is used</text>
+  <text class="x" x="36" y="472">JSON schema, grounding in the input, ranges, two answers that agree. The model never acts: it returns JSON or picks candidate ids.</text>
+
+  <!-- lifecycle -->
+  <text class="n" x="20" y="512">Lifecycle</text>
+  <text class="t" x="100" y="512">Build: L2, as often as the creator needs</text>
+  <text class="t" x="100" y="534">Configure: form only, then L1, then L2. Once per install.</text>
+  <text class="t" x="540" y="512">Run: L0 and L1, every time</text>
+  <text class="t" x="540" y="534">Heal: L1 re-locates now, configure runs again later</text>
+</svg>
