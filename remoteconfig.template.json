@@ -1,0 +1,100 @@
+{
+  "conditions": [],
+  "parameters": {
+    "cloud_enabled": {
+      "defaultValue": { "value": "true" },
+      "valueType": "BOOLEAN",
+      "description": "Kill switch for cloud (L2) inference."
+    },
+    "cloud_model": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "valueType": "STRING",
+      "description": "Cloud model for AI steps, configure and heal. Verified 28 Nov 2026 on the Gemini Developer API free tier."
+    },
+    "builder_model": {
+      "defaultValue": { "value": "gemini-3.5-flash" },
+      "valueType": "STRING",
+      "description": "Cloud model for the builder (plan, draft, fix, moderation). Verified 28 Nov 2026 on the Gemini Developer API free tier."
+    },
+    "device_token_limit": {
+      "defaultValue": { "value": "8000" },
+      "valueType": "NUMBER",
+      "description": "Max prompt tokens sent to the on-device model."
+    },
+    "device_input_chars": {
+      "defaultValue": { "value": "12000" },
+      "valueType": "NUMBER",
+      "description": "Max input characters sent to the on-device model."
+    },
+    "device_languages": {
+      "defaultValue": { "value": "[\"en\",\"ja\",\"es\",\"de\",\"fr\"]" },
+      "valueType": "JSON",
+      "description": "Languages the on-device model is used for."
+    },
+    "min_schedule_minutes": {
+      "defaultValue": { "value": "15" },
+      "valueType": "NUMBER",
+      "description": "Minimum schedule interval for recipes (validator rule 10)."
+    },
+    "heal_after_failures": {
+      "defaultValue": { "value": "1" },
+      "valueType": "NUMBER",
+      "description": "Consecutive locator failures before heal is offered."
+    },
+    "approval_ttl_hours": {
+      "defaultValue": { "value": "12" },
+      "valueType": "NUMBER",
+      "description": "How long a paused commit approval stays valid."
+    },
+    "quota_user_daily_cloud": {
+      "defaultValue": { "value": "20" },
+      "valueType": "NUMBER",
+      "description": "Cloud calls per user per day for runs."
+    },
+    "quota_setup_per_install": {
+      "defaultValue": { "value": "3" },
+      "valueType": "NUMBER",
+      "description": "Cloud calls per install for configure."
+    },
+    "quota_heal_per_install_week": {
+      "defaultValue": { "value": "3" },
+      "valueType": "NUMBER",
+      "description": "Cloud calls per install per ISO week for heal."
+    },
+    "quota_creator_daily_build": {
+      "defaultValue": { "value": "300" },
+      "valueType": "NUMBER",
+      "description": "Builder cloud calls per creator per day."
+    },
+    "quota_trusted_creator_daily_build": {
+      "defaultValue": { "value": "1000" },
+      "valueType": "NUMBER",
+      "description": "Builder cloud calls per trusted creator per day."
+    },
+    "publish_min_pass_rate": {
+      "defaultValue": { "value": "0.6" },
+      "valueType": "NUMBER",
+      "description": "Minimum test pass rate to publish."
+    },
+    "seller_min_verified_runs": {
+      "defaultValue": { "value": "5" },
+      "valueType": "NUMBER",
+      "description": "Verified runs on a free listing before selling is allowed."
+    },
+    "kill_switch_recipes": {
+      "defaultValue": { "value": "[]" },
+      "valueType": "JSON",
+      "description": "Recipe ids that must not run."
+    },
+    "featured_recipes": {
+      "defaultValue": { "value": "[\"shop-reorder\",\"price-stock-alert\",\"page-watcher\",\"bill-to-calendar\",\"mail-to-ticket\",\"polite-reply\"]" },
+      "valueType": "JSON",
+      "description": "Recipe ids featured on the store home."
+    },
+    "commit_words": {
+      "defaultValue": { "value": "[\"buy\",\"pay\",\"purchase\",\"order\",\"place order\",\"checkout\",\"send\",\"submit\",\"post\",\"publish\",\"delete\",\"remove\",\"transfer\",\"confirm\",\"book\",\"subscribe\",\"unsubscribe\",\"sign\",\"cancel\"]" },
+      "valueType": "JSON",
+      "description": "Words that mark an act target as a commit (LLD §3.3)."
+    }
+  }
+}

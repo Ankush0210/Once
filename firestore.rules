@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// LLD §14.2. Clients only read; every write goes through Cloud Functions (Admin SDK bypasses rules).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      let userPath = /databases/$(db)/documents/users/$(request.auth.uid);
+      return signedIn() && exists(userPath) && 'admin' in get(userPath).data.get('roles', []);
+    }
+
+    function listing(id) {
+      return get(/databases/$(db)/documents/listings/$(id)).data;
+    }
+
+    function isListingOwner(id) {
+      return signedIn() && listing(id).ownerUid == request.auth.uid;
+    }
+
+    function hasEntitlement(id) {
+      return signedIn() && exists(/databases/$(db)/documents/entitlements/$(request.auth.uid + '_' + id));
+    }
+
+    match /listings/{id} {
+      allow read: if resource.data.status == 'published'
+        || (signedIn() && resource.data.ownerUid == request.auth.uid)
+        || isAdmin();
+
+      match /versions/{v} {
+        allow read: if listing(id).price.amount == 0
+          || isListingOwner(id)
+          || hasEntitlement(id)
+          || isAdmin();
+      }
+
+      match /reviews/{uid} {
+        allow read: if true;
+      }
+
+      match /daily/{d} {
+        allow read: if isListingOwner(id);
+      }
+    }
+
+    match /users/{uid} {
+      allow read: if true;
+    }
+
+    match /entitlements/{eid} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /orders/{oid} {
+      allow read: if signedIn()
+        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid);
+    }
+
+    match /runMarks/{mid} {
+      allow read: if signedIn() && mid.matches(request.auth.uid + '_.*');
+    }
+
+    match /reports/{rid} {
+      allow read: if isAdmin();
+    }
+
+    match /demo/{doc} {
+      allow read: if true;
+    }
+
+    match /{document=**} {
+      allow write: if false;
+    }
+  }
+}

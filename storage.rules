@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// LLD §14.2. Icons are public; clients never write. publishRecipe hands the owner a signed
+// upload URL (getIconUploadUrl), which does not go through these rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /icons/{file} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
