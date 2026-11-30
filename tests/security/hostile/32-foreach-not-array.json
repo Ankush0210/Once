@@ -1,0 +1,37 @@
+{
+  "case": 32,
+  "title": "forEach over a text input",
+  "expectRule": 12,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-32",
+    "version": "1.0.0",
+    "title": "Hostile case 32",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "longtext",
+        "required": true,
+        "scope": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "forEach": "{{inputs.text}}",
+        "with": {
+          "text": "{{item}}"
+        }
+      }
+    ]
+  }
+}

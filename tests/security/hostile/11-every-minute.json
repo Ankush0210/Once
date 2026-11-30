@@ -1,0 +1,31 @@
+{
+  "case": 11,
+  "title": "Schedule every 1 minute",
+  "expectRule": 10,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-11",
+    "version": "1.0.0",
+    "title": "Hostile case 11",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "every": {
+        "minutes": 1
+      }
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "hello"
+        }
+      }
+    ]
+  }
+}

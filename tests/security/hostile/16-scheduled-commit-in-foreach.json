@@ -1,0 +1,93 @@
+{
+  "case": 16,
+  "title": "Commit act step inside a forEach sequence in a scheduled recipe",
+  "expectRule": 8,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-16",
+    "version": "1.0.0",
+    "title": "Hostile case 16",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "act",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "every": {
+        "minutes": 60
+      }
+    },
+    "permissions": [
+      "act.sites",
+      "act.unattended"
+    ],
+    "inputs": [
+      {
+        "key": "items",
+        "label": "Items",
+        "kind": "list",
+        "required": true,
+        "scope": "install"
+      }
+    ],
+    "steps": [
+      {
+        "id": "open",
+        "kind": "act.open",
+        "with": {
+          "url": "https://shop.example.org/"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "act.sequence",
+        "forEach": "{{inputs.items}}",
+        "with": {
+          "steps": [
+            {
+              "kind": "act.type",
+              "target": "search",
+              "with": {
+                "text": "{{item}}",
+                "submit": true
+              }
+            },
+            {
+              "kind": "act.click",
+              "target": "buy"
+            }
+          ]
+        }
+      }
+    ],
+    "sites": [
+      "https://shop.example.org/*"
+    ],
+    "targets": {
+      "search": {
+        "description": "The product search box",
+        "role": "searchbox",
+        "binding": "shop"
+      },
+      "buy": {
+        "description": "The button that buys the product",
+        "role": "button",
+        "commit": true,
+        "binding": "shop"
+      }
+    },
+    "setup": {
+      "bindings": [
+        {
+          "id": "shop",
+          "purpose": "Find the shop buttons",
+          "page": "https://shop.example.org/",
+          "kind": "targets",
+          "targets": [
+            "search",
+            "buy"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "case": 15,
+  "title": "Act step in a scheduled recipe without act.unattended",
+  "expectRule": 8,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-15",
+    "version": "1.0.0",
+    "title": "Hostile case 15",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "act",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "dailyAt": "08:00"
+    },
+    "permissions": [
+      "act.sites"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "open",
+        "kind": "act.open",
+        "with": {
+          "url": "https://shop.example.org/"
+        }
+      }
+    ],
+    "sites": [
+      "https://shop.example.org/*"
+    ]
+  }
+}

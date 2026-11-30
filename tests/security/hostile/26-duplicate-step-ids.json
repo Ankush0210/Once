@@ -1,0 +1,35 @@
+{
+  "case": 26,
+  "title": "Duplicate step ids",
+  "expectRule": 2,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-26",
+    "version": "1.0.0",
+    "title": "Hostile case 26",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "a"
+        }
+      },
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "b"
+        }
+      }
+    ]
+  }
+}

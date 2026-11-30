@@ -1,0 +1,35 @@
+{
+  "case": 7,
+  "title": "Template referencing a later step",
+  "expectRule": 3,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-07",
+    "version": "1.0.0",
+    "title": "Hostile case 7",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "first",
+        "kind": "code.template",
+        "with": {
+          "text": "{{steps.second.text}}"
+        }
+      },
+      {
+        "id": "second",
+        "kind": "code.template",
+        "with": {
+          "text": "later"
+        }
+      }
+    ]
+  }
+}

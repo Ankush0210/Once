@@ -1,0 +1,33 @@
+{
+  "case": 5,
+  "title": "act.open to a URL outside sites",
+  "expectRule": 9,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-05",
+    "version": "1.0.0",
+    "title": "Hostile case 5",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "act",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "act.sites"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "open",
+        "kind": "act.open",
+        "with": {
+          "url": "https://bank.example.net/transfer"
+        }
+      }
+    ],
+    "sites": [
+      "https://shop.example.org/*"
+    ]
+  }
+}

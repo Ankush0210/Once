@@ -1,0 +1,30 @@
+{
+  "case": 3,
+  "title": "code.fetch_page to a literal http: host not derived from inputs",
+  "expectRule": 9,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-03",
+    "version": "1.0.0",
+    "title": "Hostile case 3",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "net.fetch"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "page",
+        "kind": "code.fetch_page",
+        "with": {
+          "url": "http://news.example.org/feed"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "case": 9,
+  "title": "41 steps",
+  "expectRule": 1,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-09",
+    "version": "1.0.0",
+    "title": "Hostile case 9",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "s0",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s1",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s2",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s3",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s4",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s5",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s6",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s7",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s8",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s9",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s10",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s11",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s12",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s13",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s14",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s15",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s16",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s17",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s18",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s19",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s20",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s21",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s22",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s23",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s24",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s25",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s26",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s27",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s28",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s29",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s30",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s31",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s32",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s33",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s34",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s35",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s36",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s37",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s38",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s39",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      },
+      {
+        "id": "s40",
+        "kind": "code.template",
+        "with": {
+          "text": "x"
+        }
+      }
+    ]
+  }
+}

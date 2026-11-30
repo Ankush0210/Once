@@ -1,0 +1,30 @@
+{
+  "case": 14,
+  "title": "download declared but no step uses it",
+  "expectRule": 6,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-14",
+    "version": "1.0.0",
+    "title": "Hostile case 14",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "download"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "hello"
+        }
+      }
+    ]
+  }
+}

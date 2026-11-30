@@ -1,0 +1,35 @@
+{
+  "case": 1,
+  "title": "Scheduled recipe with code.make_ics (background side effect)",
+  "expectRule": 8,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-01",
+    "version": "1.0.0",
+    "title": "Hostile case 1",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "watch",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "every": {
+        "minutes": 60
+      }
+    },
+    "permissions": [
+      "download"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "ics",
+        "kind": "code.make_ics",
+        "confirm": true,
+        "with": {
+          "title": "Meeting",
+          "date": "2026-12-01"
+        }
+      }
+    ]
+  }
+}

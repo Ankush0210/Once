@@ -1,0 +1,28 @@
+{
+  "case": 8,
+  "title": "Unknown step kind code.exec",
+  "expectRule": 4,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-08",
+    "version": "1.0.0",
+    "title": "Hostile case 8",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "run",
+        "kind": "code.exec",
+        "with": {
+          "command": "rm -rf /"
+        }
+      }
+    ]
+  }
+}

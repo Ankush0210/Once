@@ -1,0 +1,28 @@
+{
+  "case": 6,
+  "title": "Template injection {{constructor.prototype}} (unknown root)",
+  "expectRule": 3,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-06",
+    "version": "1.0.0",
+    "title": "Hostile case 6",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "x {{constructor.prototype}}"
+        }
+      }
+    ]
+  }
+}

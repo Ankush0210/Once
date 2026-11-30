@@ -1,0 +1,31 @@
+{
+  "case": 27,
+  "title": "code.read_page in a scheduled (not page_visit) trigger",
+  "expectRule": 8,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-27",
+    "version": "1.0.0",
+    "title": "Hostile case 27",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "watch",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "every": {
+        "minutes": 60
+      }
+    },
+    "permissions": [
+      "page.read"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "page",
+        "kind": "code.read_page",
+        "with": {}
+      }
+    ]
+  }
+}

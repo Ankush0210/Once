@@ -1,0 +1,83 @@
+{
+  "case": 18,
+  "title": "compile.binding whose fields do not cover the required output",
+  "expectRule": 11,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-18",
+    "version": "1.0.0",
+    "title": "Hostile case 18",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "watch",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "net.fetch"
+    ],
+    "inputs": [
+      {
+        "key": "url",
+        "label": "Product page",
+        "kind": "url",
+        "required": true,
+        "scope": "install"
+      }
+    ],
+    "steps": [
+      {
+        "id": "page",
+        "kind": "code.fetch_page",
+        "with": {
+          "url": "{{inputs.url}}"
+        }
+      },
+      {
+        "id": "facts",
+        "kind": "ai.extract",
+        "instruction": "Extract the price and whether it is in stock.",
+        "input": "{{steps.page.text}}",
+        "output": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "number"
+            },
+            "inStock": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "price",
+            "inStock"
+          ]
+        },
+        "route": "local_only",
+        "checks": [],
+        "compile": {
+          "binding": "product",
+          "source": "{{steps.page.html}}"
+        }
+      }
+    ],
+    "setup": {
+      "bindings": [
+        {
+          "id": "product",
+          "purpose": "Where the price is",
+          "page": "{{inputs.url}}",
+          "kind": "fields",
+          "fields": [
+            {
+              "name": "price",
+              "description": "current price",
+              "parse": "price",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

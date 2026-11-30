@@ -1,0 +1,28 @@
+{
+  "case": 21,
+  "title": "Input default that looks like an API key",
+  "expectRule": 13,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-21",
+    "version": "1.0.0",
+    "title": "Hostile case 21",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [{"key":"key","label":"Service key (check-secrets: allow)","kind":"text","required":false,"scope":"install","default":"AIzaSyInventedTestVectorNotARealKey0000"}],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "{{inputs.key}}"
+        }
+      }
+    ]
+  }
+}

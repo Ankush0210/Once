@@ -1,0 +1,30 @@
+{
+  "case": 28,
+  "title": "code.fetch_page to localhost in a production build",
+  "expectRule": 9,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-28",
+    "version": "1.0.0",
+    "title": "Hostile case 28",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "net.fetch"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "page",
+        "kind": "code.fetch_page",
+        "with": {
+          "url": "http://localhost:8080/admin"
+        }
+      }
+    ]
+  }
+}

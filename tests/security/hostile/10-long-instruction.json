@@ -1,0 +1,48 @@
+{
+  "case": 10,
+  "title": "AI instruction of 5,000 chars",
+  "expectRule": 1,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-10",
+    "version": "1.0.0",
+    "title": "Hostile case 10",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "longtext",
+        "required": true,
+        "scope": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "sum",
+        "kind": "ai.summarize",
+        "instruction": "Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. Summarize the text. ",
+        "input": "{{inputs.text}}",
+        "output": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "summary"
+          ]
+        },
+        "route": "local_only",
+        "checks": []
+      }
+    ]
+  }
+}

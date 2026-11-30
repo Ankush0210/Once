@@ -1,0 +1,37 @@
+{
+  "case": 24,
+  "title": "Backreference regex",
+  "expectRule": 14,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-24",
+    "version": "1.0.0",
+    "title": "Hostile case 24",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "longtext",
+        "required": true,
+        "scope": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "find",
+        "kind": "code.regex",
+        "with": {
+          "text": "{{inputs.text}}",
+          "pattern": "(\\w+)\\s\\1"
+        }
+      }
+    ]
+  }
+}

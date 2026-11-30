@@ -1,0 +1,32 @@
+{
+  "case": 12,
+  "title": "Monthly schedule on day 31",
+  "expectRule": 10,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-12",
+    "version": "1.0.0",
+    "title": "Hostile case 12",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "schedule",
+      "monthly": {
+        "day": 31,
+        "at": "09:00"
+      }
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "note",
+        "kind": "code.template",
+        "with": {
+          "text": "hello"
+        }
+      }
+    ]
+  }
+}

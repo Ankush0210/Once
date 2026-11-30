@@ -1,0 +1,48 @@
+{
+  "case": 30,
+  "title": "route cloud_only without cloud.ai",
+  "expectRule": 5,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-30",
+    "version": "1.0.0",
+    "title": "Hostile case 30",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "longtext",
+        "required": true,
+        "scope": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "sum",
+        "kind": "ai.summarize",
+        "instruction": "Summarize.",
+        "input": "{{inputs.text}}",
+        "output": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "summary"
+          ]
+        },
+        "route": "cloud_only",
+        "checks": []
+      }
+    ]
+  }
+}

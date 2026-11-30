@@ -1,0 +1,30 @@
+{
+  "case": 4,
+  "title": "code.fetch_page to an IP literal",
+  "expectRule": 9,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-04",
+    "version": "1.0.0",
+    "title": "Hostile case 4",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "net.fetch"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "page",
+        "kind": "code.fetch_page",
+        "with": {
+          "url": "https://203.0.113.7/admin"
+        }
+      }
+    ]
+  }
+}

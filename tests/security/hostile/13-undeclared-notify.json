@@ -1,0 +1,29 @@
+{
+  "case": 13,
+  "title": "code.notify used but notify not declared",
+  "expectRule": 5,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-13",
+    "version": "1.0.0",
+    "title": "Hostile case 13",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "alert",
+        "kind": "code.notify",
+        "with": {
+          "title": "Hi",
+          "body": "There"
+        }
+      }
+    ]
+  }
+}

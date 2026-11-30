@@ -1,0 +1,60 @@
+{
+  "case": 25,
+  "title": "OutSchema depth 5",
+  "expectRule": 1,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-25",
+    "version": "1.0.0",
+    "title": "Hostile case 25",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "transform",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [],
+    "inputs": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "longtext",
+        "required": true,
+        "scope": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "sum",
+        "kind": "ai.summarize",
+        "instruction": "Summarize.",
+        "input": "{{inputs.text}}",
+        "output": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "object",
+                      "properties": {
+                        "a": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "route": "local_only",
+        "checks": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "case": 17,
+  "title": "Target referencing a missing binding",
+  "expectRule": 11,
+  "recipe": {
+    "specVersion": 1,
+    "id": "hostile-17",
+    "version": "1.0.0",
+    "title": "Hostile case 17",
+    "description": "An invented recipe that the validator must reject.",
+    "kind": "act",
+    "category": "productivity",
+    "trigger": {
+      "type": "manual"
+    },
+    "permissions": [
+      "act.sites"
+    ],
+    "inputs": [],
+    "steps": [
+      {
+        "id": "open",
+        "kind": "act.open",
+        "with": {
+          "url": "https://shop.example.org/"
+        }
+      },
+      {
+        "id": "next",
+        "kind": "act.click",
+        "target": "next"
+      }
+    ],
+    "sites": [
+      "https://shop.example.org/*"
+    ],
+    "targets": {
+      "next": {
+        "description": "The next button",
+        "role": "button",
+        "binding": "nowhere"
+      }
+    }
+  }
+}
